@@ -1,3 +1,11 @@
+## 2026-12-01 21:44 | Claude Code | Fix three problems found by testing the live site
+- Changed: worker/src/prompt.js (page load 5.6s), style.css (terminal input min-width), home.js (no chart animation without layout)
+- Why: chat said 5-6s vs 5.6s on the site; sideways scrollbar on phones; scaleX(NaN) warnings in the editor view
+- Verify: ran local 375px and 1440px: terminal overflow 0, no console messages, home chart still animates to final bars; node --check. Not run: chat reply after redeploy, real phone, Safari/Firefox
+- Undo: git revert 3687e7e c03796f b121546 (then redeploy the worker)
+- Risks/unknown: chat keeps saying 5-6s until `cd worker && npx wrangler deploy` is run; résumé PDF still says 5–6s
+- Git: branch bugfix/live-test-fixes, commits b121546, c03796f, 3687e7e; local only until the user OKs the push (public repo)
+
 ## 2026-12-01 18:18 | Claude Code | Add a social preview image for shared links
 - Changed: new social-card.html (design source) and social-card.png (1200x630, light colours); share tags in index.html
 - Why: shared links showed no image; user approved the plan and chose a light palette
