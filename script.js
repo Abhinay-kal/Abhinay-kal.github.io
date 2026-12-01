@@ -2,263 +2,247 @@ const fileContents = {
     home: {
         name: 'home.tsx', lang: 'TypeScript',
         breadcrumb: ['abhinay-kalkhanday', 'src', 'home.tsx'],
-        content: [
-            { num: 1, code: '<span class="comment">// home.tsx — Welcome to my portfolio</span>' },
-            { num: 2, code: '<span class="keyword">import</span> { <span class="variable">Engineer</span>, <span class="variable">Builder</span>, <span class="variable">Optimizer</span> } <span class="keyword">from</span> <span class="string">\'./identity\'</span>;' },
-            { num: 3, code: '' },
-            { num: 4, code: '<span class="keyword">interface</span> <span class="type">Portfolio</span> {' },
-            { num: 5, code: '  <span class="property">name</span>: <span class="type">string</span>;' },
-            { num: 6, code: '  <span class="property">title</span>: <span class="type">string</span>;' },
-            { num: 7, code: '  <span class="property">university</span>: <span class="type">string</span>;' },
-            { num: 8, code: '  <span class="property">focus</span>: <span class="type">string</span>[];' },
-            { num: 9, code: '  <span class="property">graduation</span>: <span class="type">number</span>;' },
-            { num: 10, code: '}' },
-            { num: 11, code: '' },
-            { num: 12, code: '<span class="keyword">const</span> <span class="variable">abhinay</span>: <span class="type">Portfolio</span> = {' },
-            { num: 13, code: '  <span class="property">name</span>: <span class="string">"Abhinay Kalkhanday"</span>,' },
-            { num: 14, code: '  <span class="property">title</span>: <span class="string">"Backend Developer"</span>,' },
-            { num: 15, code: '  <span class="property">university</span>: <span class="string">"Manipal University Jaipur"</span>,' },
-            { num: 16, code: '  <span class="property">focus</span>: [' },
-            { num: 17, code: '    <span class="string">"Performance Engineering"</span>,' },
-            { num: 18, code: '    <span class="string">"Distributed Systems"</span>,' },
-            { num: 19, code: '    <span class="string">"Browser Automation"</span>,' },
-            { num: 20, code: '    <span class="string">"API &amp; Data Pipelines"</span>' },
-            { num: 21, code: '  ],' },
-            { num: 22, code: '  <span class="property">graduation</span>: <span class="number">2026</span>' },
-            { num: 23, code: '};' },
-            { num: 24, code: '' },
-            { num: 25, code: '<span class="keyword">export default</span> <span class="keyword">function</span> <span class="function">Home</span>() {' },
-            { num: 26, code: '  <span class="keyword">return</span> (' },
-            { num: 27, code: '    &lt;<span class="tag">section</span> <span class="attr">className</span>=<span class="string">"hero"</span>&gt;' },
-            { num: 28, code: '      &lt;<span class="tag">h1</span>&gt;Hi, I\'m <span class="variable">{abhinay.name}</span> 👋&lt;/<span class="tag">h1</span>&gt;' },
-            { num: 29, code: '      &lt;<span class="tag">p</span>&gt;{abhinay.title} @ <span class="string">Matrix Education</span>&lt;/<span class="tag">p</span>&gt;' },
-            { num: 30, code: '      &lt;<span class="tag">p</span>&gt;B.Tech CSE (IoT &amp; Intelligent Systems)&lt;/<span class="tag">p</span>&gt;' },
-            { num: 31, code: '    &lt;/<span class="tag">section</span>&gt;' },
-            { num: 32, code: '  );' },
-            { num: 33, code: '}' },
-        ]
+        content: `<span class="comment">// home.tsx — Welcome to my portfolio</span>
+<span class="keyword">import</span> { <span class="variable">Engineer</span>, <span class="variable">Builder</span>, <span class="variable">Optimizer</span> } <span class="keyword">from</span> <span class="string">'./identity'</span>;
+
+<span class="keyword">interface</span> <span class="type">Portfolio</span> {
+  <span class="property">name</span>: <span class="type">string</span>;
+  <span class="property">title</span>: <span class="type">string</span>;
+  <span class="property">university</span>: <span class="type">string</span>;
+  <span class="property">focus</span>: <span class="type">string</span>[];
+  <span class="property">graduation</span>: <span class="type">number</span>;
+}
+
+<span class="keyword">const</span> <span class="variable">abhinay</span>: <span class="type">Portfolio</span> = {
+  <span class="property">name</span>: <span class="string">"Abhinay Kalkhanday"</span>,
+  <span class="property">title</span>: <span class="string">"Backend Developer"</span>,
+  <span class="property">university</span>: <span class="string">"Manipal University Jaipur"</span>,
+  <span class="property">focus</span>: [
+    <span class="string">"Performance Engineering"</span>,
+    <span class="string">"Distributed Systems"</span>,
+    <span class="string">"Browser Automation"</span>,
+    <span class="string">"API &amp; Data Pipelines"</span>
+  ],
+  <span class="property">graduation</span>: <span class="number">2026</span>
+};
+
+<span class="keyword">export default</span> <span class="keyword">function</span> <span class="function">Home</span>() {
+  <span class="keyword">return</span> (
+    &lt;<span class="tag">section</span> <span class="attr">className</span>=<span class="string">"hero"</span>&gt;
+      &lt;<span class="tag">h1</span>&gt;Hi, I'm <span class="variable">{abhinay.name}</span> 👋&lt;/<span class="tag">h1</span>&gt;
+      &lt;<span class="tag">p</span>&gt;{abhinay.title} @ <span class="string">Matrix Education</span>&lt;/<span class="tag">p</span>&gt;
+      &lt;<span class="tag">p</span>&gt;B.Tech CSE (IoT &amp; Intelligent Systems)&lt;/<span class="tag">p</span>&gt;
+    &lt;/<span class="tag">section</span>&gt;
+  );
+}`.split('\n')
     },
     about: {
         name: 'about.html', lang: 'HTML',
         breadcrumb: ['abhinay-kalkhanday', 'src', 'about.html'],
-        content: [
-            { num: 1, code: '<span class="comment">&lt;!-- about.html — Who I am --&gt;</span>' },
-            { num: 2, code: '&lt;<span class="tag">section</span> <span class="attr">id</span>=<span class="string">"about"</span>&gt;' },
-            { num: 3, code: '  &lt;<span class="tag">h2</span>&gt;About Me&lt;/<span class="tag">h2</span>&gt;' },
-            { num: 4, code: '' },
-            { num: 5, code: '  &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="string">"bio"</span>&gt;' },
-            { num: 6, code: '    &lt;<span class="tag">p</span>&gt;' },
-            { num: 7, code: '      I\'m a <span class="string">B.Tech Computer Science</span> student (IoT &amp; Intelligent Systems)' },
-            { num: 8, code: '      at <span class="string">Manipal University Jaipur</span>, Class of <span class="string">2026</span>.' },
-            { num: 9, code: '      Backend Developer at <span class="string">Matrix Education</span> (Intern: Jan–Jun 2026),' },
-            { num: 10, code: '      building caching layers, async queues, and automation pipelines.' },
-            { num: 11, code: '    &lt;/<span class="tag">p</span>&gt;' },
-            { num: 12, code: '    &lt;<span class="tag">p</span>&gt;' },
-            { num: 13, code: '      My work spans <span class="string">performance engineering</span>, <span class="string">distributed systems</span>,' },
-            { num: 14, code: '      <span class="string">rate-limited APIs</span>, and <span class="string">data pipelines</span>. I cut server TTFB' },
-            { num: 15, code: '      from <span class="string">4.0s → 0.3s across 14 sites</span> and built services wrapping' },
-            { num: 16, code: '      <span class="string">244 live REST endpoints</span> with GCRA backpressure.' },
-            { num: 17, code: '    &lt;/<span class="tag">p</span>&gt;' },
-            { num: 18, code: '    &lt;<span class="tag">p</span>&gt;' },
-            { num: 19, code: '      I\'m passionate about building resilient, production-grade systems' },
-            { num: 20, code: '      that solve real-world problems at scale.' },
-            { num: 21, code: '    &lt;/<span class="tag">p</span>&gt;' },
-            { num: 22, code: '  &lt;/<span class="tag">div</span>&gt;' },
-            { num: 23, code: '' },
-            { num: 24, code: '  &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="string">"interests"</span>&gt;' },
-            { num: 25, code: '    &lt;<span class="tag">h3</span>&gt;Interests&lt;/<span class="tag">h3</span>&gt;' },
-            { num: 26, code: '    &lt;<span class="tag">ul</span>&gt;' },
-            { num: 27, code: '      &lt;<span class="tag">li</span>&gt;Performance Engineering &amp; Optimization&lt;/<span class="tag">li</span>&gt;' },
-            { num: 28, code: '      &lt;<span class="tag">li</span>&gt;Distributed Systems &amp; Job Orchestration&lt;/<span class="tag">li</span>&gt;' },
-            { num: 29, code: '      &lt;<span class="tag">li</span>&gt;Machine Learning &amp; Computer Vision&lt;/<span class="tag">li</span>&gt;' },
-            { num: 30, code: '      &lt;<span class="tag">li</span>&gt;Browser Automation &amp; Web Scraping&lt;/<span class="tag">li</span>&gt;' },
-            { num: 31, code: '      &lt;<span class="tag">li</span>&gt;DevOps &amp; Infrastructure&lt;/<span class="tag">li</span>&gt;' },
-            { num: 32, code: '    &lt;/<span class="tag">ul</span>&gt;' },
-            { num: 33, code: '  &lt;/<span class="tag">div</span>&gt;' },
-            { num: 34, code: '&lt;/<span class="tag">section</span>&gt;' },
-        ]
+        content: `<span class="comment">&lt;!-- about.html — Who I am --&gt;</span>
+&lt;<span class="tag">section</span> <span class="attr">id</span>=<span class="string">"about"</span>&gt;
+  &lt;<span class="tag">h2</span>&gt;About Me&lt;/<span class="tag">h2</span>&gt;
+
+  &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="string">"bio"</span>&gt;
+    &lt;<span class="tag">p</span>&gt;
+      I'm a <span class="string">B.Tech Computer Science</span> student (IoT &amp; Intelligent Systems)
+      at <span class="string">Manipal University Jaipur</span>, Class of <span class="string">2026</span>.
+      Backend Developer at <span class="string">Matrix Education</span> (Intern: Jan–Jun 2026),
+      building caching layers, async queues, and automation pipelines.
+    &lt;/<span class="tag">p</span>&gt;
+    &lt;<span class="tag">p</span>&gt;
+      My work spans <span class="string">performance engineering</span>, <span class="string">distributed systems</span>,
+      <span class="string">rate-limited APIs</span>, and <span class="string">data pipelines</span>. I cut server TTFB
+      from <span class="string">4.0s → 0.3s across 14 sites</span> and built services wrapping
+      <span class="string">244 live REST endpoints</span> with GCRA backpressure.
+    &lt;/<span class="tag">p</span>&gt;
+    &lt;<span class="tag">p</span>&gt;
+      I'm passionate about building resilient, production-grade systems
+      that solve real-world problems at scale.
+    &lt;/<span class="tag">p</span>&gt;
+  &lt;/<span class="tag">div</span>&gt;
+
+  &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="string">"interests"</span>&gt;
+    &lt;<span class="tag">h3</span>&gt;Interests&lt;/<span class="tag">h3</span>&gt;
+    &lt;<span class="tag">ul</span>&gt;
+      &lt;<span class="tag">li</span>&gt;Performance Engineering &amp; Optimization&lt;/<span class="tag">li</span>&gt;
+      &lt;<span class="tag">li</span>&gt;Distributed Systems &amp; Job Orchestration&lt;/<span class="tag">li</span>&gt;
+      &lt;<span class="tag">li</span>&gt;Machine Learning &amp; Computer Vision&lt;/<span class="tag">li</span>&gt;
+      &lt;<span class="tag">li</span>&gt;Browser Automation &amp; Web Scraping&lt;/<span class="tag">li</span>&gt;
+      &lt;<span class="tag">li</span>&gt;DevOps &amp; Infrastructure&lt;/<span class="tag">li</span>&gt;
+    &lt;/<span class="tag">ul</span>&gt;
+  &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">section</span>&gt;`.split('\n')
     },
     projects: {
         name: 'projects.js', lang: 'JavaScript',
         breadcrumb: ['abhinay-kalkhanday', 'src', 'projects.js'],
-        content: [
-            { num: 1, code: '<span class="comment">// projects.js — Featured Projects</span>' },
-            { num: 2, code: '' },
-            { num: 3, code: '<span class="keyword">const</span> <span class="variable">projects</span> = [' },
-            { num: 4, code: '  {' },
-            { num: 5, code: '    <span class="property">name</span>: <span class="string">"Judicial Delay Analytics Platform"</span>,' },
-            { num: 6, code: '    <span class="property">description</span>: <span class="string">"Court-delay analytics across public Indian portals"</span>,' },
-            { num: 7, code: '    <span class="property">tech</span>: [<span class="string">"FastAPI"</span>, <span class="string">"PostgreSQL"</span>, <span class="string">"Redis"</span>, <span class="string">"Celery"</span>, <span class="string">"Docker"</span>],' },
-            { num: 8, code: '    <span class="property">highlights</span>: [' },
-            { num: 9, code: '      <span class="string">"3-tier cache (in-memory, Redis, materialized views, pg_trgm)"</span>,' },
-            { num: 10, code: '      <span class="string">"9-service Docker stack with 6-queue priority Celery pipeline"</span>,' },
-            { num: 11, code: '      <span class="string">"Kaplan-Meier survival &amp; up-to-1,000-case batch scoring APIs"</span>,' },
-            { num: 12, code: '      <span class="string">"Prometheus telemetry &amp; isolated broker/cache Redis instances"</span>' },
-            { num: 13, code: '    ]' },
-            { num: 14, code: '  },' },
-            { num: 15, code: '  {' },
-            { num: 16, code: '    <span class="property">name</span>: <span class="string">"Api-everything"</span>,' },
-            { num: 17, code: '    <span class="property">description</span>: <span class="string">"Wraps websites without public APIs into REST endpoints"</span>,' },
-            { num: 18, code: '    <span class="property">tech</span>: [<span class="string">"Python"</span>, <span class="string">"FastAPI"</span>, <span class="string">"asyncio"</span>, <span class="string">"Playwright"</span>, <span class="string">"pytest"</span>],' },
-            { num: 19, code: '    <span class="property">highlights</span>: [' },
-            { num: 20, code: '      <span class="string">"244 verified REST endpoints with bounded queues &amp; HTTP 429 shedding"</span>,' },
-            { num: 21, code: '      <span class="string">"Per-domain GCRA rate limiting &amp; pre-warmed isolated browsers"</span>,' },
-            { num: 22, code: '      <span class="string">"Eliminated launch contention (2.3–4.6s warm vs. 6.7–14.8s)"</span>,' },
-            { num: 23, code: '      <span class="string">"Verified 100 concurrent callers, Prometheus &amp; Bearer/DNS guards"</span>' },
-            { num: 24, code: '    ]' },
-            { num: 25, code: '  },' },
-            { num: 26, code: '  {' },
-            { num: 27, code: '    <span class="property">name</span>: <span class="string">"Quora &amp; Reddit Activity Dashboard (Private)"</span>,' },
-            { num: 28, code: '    <span class="property">description</span>: <span class="string">"Analytics platform &amp; licensing proxy tracking 78 accounts"</span>,' },
-            { num: 29, code: '    <span class="property">tech</span>: [<span class="string">"Node.js"</span>, <span class="string">"Express 5"</span>, <span class="string">"SQLite"</span>, <span class="string">"Cloudflare KV"</span>, <span class="string">"Playwright"</span>],' },
-            { num: 30, code: '    <span class="property">highlights</span>: [' },
-            { num: 31, code: '      <span class="string">"Cut Google Sheets reads 150+ to 1 via TTL caches &amp; batch writes"</span>,' },
-            { num: 32, code: '      <span class="string">"GraphQL interception achieving 100% parity benchmark on 78 profiles"</span>,' },
-            { num: 33, code: '      <span class="string">"Cloudflare Workers + KV licensing proxy (5-device policy)"</span>,' },
-            { num: 34, code: '      <span class="string">"Atomic auto-updater with path-traversal guards &amp; DB rollback"</span>' },
-            { num: 35, code: '    ]' },
-            { num: 36, code: '  }' },
-            { num: 37, code: '];' },
-            { num: 38, code: '' },
-            { num: 39, code: '<span class="keyword">export</span> <span class="keyword">default</span> <span class="variable">projects</span>;' },
-        ]
+        content: `<span class="comment">// projects.js — Featured Projects</span>
+
+<span class="keyword">const</span> <span class="variable">projects</span> = [
+  {
+    <span class="property">name</span>: <span class="string">"Judicial Delay Analytics Platform"</span>,
+    <span class="property">description</span>: <span class="string">"Court-delay analytics across public Indian portals"</span>,
+    <span class="property">tech</span>: [<span class="string">"FastAPI"</span>, <span class="string">"PostgreSQL"</span>, <span class="string">"Redis"</span>, <span class="string">"Celery"</span>, <span class="string">"Docker"</span>],
+    <span class="property">highlights</span>: [
+      <span class="string">"3-tier cache (in-memory, Redis, materialized views, pg_trgm)"</span>,
+      <span class="string">"9-service Docker stack with 6-queue priority Celery pipeline"</span>,
+      <span class="string">"Kaplan-Meier survival &amp; up-to-1,000-case batch scoring APIs"</span>,
+      <span class="string">"Prometheus telemetry &amp; isolated broker/cache Redis instances"</span>
+    ]
+  },
+  {
+    <span class="property">name</span>: <span class="string">"Api-everything"</span>,
+    <span class="property">description</span>: <span class="string">"Wraps websites without public APIs into REST endpoints"</span>,
+    <span class="property">tech</span>: [<span class="string">"Python"</span>, <span class="string">"FastAPI"</span>, <span class="string">"asyncio"</span>, <span class="string">"Playwright"</span>, <span class="string">"pytest"</span>],
+    <span class="property">highlights</span>: [
+      <span class="string">"244 verified REST endpoints with bounded queues &amp; HTTP 429 shedding"</span>,
+      <span class="string">"Per-domain GCRA rate limiting &amp; pre-warmed isolated browsers"</span>,
+      <span class="string">"Eliminated launch contention (2.3–4.6s warm vs. 6.7–14.8s)"</span>,
+      <span class="string">"Verified 100 concurrent callers, Prometheus &amp; Bearer/DNS guards"</span>
+    ]
+  },
+  {
+    <span class="property">name</span>: <span class="string">"Quora &amp; Reddit Activity Dashboard (Private)"</span>,
+    <span class="property">description</span>: <span class="string">"Analytics platform &amp; licensing proxy tracking 78 accounts"</span>,
+    <span class="property">tech</span>: [<span class="string">"Node.js"</span>, <span class="string">"Express 5"</span>, <span class="string">"SQLite"</span>, <span class="string">"Cloudflare KV"</span>, <span class="string">"Playwright"</span>],
+    <span class="property">highlights</span>: [
+      <span class="string">"Cut Google Sheets reads 150+ to 1 via TTL caches &amp; batch writes"</span>,
+      <span class="string">"GraphQL interception achieving 100% parity benchmark on 78 profiles"</span>,
+      <span class="string">"Cloudflare Workers + KV licensing proxy (5-device policy)"</span>,
+      <span class="string">"Atomic auto-updater with path-traversal guards &amp; DB rollback"</span>
+    ]
+  }
+];
+
+<span class="keyword">export</span> <span class="keyword">default</span> <span class="variable">projects</span>;`.split('\n')
     },
     skills: {
         name: 'skills.json', lang: 'JSON',
         breadcrumb: ['abhinay-kalkhanday', 'src', 'skills.json'],
-        content: [
-            { num: 1, code: '{' },
-            { num: 2, code: '  <span class="property">"languages"</span>: [' },
-            { num: 3, code: '    <span class="string">"Python"</span>, <span class="string">"TypeScript"</span>, <span class="string">"JavaScript"</span>, <span class="string">"SQL"</span>, <span class="string">"Java (basic)"</span>' },
-            { num: 4, code: '  ],' },
-            { num: 5, code: '  <span class="property">"backend_and_apis"</span>: [' },
-            { num: 6, code: '    <span class="string">"FastAPI"</span>, <span class="string">"Node.js"</span>, <span class="string">"Express 5"</span>, <span class="string">"Celery"</span>, <span class="string">"BullMQ"</span>, <span class="string">"REST APIs"</span>' },
-            { num: 7, code: '  ],' },
-            { num: 8, code: '  <span class="property">"databases_and_caching"</span>: [' },
-            { num: 9, code: '    <span class="string">"PostgreSQL (pg_trgm)"</span>, <span class="string">"Redis"</span>, <span class="string">"SQLite"</span>, <span class="string">"MongoDB"</span>, <span class="string">"Alembic"</span>' },
-            { num: 10, code: '  ],' },
-            { num: 11, code: '  <span class="property">"infrastructure"</span>: [' },
-            { num: 12, code: '    <span class="string">"Docker"</span>, <span class="string">"Cloudflare Workers/KV"</span>, <span class="string">"GitHub Actions (CI/CD)"</span>, <span class="string">"GitLab"</span>, <span class="string">"Prometheus"</span>' },
-            { num: 13, code: '  ],' },
-            { num: 14, code: '  <span class="property">"automation_and_testing"</span>: [' },
-            { num: 15, code: '    <span class="string">"Playwright"</span>, <span class="string">"GCRA Rate Limiting"</span>,' },
-            { num: 16, code: '    <span class="string">"Idempotency Guards"</span>, <span class="string">"Pytest"</span>, <span class="string">"Vitest"</span>, <span class="string">"OWASP ZAP"</span>' },
-            { num: 17, code: '  ],' },
-            { num: 18, code: '  <span class="property">"coursework"</span>: [' },
-            { num: 19, code: '    <span class="string">"DSA"</span>, <span class="string">"DBMS"</span>, <span class="string">"Operating Systems"</span>, <span class="string">"Computer Networks"</span>, <span class="string">"OOP"</span>' },
-            { num: 20, code: '  ]' },
-            { num: 21, code: '}' },
-        ]
+        content: `{
+  <span class="property">"languages"</span>: [
+    <span class="string">"Python"</span>, <span class="string">"TypeScript"</span>, <span class="string">"JavaScript"</span>, <span class="string">"SQL"</span>, <span class="string">"Java (basic)"</span>
+  ],
+  <span class="property">"backend_and_apis"</span>: [
+    <span class="string">"FastAPI"</span>, <span class="string">"Node.js"</span>, <span class="string">"Express 5"</span>, <span class="string">"Celery"</span>, <span class="string">"BullMQ"</span>, <span class="string">"REST APIs"</span>
+  ],
+  <span class="property">"databases_and_caching"</span>: [
+    <span class="string">"PostgreSQL (pg_trgm)"</span>, <span class="string">"Redis"</span>, <span class="string">"SQLite"</span>, <span class="string">"MongoDB"</span>, <span class="string">"Alembic"</span>
+  ],
+  <span class="property">"infrastructure"</span>: [
+    <span class="string">"Docker"</span>, <span class="string">"Cloudflare Workers/KV"</span>, <span class="string">"GitHub Actions (CI/CD)"</span>, <span class="string">"GitLab"</span>, <span class="string">"Prometheus"</span>
+  ],
+  <span class="property">"automation_and_testing"</span>: [
+    <span class="string">"Playwright"</span>, <span class="string">"GCRA Rate Limiting"</span>,
+    <span class="string">"Idempotency Guards"</span>, <span class="string">"Pytest"</span>, <span class="string">"Vitest"</span>, <span class="string">"OWASP ZAP"</span>
+  ],
+  <span class="property">"coursework"</span>: [
+    <span class="string">"DSA"</span>, <span class="string">"DBMS"</span>, <span class="string">"Operating Systems"</span>, <span class="string">"Computer Networks"</span>, <span class="string">"OOP"</span>
+  ]
+}`.split('\n')
     },
     experience: {
         name: 'experience.ts', lang: 'TypeScript',
         breadcrumb: ['abhinay-kalkhanday', 'src', 'experience.ts'],
-        content: [
-            { num: 1, code: '<span class="comment">// experience.ts — professional journey</span>' },
-            { num: 2, code: '' },
-            { num: 3, code: '<span class="keyword">interface</span> <span class="type">Career</span> <span class="keyword">extends</span> <span class="type">Timeline</span> {}' },
-            { num: 4, code: '' },
-            { num: 5, code: '<span class="keyword">const</span> <span class="variable">experience</span>: <span class="type">Career</span>[] = [' },
-            { num: 6, code: '  {' },
-            { num: 7, code: '    <span class="property">period</span>: <span class="string">"Jan 2026 – Present"</span>,' },
-            { num: 8, code: '    <span class="property">role</span>: <span class="string">"Backend Developer (Intern: Jan–Jun 2026)"</span>,' },
-            { num: 9, code: '    <span class="property">company</span>: <span class="string">"@ Matrix Education, Jaipur"</span>,' },
-            { num: 10, code: '    <span class="property">achievements</span>: [' },
-            { num: 11, code: '      <span class="string">"3-layer caching across 14 sites (TTFB 4.0s → 0.3s, load 45s → 5.6s)"</span>,' },
-            { num: 12, code: '      <span class="string">"Fixed 1 req/s polling leak; decoupled Express 5 + SQLite FSM queue"</span>,' },
-            { num: 13, code: '      <span class="string">"BullMQ/Redis ingestion processing 514 live feeds across 70 portals"</span>,' },
-            { num: 14, code: '      <span class="string">"GitHub Actions CI/CD regression checks + Jira Cloud v3 auto-triage"</span>,' },
-            { num: 15, code: '      <span class="string">"Hardened 14 deployments (RPC locks, Dependabot, GitLab backups, OWASP ZAP)"</span>' },
-            { num: 16, code: '    ],' },
-            { num: 17, code: '    <span class="property">tech</span>: [<span class="string">"TypeScript"</span>, <span class="string">"FastAPI"</span>, <span class="string">"Express 5"</span>,' },
-            { num: 18, code: '           <span class="string">"BullMQ/Redis"</span>, <span class="string">"Cloudflare"</span>, <span class="string">"Playwright"</span>]' },
-            { num: 19, code: '  },' },
-            { num: 21, code: '  {' },
-            { num: 22, code: '    <span class="property">period</span>: <span class="string">"May 2024 – Jun 2024"</span>,' },
-            { num: 23, code: '    <span class="property">role</span>: <span class="string">"Intern — ATS &amp; SCADA Systems"</span>,' },
-            { num: 24, code: '    <span class="property">company</span>: <span class="string">"@ Jaipur Metro Rail Corporation"</span>,' },
-            { num: 25, code: '    <span class="property">achievements</span>: [' },
-            { num: 26, code: '      <span class="string">"Analyzed complex ATS &amp; SCADA architectures"</span>,' },
-            { num: 27, code: '      <span class="string">"Authored technical training suite for new interns"</span>,' },
-            { num: 28, code: '      <span class="string">"Training material adopted as standard onboarding"</span>' },
-            { num: 29, code: '    ],' },
-            { num: 30, code: '    <span class="property">tech</span>: [<span class="string">"SCADA"</span>, <span class="string">"ATS"</span>, <span class="string">"Technical Documentation"</span>]' },
-            { num: 31, code: '  }' },
-            { num: 32, code: '];' },
-            { num: 33, code: '' },
-            { num: 34, code: '<span class="keyword">const</span> <span class="variable">education</span> = {' },
-            { num: 35, code: '  <span class="property">degree</span>: <span class="string">"B.Tech Computer Science (IoT &amp; Intelligent Systems)"</span>,' },
-            { num: 36, code: '  <span class="property">university</span>: <span class="string">"Manipal University Jaipur"</span>,' },
-            { num: 37, code: '  <span class="property">location</span>: <span class="string">"Jaipur, Rajasthan"</span>,' },
-            { num: 38, code: '  <span class="property">graduation</span>: <span class="number">2026</span>' },
-            { num: 39, code: '};' },
-            { num: 40, code: '' },
-            { num: 41, code: '<span class="keyword">export</span> { <span class="variable">experience</span>, <span class="variable">education</span> };' },
-        ]
+        content: `<span class="comment">// experience.ts — professional journey</span>
+
+<span class="keyword">interface</span> <span class="type">Career</span> <span class="keyword">extends</span> <span class="type">Timeline</span> {}
+
+<span class="keyword">const</span> <span class="variable">experience</span>: <span class="type">Career</span>[] = [
+  {
+    <span class="property">period</span>: <span class="string">"Jan 2026 – Present"</span>,
+    <span class="property">role</span>: <span class="string">"Backend Developer (Intern: Jan–Jun 2026)"</span>,
+    <span class="property">company</span>: <span class="string">"@ Matrix Education, Jaipur"</span>,
+    <span class="property">achievements</span>: [
+      <span class="string">"3-layer caching across 14 sites (TTFB 4.0s → 0.3s, load 45s → 5.6s)"</span>,
+      <span class="string">"Fixed 1 req/s polling leak; decoupled Express 5 + SQLite FSM queue"</span>,
+      <span class="string">"BullMQ/Redis ingestion processing 514 live feeds across 70 portals"</span>,
+      <span class="string">"GitHub Actions CI/CD regression checks + Jira Cloud v3 auto-triage"</span>,
+      <span class="string">"Hardened 14 deployments (RPC locks, Dependabot, GitLab backups, OWASP ZAP)"</span>
+    ],
+    <span class="property">tech</span>: [<span class="string">"TypeScript"</span>, <span class="string">"FastAPI"</span>, <span class="string">"Express 5"</span>,
+           <span class="string">"BullMQ/Redis"</span>, <span class="string">"Cloudflare"</span>, <span class="string">"Playwright"</span>]
+  },
+  {
+    <span class="property">period</span>: <span class="string">"May 2024 – Jun 2024"</span>,
+    <span class="property">role</span>: <span class="string">"Intern — ATS &amp; SCADA Systems"</span>,
+    <span class="property">company</span>: <span class="string">"@ Jaipur Metro Rail Corporation"</span>,
+    <span class="property">achievements</span>: [
+      <span class="string">"Analyzed complex ATS &amp; SCADA architectures"</span>,
+      <span class="string">"Authored technical training suite for new interns"</span>,
+      <span class="string">"Training material adopted as standard onboarding"</span>
+    ],
+    <span class="property">tech</span>: [<span class="string">"SCADA"</span>, <span class="string">"ATS"</span>, <span class="string">"Technical Documentation"</span>]
+  }
+];
+
+<span class="keyword">const</span> <span class="variable">education</span> = {
+  <span class="property">degree</span>: <span class="string">"B.Tech Computer Science (IoT &amp; Intelligent Systems)"</span>,
+  <span class="property">university</span>: <span class="string">"Manipal University Jaipur"</span>,
+  <span class="property">location</span>: <span class="string">"Jaipur, Rajasthan"</span>,
+  <span class="property">graduation</span>: <span class="number">2026</span>
+};
+
+<span class="keyword">export</span> { <span class="variable">experience</span>, <span class="variable">education</span> };`.split('\n')
     },
     contact: {
         name: 'contact.css', lang: 'CSS',
         breadcrumb: ['abhinay-kalkhanday', 'src', 'contact.css'],
-        content: [
-            { num: 1, code: '<span class="comment">/* contact.css — Let\'s connect! */</span>' },
-            { num: 2, code: '' },
-            { num: 3, code: '<span class="tag">.contact-section</span> {' },
-            { num: 4, code: '  <span class="property">display</span>: <span class="string">flex</span>;' },
-            { num: 5, code: '  <span class="property">flex-direction</span>: <span class="string">column</span>;' },
-            { num: 6, code: '  <span class="property">align-items</span>: <span class="string">center</span>;' },
-            { num: 7, code: '  <span class="property">padding</span>: <span class="number">60px</span> <span class="number">20px</span>;' },
-            { num: 8, code: '  <span class="property">background</span>: <span class="string">linear-gradient(135deg, #0f0c29, #302b63, #24243e)</span>;' },
-            { num: 9, code: '}' },
-            { num: 10, code: '' },
-            { num: 11, code: '<span class="tag">.contact-links</span> {' },
-            { num: 12, code: '  <span class="property">display</span>: <span class="string">flex</span>;' },
-            { num: 13, code: '  <span class="property">gap</span>: <span class="number">24px</span>;' },
-            { num: 14, code: '  <span class="property">margin-top</span>: <span class="number">32px</span>;' },
-            { num: 15, code: '}' },
-            { num: 16, code: '' },
-            { num: 17, code: '<span class="tag">.contact-links</span> <span class="tag">a</span> {' },
-            { num: 18, code: '  <span class="property">color</span>: <span class="string">#ffffff</span>;' },
-            { num: 19, code: '  <span class="property">text-decoration</span>: <span class="string">none</span>;' },
-            { num: 20, code: '  <span class="property">font-size</span>: <span class="number">16px</span>;' },
-            { num: 21, code: '  <span class="property">padding</span>: <span class="number">12px</span> <span class="number">24px</span>;' },
-            { num: 22, code: '  <span class="property">border</span>: <span class="number">1px</span> <span class="string">solid rgba(255,255,255,0.2)</span>;' },
-            { num: 23, code: '  <span class="property">border-radius</span>: <span class="number">8px</span>;' },
-            { num: 24, code: '  <span class="property">transition</span>: <span class="string">all 0.3s ease</span>;' },
-            { num: 25, code: '}' },
-            { num: 26, code: '' },
-            { num: 27, code: '<span class="tag">.contact-links</span> <span class="tag">a</span><span class="keyword">:hover</span> {' },
-            { num: 28, code: '  <span class="property">background</span>: <span class="string">rgba(0, 122, 204, 0.2)</span>;' },
-            { num: 29, code: '  <span class="property">border-color</span>: <span class="string">#007acc</span>;' },
-            { num: 30, code: '  <span class="property">transform</span>: <span class="string">translateY(-2px)</span>;' },
-            { num: 31, code: '}' },
-            { num: 32, code: '' },
-            { num: 33, code: '<span class="comment">/* 📧 Email: abhinay2003kalkhanday@gmail.com */</span>' },
-            { num: 34, code: '<span class="comment">/* 📱 Phone: +91 9875800189 */</span>' },
-            { num: 35, code: '<span class="comment">/* 💼 LinkedIn: linkedin.com/in/abhinay-kalkhanday */</span>' },
-            { num: 36, code: '<span class="comment">/* 🐙 GitHub: github.com/Abhinay-kal */</span>' },
-            { num: 37, code: '<span class="comment">/* 🌐 Portfolio: abhinay-kal.github.io */</span>' },
-        ]
+        content: `<span class="comment">/* contact.css — Let's connect! */</span>
+
+<span class="tag">.contact-section</span> {
+  <span class="property">display</span>: <span class="string">flex</span>;
+  <span class="property">flex-direction</span>: <span class="string">column</span>;
+  <span class="property">align-items</span>: <span class="string">center</span>;
+  <span class="property">padding</span>: <span class="number">60px</span> <span class="number">20px</span>;
+  <span class="property">background</span>: <span class="string">linear-gradient(135deg, #0f0c29, #302b63, #24243e)</span>;
+}
+
+<span class="tag">.contact-links</span> {
+  <span class="property">display</span>: <span class="string">flex</span>;
+  <span class="property">gap</span>: <span class="number">24px</span>;
+  <span class="property">margin-top</span>: <span class="number">32px</span>;
+}
+
+<span class="tag">.contact-links</span> <span class="tag">a</span> {
+  <span class="property">color</span>: <span class="string">#ffffff</span>;
+  <span class="property">text-decoration</span>: <span class="string">none</span>;
+  <span class="property">font-size</span>: <span class="number">16px</span>;
+  <span class="property">padding</span>: <span class="number">12px</span> <span class="number">24px</span>;
+  <span class="property">border</span>: <span class="number">1px</span> <span class="string">solid rgba(255,255,255,0.2)</span>;
+  <span class="property">border-radius</span>: <span class="number">8px</span>;
+  <span class="property">transition</span>: <span class="string">all 0.3s ease</span>;
+}
+
+<span class="tag">.contact-links</span> <span class="tag">a</span><span class="keyword">:hover</span> {
+  <span class="property">background</span>: <span class="string">rgba(0, 122, 204, 0.2)</span>;
+  <span class="property">border-color</span>: <span class="string">#007acc</span>;
+  <span class="property">transform</span>: <span class="string">translateY(-2px)</span>;
+}
+
+<span class="comment">/* 📧 Email: abhinay2003kalkhanday@gmail.com */</span>
+<span class="comment">/* 📱 Phone: +91 9875800189 */</span>
+<span class="comment">/* 💼 LinkedIn: linkedin.com/in/abhinay-kalkhanday */</span>
+<span class="comment">/* 🐙 GitHub: github.com/Abhinay-kal */</span>
+<span class="comment">/* 🌐 Portfolio: abhinay-kal.github.io */</span>`.split('\n')
     },
     readme: {
         name: 'README.md', lang: 'Markdown',
         breadcrumb: ['abhinay-kalkhanday', 'README.md'],
-        content: [
-            { num: 1, code: '<span class="tag"># Abhinay Kalkhanday — Portfolio</span>' },
-            { num: 2, code: '' },
-            { num: 3, code: '<span class="string">> Backend Developer | Performance &amp; Distributed Systems Engineer</span>' },
-            { num: 4, code: '' },
-            { num: 5, code: '<span class="tag">## 🚀 Quick Start</span>' },
-            { num: 6, code: '<span class="text">Explore the files in the sidebar to learn more about my skills, experience, and projects.</span>' },
-            { num: 7, code: '<span class="text">You can also try using the Terminal or asking the Copilot below!</span>' }
-        ]
+        content: `<span class="tag"># Abhinay Kalkhanday — Portfolio</span>
+
+<span class="string">> Backend Developer | Performance &amp; Distributed Systems Engineer</span>
+
+<span class="tag">## 🚀 Quick Start</span>
+<span class="text">Explore the files in the sidebar to learn more about my skills, experience, and projects.</span>
+<span class="text">You can also try using the Terminal or asking the Copilot below!</span>`.split('\n')
     },
     resume: {
         name: 'Abhinay_Kalkhanday_Resume.pdf', lang: 'PDF',
         breadcrumb: ['abhinay-kalkhanday', 'Abhinay_Kalkhanday_Resume.pdf'],
-        content: [
-            { num: 1, code: '<span class="comment">Loading PDF Viewer...</span>' },
-            { num: 2, code: '<span class="keyword">Please check the real PDF file in the repository</span>' }
-        ]
+        content: `<span class="comment">Loading PDF Viewer...</span>
+<span class="keyword">Please check the real PDF file in the repository</span>`.split('\n')
     }
 };
 
@@ -351,10 +335,10 @@ function renderContent() {
     ).join('');
     
     let html = '';
-    file.content.forEach(line => {
+    file.content.forEach((code, index) => {
         html += `<div class="code-line">
-            <div class="line-number">${line.num}</div>
-            <div class="code-text">${line.code}</div>
+            <div class="line-number">${index + 1}</div>
+            <div class="code-text">${code}</div>
         </div>`;
     });
     
