@@ -8,10 +8,9 @@
 
     // Theme
     var themeButton = document.querySelector('[data-theme-toggle]');
+    // Light is the default, whatever the device setting is.
     function isDark() {
-        return root.dataset.theme
-            ? root.dataset.theme === 'dark'
-            : matchMedia('(prefers-color-scheme: dark)').matches;
+        return root.dataset.theme === 'dark';
     }
     function labelTheme() {
         var next = isDark() ? 'Light' : 'Dark';

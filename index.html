@@ -127,6 +127,35 @@
                 <div><dt>Decisions</dt><dd>Survival analysis instead of averages, so unresolved cases count. Field-level provenance. A defamation-safety layer and Right-to-Respond before anything publishes.</dd></div>
                 <div><dt>Result</dt><dd>4 judicial sources ingested with zero data loss. Delay-probability API answers in under 200ms per case, 8–10ms per case in batch.</dd></div>
             </dl>
+            <figure class="panel arch">
+                <figcaption>Architecture: nine services in Docker Compose</figcaption>
+                <div class="lane">
+                    <p>Requests</p>
+                    <ol class="flow">
+                        <li><b>Next.js 15</b> <small>dashboards and search</small></li>
+                        <li><b>FastAPI</b> <small>the API</small></li>
+                        <li><b>Redis cache</b> <small>repeat reads</small></li>
+                        <li><b>PostgreSQL 16</b> <small>records and materialised views</small></li>
+                    </ol>
+                </div>
+                <div class="lane">
+                    <p>Background work</p>
+                    <ol class="flow">
+                        <li><b>Celery beat</b> <small>starts scheduled jobs</small></li>
+                        <li><b>Redis broker</b> <small>six queues</small></li>
+                        <li><b>Celery worker</b> <small>ingest, parse, analyse</small></li>
+                        <li><b>PostgreSQL 16</b> <small>results saved</small></li>
+                    </ol>
+                </div>
+                <div class="lane">
+                    <p>Monitoring</p>
+                    <ol class="flow">
+                        <li><b>FastAPI</b> <small>exposes metrics</small></li>
+                        <li><b>Prometheus</b> <small>collects them</small></li>
+                        <li><b>Grafana</b> <small>charts them</small></li>
+                    </ol>
+                </div>
+            </figure>
         </article>
     </section>
 
@@ -202,6 +231,34 @@
             <div><dt>Result</dt><dd>Zero launch contention (2.3–4.6s warm vs. 6.7–14.8s contending), clean 429 shedding under 100 concurrent callers, and bounded-memory browser restarts.</dd></div>
             <div><dt>Trade-off</dt><dd>Isolated per-run contexts over shared browser state: small memory cost, but zero cross-request cookie leaks.</dd></div>
         </dl>
+        <figure class="panel arch">
+            <figcaption>Architecture: what one request passes through</figcaption>
+            <div class="lane">
+                <p>Admission</p>
+                <ol class="flow">
+                    <li><b>Your script or agent</b> <small>HTTP or MCP</small></li>
+                    <li><b>Cache</b> <small>if the recipe allows it</small></li>
+                    <li><b>Queue</b> <small>429 when full</small></li>
+                    <li><b>Rate limit</b> <small>per website, GCRA</small></li>
+                </ol>
+            </div>
+            <div class="lane">
+                <p>Capture</p>
+                <ol class="flow">
+                    <li><b>Warm Chrome</b> <small>leased, then recycled</small></li>
+                    <li><b>YAML recipe</b> <small>open, click, wait</small></li>
+                    <li><b>The site’s response</b> <small>read, never altered</small></li>
+                    <li><b>JSON</b> <small>returned to you</small></li>
+                </ol>
+            </div>
+        </figure>
+        <figure class="shot">
+            <a href="assets/api-everything-playground.webp">
+                <img src="assets/api-everything-playground.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                     alt="Api-everything playground: a list of recipes beside the hackernews.search recipe, showing an HTTP 200 response and the captured JSON.">
+            </a>
+            <figcaption>The built-in playground after running <code>hackernews.search</code>. Select the image to see it full size.</figcaption>
+        </figure>
     </article>
 
     <section class="block" aria-labelledby="more-title">
@@ -214,6 +271,12 @@
                 <h3>Electra-Core</h3>
                 <p class="what">Turns scanned voter-roll PDFs into clean spreadsheets.</p>
                 <p>Three computer-vision strategies, tried in turn on each page; low-confidence records go to a human review queue.</p>
+                <ol class="flow mini">
+                    <li><b>Voter-roll PDF</b> <small>scanned pages</small></li>
+                    <li><b>Three vision strategies</b> <small>tried in turn</small></li>
+                    <li><b>OCR and layout check</b></li>
+                    <li><b>Spreadsheet</b> <small>doubtful records go to a person first</small></li>
+                </ol>
                 <span class="mono">OpenCV · Tesseract · Streamlit</span>
             </a>
             <div class="card">
@@ -221,30 +284,59 @@
                 <span class="tag">Private repo</span>
                 <p class="what">Analytics platform &amp; edge licensing proxy tracking 78 accounts.</p>
                 <p>GraphQL interception (100% parity), batched Sheets reads (150+ to 1), 5-device KV proxy, and atomic OTA rollback.</p>
+                <ol class="flow mini">
+                    <li><b>78 accounts</b></li>
+                    <li><b>GraphQL interception</b></li>
+                    <li><b>Analytics dashboard</b></li>
+                </ol>
                 <span class="mono">Node.js · Express 5 · SQLite · Cloudflare KV</span>
             </div>
             <a class="card" href="https://github.com/Abhinay-kal/ai-context-engine">
                 <h3>WP AI Context</h3>
                 <p class="what">Lets a WordPress site explain its own setup to ChatGPT or Claude — no screenshots.</p>
                 <p>Plugin built from collectors, adapters and exporters; privacy filters redact keys and tokens.</p>
+                <ol class="flow mini">
+                    <li><b>Collectors and adapters</b> <small>read the site’s setup</small></li>
+                    <li><b>Privacy filters</b> <small>redact keys and tokens</small></li>
+                    <li><b>Exporters</b> <small>Markdown or JSON</small></li>
+                    <li><b>Your AI chat</b> <small>paste it in</small></li>
+                </ol>
                 <span class="mono">PHP · WordPress · JSON</span>
             </a>
             <a class="card" href="https://github.com/Abhinay-kal/Content-Operations-Automation-Platform">
                 <h3>Content Operations Automation</h3>
                 <p class="what">Decoupled job queue for browser workloads that survive crashes cleanly.</p>
                 <p>Crash-recovery finite state machine on Express 5 + SQLite with FastAPI verification and REST draft versioning.</p>
+                <ol class="flow mini">
+                    <li><b>SQLite job queue</b> <small>survives a crash</small></li>
+                    <li><b>Playwright workers</b> <small>run the browser jobs</small></li>
+                    <li><b>FastAPI verification</b></li>
+                    <li><b>Draft versioning</b> <small>over REST</small></li>
+                </ol>
                 <span class="mono">Express 5 · SQLite · FastAPI · Playwright</span>
             </a>
             <a class="card" href="https://github.com/Abhinay-kal/weekly-wayback-archiver">
                 <h3>Weekly Wayback Archiver</h3>
                 <p class="what">Saves weekly snapshots of company websites to the Internet Archive.</p>
                 <p>Sitemap discovery, URL filtering and rate-limited SPN2 submission; dry-run by default.</p>
+                <ol class="flow mini">
+                    <li><b>Every Sunday</b> <small>GitHub Actions</small></li>
+                    <li><b>Find and filter pages</b> <small>sitemaps, then HTML</small></li>
+                    <li><b>Pick pages</b> <small>one sample blog post</small></li>
+                    <li><b>Internet Archive</b> <small>rate-limited, dry-run by default</small></li>
+                </ol>
                 <span class="mono">Python · GitHub Actions</span>
             </a>
             <a class="card" href="https://github.com/Abhinay-kal/news-dashboard">
                 <h3>AI News &amp; Portal Monitor</h3>
                 <p class="what">Event-driven ingestion pipeline tracking 514 live feeds and 70 portals.</p>
                 <p>BullMQ/Redis queues, NLP story deduplication, Naive Bayes triage, and Playwright health monitoring.</p>
+                <ol class="flow mini">
+                    <li><b>514 live feeds</b></li>
+                    <li><b>BullMQ queues</b> <small>on Redis</small></li>
+                    <li><b>Dedupe and triage</b> <small>NLP, Naive Bayes</small></li>
+                    <li><b>Live dashboard</b> <small>MongoDB, Socket.IO</small></li>
+                </ol>
                 <span class="mono">TypeScript · BullMQ · Redis · MongoDB</span>
             </a>
         </div>
