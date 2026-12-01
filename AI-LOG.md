@@ -1,3 +1,11 @@
+## 2026-12-01 12:30 | Claude Code | Mock up three directions for the home page redesign
+- Changed: new mockups/ (index, a-trace, b-report, c-line, theme.js; untracked), AI-LOG.md
+- Why: user chose simple page as home, a new visual direction (mockups first), plain HTML/CSS/JS
+- Verify: browser check at 1440 and 375px, light and dark (not every combination); no sideways scroll at 375px. Real site files untouched
+- Undo: delete mockups/; git revert the docs(log) commit
+- Risks/unknown: non-résumé claims carried from the current site (LCP, 4 sources, <200ms, Next.js, scikit-learn) need confirming; mockups load Google Fonts
+- Git: branch refactor/redesign-home (from feature/portfolio-2026-sync); local only
+
 ## 2026-12-01 01:02 | Antigravity | Sync Portfolio copy, preview, Copilot prompt, and hosted resume PDF
 - Changed: Abhinay_Kalkhanday_Resume.pdf, script.js, preview.html, worker/src/prompt.js
 - Why: Align live portfolio, AI Copilot facts, and hosted PDF with updated 2026 Backend Developer resumes and fix broken GitHub/Render links
