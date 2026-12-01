@@ -1,3 +1,11 @@
+## 2026-12-01 15:31 | Claude Code | Fix the failed SonarCloud quality gate on PR #1
+- Changed: ide.html (real buttons, input labels, CDN integrity hashes), style.css, script.js (startup tab, file text as blocks)
+- Why: gate failed on reliability (44 bugs), security (4 CDN files) and duplication (file text rows)
+- Verify: ran control positions/colours before vs after, Enter/Space on 8 controls, 375px, 213 editor lines identical, node --check. Sonar itself runs only after push
+- Undo: git revert dbeece9, 9c5a530 and the "store each editor file" commit
+- Risks/unknown: jsDelivr files now unminified (confetti ~25 KB); experience.ts numbering no longer skips 20; Safari/Firefox not run
+- Git: branch refactor/redesign-home, PR #1 (Auto-fix)
+
 ## 2026-12-01 12:50 | Claude Code | Rebuild home page in direction A (Trace); move editor view to ide.html
 - Changed: index.html, home.css, home.js (new home), ide.html (was index.html), preview.html (redirect), style.css, script.js
 - Why: user picked simple page as home, new "Trace" design, plain HTML/CSS/JS
