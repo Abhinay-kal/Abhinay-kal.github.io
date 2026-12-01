@@ -2,7 +2,7 @@
 - Changed: index.html, home.css, home.js (new home), ide.html (was index.html), preview.html (redirect), style.css, script.js
 - Why: user picked simple page as home, new "Trace" design, plain HTML/CSS/JS
 - Verify: ran 375/768/1440px, light+dark (not every combination), keyboard, no-JS, redirect keeps #hash, 203-string content check. Not run: real devices, Safari/Firefox, screen reader, reduced motion, mail draft
-- Undo: git revert 608294e 410ee9e c193e35 dee3478
+- Undo: git revert --no-commit dee3478^..HEAD && git commit (while this redesign is the newest work on the branch)
 - Risks/unknown: stage auto-play removed; fonts still from Google Fonts; claims not on résumé (LCP, 4 sources, <200ms, Next.js, scikit-learn) unconfirmed; no social preview image
 - Git: branch refactor/redesign-home (includes the two feature/portfolio-2026-sync commits); local only, not pushed
 

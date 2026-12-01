@@ -60,23 +60,26 @@
     });
     pick(0, false);
 
-    // Proof chart: once, each "after" bar shrinks from its "before" length
-    var chart = document.querySelector('.proof');
-    if (chart && 'IntersectionObserver' in window && !reduceMotion.matches && chart.animate) {
-        var seen = new IntersectionObserver(function (entries) {
-            if (!entries[0].isIntersecting) return;
-            seen.disconnect();
-            chart.querySelectorAll('.row').forEach(function (row, i) {
-                var before = row.querySelector('.is-before i').getBoundingClientRect().width;
-                var afterBar = row.querySelector('.is-after i');
-                var after = afterBar.getBoundingClientRect().width;
-                var timing = { duration: 900, delay: 250 + i * 80, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'backwards' };
-                afterBar.animate([{ transform: 'scaleX(' + before / after + ')' }, { transform: 'scaleX(1)' }], timing);
-                row.querySelector('.is-after b').animate(
-                    [{ opacity: 0 }, { opacity: 0, offset: .75 }, { opacity: 1 }], timing);
-            });
-        }, { threshold: .5 });
-        seen.observe(chart);
+    // Proof chart: once, each "after" bar shrinks from its "before" length.
+    // The start frame is held from load, so the final length never flashes first.
+    if ('IntersectionObserver' in window && !reduceMotion.matches && Element.prototype.animate) {
+        document.querySelectorAll('.proof .row').forEach(function (row, i) {
+            var afterBar = row.querySelector('.is-after i');
+            var ratio = row.querySelector('.is-before i').getBoundingClientRect().width / afterBar.getBoundingClientRect().width;
+            var timing = { duration: 900, delay: 250 + i * 80, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'backwards' };
+            var animations = [
+                afterBar.animate([{ transform: 'scaleX(' + ratio + ')' }, { transform: 'scaleX(1)' }], timing),
+                row.querySelector('.is-after b').animate([{ opacity: 0 }, { opacity: 0, offset: .75 }, { opacity: 1 }], timing)
+            ];
+            animations.forEach(function (a) { a.pause(); });
+            var seen = new IntersectionObserver(function (entries) {
+                if (!entries[0].isIntersecting) return;
+                seen.disconnect();
+                animations.forEach(function (a) { a.play(); });
+            }, { threshold: 1 });
+            seen.observe(row);
+            window.addEventListener('beforeprint', function () { animations.forEach(function (a) { a.finish(); }); });
+        });
     }
 
     // Local time in Jaipur
