@@ -1,9 +1,9 @@
 ## 2026-12-01 22:45 | Claude Code | Part 1 of visuals: light by default, diagrams, one screenshot
 - Changed: home.css, home.js (light default), index.html (2 architecture diagrams, 6 card flows, screenshot), new assets/api-everything-playground.webp (86 KB)
 - Why: user asked for light default and more visuals; approved Part 1
-- Verify: ran 375/768/801/1280/1440px (no sideways scroll), theme button both ways with dark device, console clean, editor view loads. Not run: Safari/Firefox, real phone, screen reader
+- Verify: ran 375/620/768/801/1280/1440px (no sideways scroll), dark mode looked at, theme button both ways with dark device, console clean, editor view loads. Not run: Safari/Firefox, real phone, screen reader
 - Undo: git revert the "light by default, add architecture diagrams" commit
-- Risks/unknown: public judiciary repo's compose has 7 services, diagram shows the local 9; Api-everything demo.gif left out (shows 174 recipes, may not be a real recording); card flows for private/Matrix work come from the page's own text
+- Risks/unknown: public judiciary repo's compose has 7 services, diagram shows the local 9; Api-everything demo.gif left out (it shows 174 recipes, the page says 244); card flows for private/Matrix work come from the page's own text
 - Git: branch feature/visuals-light-default (also carries bugfix/live-test-fixes); local only until the user OKs the push (public repo)
 
 ## 2026-12-01 21:44 | Claude Code | Fix three problems found by testing the live site
