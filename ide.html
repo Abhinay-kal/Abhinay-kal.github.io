@@ -15,26 +15,26 @@
     <div class="titlebar">
         <div class="titlebar-left">
             <div class="titlebar-controls">
-                <span class="ctrl-close" onclick="closeWindow()" title="Close"></span>
-                <span class="ctrl-minimize" onclick="minimizeWindow()" title="Minimize"></span>
-                <span class="ctrl-maximize" onclick="maximizeWindow()" title="Full screen"></span>
+                <button type="button" class="ctrl-close" onclick="closeWindow()" title="Close"></button>
+                <button type="button" class="ctrl-minimize" onclick="minimizeWindow()" title="Minimize"></button>
+                <button type="button" class="ctrl-maximize" onclick="maximizeWindow()" title="Full screen"></button>
             </div>
             <div class="titlebar-menu">
-                <span onclick="menuAction('File')" style="cursor:pointer;">File</span>
-                <span onclick="menuAction('Edit')" style="cursor:pointer;">Edit</span>
-                <span onclick="menuAction('View')" style="cursor:pointer;">View</span>
-                <span onclick="menuAction('Go')" style="cursor:pointer;">Go</span>
-                <span onclick="menuAction('Run')" style="cursor:pointer;">Run</span>
-                <span onclick="toggleTerminal()" style="cursor:pointer;">Terminal</span>
-                <span onclick="menuAction('Help')" style="cursor:pointer;">Help</span>
+                <button type="button" onclick="menuAction('File')">File</button>
+                <button type="button" onclick="menuAction('Edit')">Edit</button>
+                <button type="button" onclick="menuAction('View')">View</button>
+                <button type="button" onclick="menuAction('Go')">Go</button>
+                <button type="button" onclick="menuAction('Run')">Run</button>
+                <button type="button" onclick="toggleTerminal()">Terminal</button>
+                <button type="button" onclick="menuAction('Help')">Help</button>
             </div>
         </div>
         <div class="titlebar-center">Abhinay Kalkhanday | Portfolio</div>
         <div class="titlebar-right">
             <a class="titlebar-home" href="./" target="_top">Home page</a>
-            <div class="titlebar-btn" title="Toggle Live Preview" onclick="togglePreview()"><i class="fas fa-columns"></i></div>
-            <div class="titlebar-btn" title="Search" onclick="document.querySelector('.activity-icon[title=Search]').click()"><i class="fas fa-search"></i></div>
-            <div class="titlebar-btn" title="More" onclick="showToast('More actions coming soon')"><i class="fas fa-ellipsis-h"></i></div>
+            <button type="button" class="titlebar-btn" title="Toggle Live Preview" onclick="togglePreview()"><i class="fas fa-columns"></i></button>
+            <button type="button" class="titlebar-btn" title="Search" onclick="document.querySelector('.activity-icon[title=Search]').click()"><i class="fas fa-search"></i></button>
+            <button type="button" class="titlebar-btn" title="More" onclick="showToast('More actions coming soon')"><i class="fas fa-ellipsis-h"></i></button>
         </div>
     </div>
 
@@ -42,14 +42,14 @@
     <div class="main-container">
         <!-- Activity Bar -->
         <div class="activity-bar">
-            <div class="activity-icon active" title="Explorer" onclick="switchActivity(this, 'Explorer')"><i class="fas fa-copy"></i></div>
-            <div class="activity-icon" title="Search" onclick="switchActivity(this, 'Search')"><i class="fas fa-search"></i></div>
-            <div class="activity-icon" title="Source Control" onclick="switchActivity(this, 'Source Control')"><i class="fas fa-code-branch"></i></div>
-            <div class="activity-icon" title="Run & Debug" onclick="switchActivity(this, 'Run & Debug')"><i class="fas fa-bug"></i></div>
-            <div class="activity-icon" title="Extensions" onclick="switchActivity(this, 'Extensions')"><i class="fas fa-puzzle-piece"></i></div>
+            <button type="button" class="activity-icon active" title="Explorer" onclick="switchActivity(this, 'Explorer')"><i class="fas fa-copy"></i></button>
+            <button type="button" class="activity-icon" title="Search" onclick="switchActivity(this, 'Search')"><i class="fas fa-search"></i></button>
+            <button type="button" class="activity-icon" title="Source Control" onclick="switchActivity(this, 'Source Control')"><i class="fas fa-code-branch"></i></button>
+            <button type="button" class="activity-icon" title="Run & Debug" onclick="switchActivity(this, 'Run & Debug')"><i class="fas fa-bug"></i></button>
+            <button type="button" class="activity-icon" title="Extensions" onclick="switchActivity(this, 'Extensions')"><i class="fas fa-puzzle-piece"></i></button>
             <div class="activity-bottom">
-                <div class="activity-icon" title="Accounts" onclick="openActivityMenu(this, 'accounts')"><i class="fas fa-user-circle"></i></div>
-                <div class="activity-icon" title="Settings" onclick="openActivityMenu(this, 'settings')"><i class="fas fa-cog"></i></div>
+                <button type="button" class="activity-icon" title="Accounts" onclick="openActivityMenu(this, 'accounts')"><i class="fas fa-user-circle"></i></button>
+                <button type="button" class="activity-icon" title="Settings" onclick="openActivityMenu(this, 'settings')"><i class="fas fa-cog"></i></button>
             </div>
         </div>
 
@@ -57,7 +57,7 @@
         <div class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <span>abhinay-kalkhanday</span>
-                <i class="fas fa-ellipsis-h" style="cursor:pointer; font-size:12px;"></i>
+                <i class="fas fa-ellipsis-h" style="font-size:12px;"></i>
             </div>
             <div class="file-tree">
                 <div class="tree-item folder">
@@ -65,43 +65,43 @@
                     <i class="fas fa-folder-open file-icon icon-folder"></i>
                     <span>src</span>
                 </div>
-                <div class="tree-item file" data-file="home" onclick="openFile('home')">
+                <button type="button" class="tree-item file" data-file="home" onclick="openFile('home')">
                     <i class="fab fa-react file-icon icon-ts"></i>
                     <span>home.tsx</span>
-                </div>
-                <div class="tree-item file" data-file="about" onclick="openFile('about')">
+                </button>
+                <button type="button" class="tree-item file" data-file="about" onclick="openFile('about')">
                     <i class="fab fa-html5 file-icon icon-html"></i>
                     <span>about.html</span>
-                </div>
-                <div class="tree-item file" data-file="projects" onclick="openFile('projects')">
+                </button>
+                <button type="button" class="tree-item file" data-file="projects" onclick="openFile('projects')">
                     <i class="fab fa-js file-icon icon-js"></i>
                     <span>projects.js</span>
-                </div>
-                <div class="tree-item file" data-file="skills" onclick="openFile('skills')">
+                </button>
+                <button type="button" class="tree-item file" data-file="skills" onclick="openFile('skills')">
                     <i class="fas fa-brackets-curly file-icon icon-json" style="font-size:11px;">{}</i>
                     <span>skills.json</span>
-                </div>
-                <div class="tree-item file" data-file="experience" onclick="openFile('experience')">
+                </button>
+                <button type="button" class="tree-item file" data-file="experience" onclick="openFile('experience')">
                     <i class="fab fa-js file-icon icon-ts"></i>
                     <span>experience.ts</span>
-                </div>
-                <div class="tree-item file" data-file="contact" onclick="openFile('contact')">
+                </button>
+                <button type="button" class="tree-item file" data-file="contact" onclick="openFile('contact')">
                     <i class="fab fa-css3-alt file-icon icon-css"></i>
                     <span>contact.css</span>
-                </div>
+                </button>
                 <div class="tree-item folder" style="margin-top: 8px;">
                     <i class="fas fa-chevron-right" style="font-size:10px; width:12px;"></i>
                     <i class="fas fa-folder file-icon icon-folder"></i>
                     <span>public</span>
                 </div>
-                <div class="tree-item file" data-file="readme" onclick="openFile('readme')">
+                <button type="button" class="tree-item file" data-file="readme" onclick="openFile('readme')">
                     <i class="fas fa-book file-icon icon-md"></i>
                     <span>README.md</span>
-                </div>
-                <div class="tree-item file" onclick="openFile('resume')">
+                </button>
+                <button type="button" class="tree-item file" onclick="openFile('resume')">
                     <i class="fas fa-file-pdf file-icon icon-pdf"></i>
                     <span>Abhinay_Kalkhanday_Resume.pdf</span>
-                </div>
+                </button>
             </div>
         </div>
 
@@ -110,13 +110,7 @@
         <div class="editor-area" style="display: flex; flex-direction: row;">
             <div class="editor-left" id="editorLeft" style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
 
-            <div class="tabs-container" id="tabsContainer">
-                <div class="tab active" data-file="home" onclick="switchTab('home')">
-                    <i class="fab fa-react" style="color:#61dafb; font-size:12px;"></i>
-                    <span>home.tsx</span>
-                    <span class="tab-close" onclick="event.stopPropagation(); closeTab('home')">×</span>
-                </div>
-            </div>
+            <div class="tabs-container" id="tabsContainer"></div>
 
             <div class="breadcrumb" id="breadcrumb">
                 <span>abhinay-kalkhanday</span>
@@ -139,15 +133,15 @@
                     <div class="terminal-actions">
                         <span title="New Terminal"><i class="fas fa-plus"></i></span>
                         <span title="Split Terminal"><i class="fas fa-columns"></i></span>
-                        <span title="Kill Terminal" onclick="clearTerminal()"><i class="fas fa-trash"></i></span>
-                        <span title="Close Panel" onclick="toggleTerminal()" style="margin-left:8px;"><i class="fas fa-times"></i></span>
+                        <button type="button" title="Kill Terminal" onclick="clearTerminal()"><i class="fas fa-trash"></i></button>
+                        <button type="button" title="Close Panel" onclick="toggleTerminal()" style="margin-left:8px;"><i class="fas fa-times"></i></button>
                     </div>
                 </div>
                 <div class="terminal-body" id="terminalBody">
                     <div class="terminal-line" style="color: var(--text-secondary);">Welcome! Type 'help' to see available commands.</div>
                     <div class="terminal-input-line">
                         <span class="terminal-prompt">abhinay@portfolio:~$ </span>
-                        <input type="text" class="terminal-input" id="terminalInput" autofocus spellcheck="false" autocomplete="off">
+                        <input type="text" class="terminal-input" id="terminalInput" aria-label="Terminal command" autofocus spellcheck="false" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -160,8 +154,8 @@
                 <div style="background: var(--bg-secondary); color: var(--text-primary); padding: 6px 12px; font-size: 12px; display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color);">
                     <span><i class="fas fa-globe"></i> Live Preview</span>
                     <div>
-                        <span style="cursor:pointer; margin-right: 12px;" onclick="window.open('./', '_blank')" title="Open in New Tab"><i class="fas fa-external-link-alt"></i></span>
-                        <span style="cursor:pointer;" onclick="togglePreview()"><i class="fas fa-times"></i></span>
+                        <button type="button" style="margin-right: 12px;" onclick="window.open('./', '_blank')" title="Open in New Tab"><i class="fas fa-external-link-alt"></i></button>
+                        <button type="button" onclick="togglePreview()" title="Close preview"><i class="fas fa-times"></i></button>
                     </div>
                 </div>
                 <iframe src="./" title="Home page preview" style="flex: 1; border: none; width: 100%;"></iframe>
@@ -172,7 +166,7 @@
         <div class="copilot-panel" id="copilotPanel">
             <div class="copilot-header">
                 <h3><i class="fas fa-robot"></i> Abhinay's Copilot</h3>
-                <span class="copilot-close" title="Close Copilot" onclick="toggleCopilot()"><i class="fas fa-times"></i></span>
+                <button type="button" class="copilot-close" title="Close Copilot" onclick="toggleCopilot()"><i class="fas fa-times"></i></button>
             </div>
             <div class="copilot-messages" id="copilotMessages">
                 <div class="copilot-welcome">
@@ -182,17 +176,17 @@
                 </div>
             </div>
             <div class="copilot-suggestions" id="copilotSuggestions">
-                <div class="copilot-suggestion" onclick="askCopilot('Tell me about Abhinay?')">Tell me about Abhinay?</div>
-                <div class="copilot-suggestion" onclick="askCopilot('What projects has Abhinay built?')">Projects</div>
-                <div class="copilot-suggestion" onclick="askCopilot('Tell me about his work experience')">Work experience</div>
-                <div class="copilot-suggestion" onclick="askCopilot('What is his tech stack?')">Tech stack</div>
-                <div class="copilot-suggestion" onclick="askCopilot('How can I contact Abhinay?')">Contact info</div>
-                <div class="copilot-suggestion" onclick="askCopilot('Tell me about his education')">Education</div>
-                <div class="copilot-suggestion" onclick="askCopilot('Show live preview')" style="background: rgba(0, 198, 255, 0.2); color: #00c6ff; border: 1px solid #00c6ff;">Show Live Preview <i class="fas fa-columns"></i></div>
+                <button type="button" class="copilot-suggestion" onclick="askCopilot('Tell me about Abhinay?')">Tell me about Abhinay?</button>
+                <button type="button" class="copilot-suggestion" onclick="askCopilot('What projects has Abhinay built?')">Projects</button>
+                <button type="button" class="copilot-suggestion" onclick="askCopilot('Tell me about his work experience')">Work experience</button>
+                <button type="button" class="copilot-suggestion" onclick="askCopilot('What is his tech stack?')">Tech stack</button>
+                <button type="button" class="copilot-suggestion" onclick="askCopilot('How can I contact Abhinay?')">Contact info</button>
+                <button type="button" class="copilot-suggestion" onclick="askCopilot('Tell me about his education')">Education</button>
+                <button type="button" class="copilot-suggestion" onclick="askCopilot('Show live preview')" style="background: rgba(0, 198, 255, 0.2); color: #00c6ff; border: 1px solid #00c6ff;">Show Live Preview <i class="fas fa-columns"></i></button>
             </div>
             <div class="copilot-input-area">
                 <div class="copilot-input-wrapper">
-                    <textarea class="copilot-input" id="copilotInput" placeholder="Ask about Abhinay..." rows="1"></textarea>
+                    <textarea class="copilot-input" id="copilotInput" aria-label="Message to Abhinay’s Copilot" placeholder="Ask about Abhinay..." rows="1"></textarea>
                     <button class="copilot-send" aria-label="Send message" onclick="sendCopilotMessage()"><i class="fas fa-paper-plane"></i></button>
                 </div>
             </div>

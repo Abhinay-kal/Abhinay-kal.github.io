@@ -569,6 +569,7 @@ document.getElementById('copilotInput').addEventListener('keydown', e => {
 });
 
 // Initialize UI
+updateTabsUI();
 renderContent();
 
 // Resizer logic
@@ -953,7 +954,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeActivityMenu(); });
 
-// Keyboard access: let clickable divs and spans be focused and pressed like buttons
+// Keyboard access for what is still a clickable div or span (tabs, menu items made here)
 const CLICKABLE = '[onclick]:not(button):not(a):not(input):not(textarea), .tab, div.activity-menu-item';
 
 function makeFocusable() {
