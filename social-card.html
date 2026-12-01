@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Social preview card — Abhinay Kalkhanday</title>
+<!--
+  Design source for social-card.png (1200×630, the image shown when the site is shared).
+  Light colours only, on purpose. To regenerate after editing:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+    --force-device-scale-factor=1 --hide-scrollbars --window-size=1200,630 \
+    --virtual-time-budget=5000 --screenshot=social-card.png social-card.html
+-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        width: 1200px; height: 630px; overflow: hidden; padding: 56px 72px 48px;
+        display: flex; flex-direction: column; justify-content: space-between;
+        background: #f7f8fa; color: #10172a; border-top: 10px solid #3436e0;
+        font-family: Archivo, system-ui, sans-serif;
+    }
+    .who { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; font-size: 30px; font-weight: 700; }
+    .who span { font: 500 22px/1 "IBM Plex Mono", ui-monospace, monospace; color: #59627a; }
+    h1 { font-size: 76px; line-height: 1.02; letter-spacing: -.02em; font-weight: 750; font-stretch: 112%; max-width: 1000px; text-wrap: balance; }
+    .proof { background: #fff; border: 1px solid #dde1ea; border-radius: 16px; padding: 26px 32px 30px; }
+    .label { display: flex; justify-content: space-between; margin-bottom: 18px; font-size: 24px; font-weight: 700; }
+    .label span { font-weight: 500; color: #59627a; }
+    .bar { display: flex; align-items: center; gap: 18px; font: 500 28px/1 "IBM Plex Mono", ui-monospace, monospace; color: #59627a; white-space: nowrap; }
+    .bar + .bar { margin-top: 14px; color: #3436e0; }
+    /* Both bars share one scale: width = seconds / 45. */
+    .bar i { display: block; flex: none; height: 30px; border-radius: 4px; background: #c3c8d6; width: 780px; }
+    .bar + .bar i { background: #3436e0; width: calc(780px * 5.6 / 45); }
+</style>
+</head>
+<body>
+    <p class="who">Abhinay Kalkhanday <span>Backend Developer</span></p>
+    <h1>I build systems that stay up when things break.</h1>
+    <div class="proof">
+        <p class="label">Page load across 14 production sites <span>8× faster</span></p>
+        <div class="bar"><i></i>45s before</div>
+        <div class="bar"><i></i>5.6s after</div>
+    </div>
+</body>
+</html>
