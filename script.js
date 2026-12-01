@@ -784,7 +784,9 @@ function showToast(message) {
     toast.style.alignItems = 'center';
     toast.style.gap = '10px';
     toast.style.transform = 'translateX(150%)';
-    toast.style.transition = 'transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+    toast.style.transition = matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'none'
+        : 'transform 250ms cubic-bezier(0.23, 1, 0.32, 1)';
     
     toast.innerHTML = `<i class="fas fa-bell" style="color: var(--accent);"></i> <span>${message}</span>`;
     document.body.appendChild(toast);
@@ -797,7 +799,7 @@ function showToast(message) {
     // Animate out and remove
     setTimeout(() => {
         toast.style.transform = 'translateX(150%)';
-        setTimeout(() => toast.remove(), 400);
+        setTimeout(() => toast.remove(), 250);
     }, 3000);
 }
 
@@ -822,13 +824,13 @@ function closeWindow() {
 
 function minimizeWindow() {
     const container = document.querySelector('.main-container');
-    container.style.transition = 'all 0.5s ease-in';
+    container.style.transition = 'transform 250ms cubic-bezier(0.23, 1, 0.32, 1)';
     container.style.transform = 'translateY(100vh)';
     
     showToast("Wait, where did it go? Oh right, this is just a website! Bring it back!");
     
     setTimeout(() => {
-        container.style.transition = 'all 0.5s ease-out';
+        container.style.transition = 'transform 250ms cubic-bezier(0.23, 1, 0.32, 1)';
         container.style.transform = 'translateY(0)';
     }, 2500);
 }
@@ -950,3 +952,25 @@ document.addEventListener('click', e => {
     if (!e.target.closest('#activityMenu') && !e.target.closest('.activity-bottom')) closeActivityMenu();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeActivityMenu(); });
+
+// Keyboard access: let clickable divs and spans be focused and pressed like buttons
+const CLICKABLE = '[onclick]:not(button):not(a):not(input):not(textarea), .tab, div.activity-menu-item';
+
+function makeFocusable() {
+    document.querySelectorAll(CLICKABLE).forEach(el => {
+        if (el.hasAttribute('tabindex')) return;
+        el.tabIndex = 0;
+        el.setAttribute('role', 'button');
+        if (!el.textContent.trim() && el.title) el.setAttribute('aria-label', el.title);
+        if (el.classList.contains('tab-close')) el.setAttribute('aria-label', 'Close tab');
+    });
+}
+
+document.addEventListener('keydown', e => {
+    if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches(CLICKABLE)) return;
+    e.preventDefault();
+    e.target.click();
+});
+
+new MutationObserver(makeFocusable).observe(document.body, { childList: true, subtree: true });
+makeFocusable();
