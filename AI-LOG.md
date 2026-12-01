@@ -1,0 +1,31 @@
+## 2026-12-01 15:31 | Claude Code | Fix the failed SonarCloud quality gate on PR #1
+- Changed: ide.html (real buttons, input labels, CDN integrity hashes), style.css, script.js (startup tab, file text as blocks)
+- Why: gate failed on reliability (44 bugs), security (4 CDN files) and duplication (file text rows)
+- Verify: ran control positions/colours before vs after, Enter/Space on 8 controls, 375px, 213 editor lines identical, node --check. Sonar itself runs only after push
+- Undo: git revert dbeece9, 9c5a530 and the "store each editor file" commit
+- Risks/unknown: jsDelivr files now unminified (confetti ~25 KB); experience.ts numbering no longer skips 20; Safari/Firefox not run
+- Git: branch refactor/redesign-home, PR #1 (Auto-fix)
+
+## 2026-12-01 12:50 | Claude Code | Rebuild home page in direction A (Trace); move editor view to ide.html
+- Changed: index.html, home.css, home.js (new home), ide.html (was index.html), preview.html (redirect), style.css, script.js
+- Why: user picked simple page as home, new "Trace" design, plain HTML/CSS/JS
+- Verify: ran 375/768/1440px, light+dark (not every combination), keyboard, no-JS, redirect keeps #hash, 203-string content check. Not run: real devices, Safari/Firefox, screen reader, reduced motion, mail draft
+- Undo: git revert --no-commit dee3478^..HEAD && git commit (while this redesign is the newest work on the branch)
+- Risks/unknown: stage auto-play removed; fonts still from Google Fonts; claims not on résumé (LCP, 4 sources, <200ms, Next.js, scikit-learn) unconfirmed; no social preview image
+- Git: branch refactor/redesign-home (includes the two feature/portfolio-2026-sync commits); pushed and PR to main opened with the user's OK (public repo)
+
+## 2026-12-01 12:30 | Claude Code | Mock up three directions for the home page redesign
+- Changed: new mockups/ (index, a-trace, b-report, c-line, theme.js; untracked), AI-LOG.md
+- Why: user chose simple page as home, a new visual direction (mockups first), plain HTML/CSS/JS
+- Verify: browser check at 1440 and 375px, light and dark (not every combination); no sideways scroll at 375px. Real site files untouched
+- Undo: delete mockups/; git revert the docs(log) commit
+- Risks/unknown: non-résumé claims carried from the current site (LCP, 4 sources, <200ms, Next.js, scikit-learn) need confirming; mockups load Google Fonts
+- Git: branch refactor/redesign-home (from feature/portfolio-2026-sync); local only
+
+## 2026-12-01 01:02 | Antigravity | Sync Portfolio copy, preview, Copilot prompt, and hosted resume PDF
+- Changed: Abhinay_Kalkhanday_Resume.pdf, script.js, preview.html, worker/src/prompt.js
+- Why: Align live portfolio, AI Copilot facts, and hosted PDF with updated 2026 Backend Developer resumes and fix broken GitHub/Render links
+- Verify: node --check (script.js, prompt.js), preview JSON template roundtrip, cmp -s PDF match; live browser render & wrangler deploy not run
+- Undo: git revert ece9618 (or reset main before branch feature/portfolio-2026-sync)
+- Risks/unknown: Interactive browser test & Cloudflare Worker deploy pending; remote is public (waiting user approval to push)
+- Git: branch feature/portfolio-2026-sync (commit ece9618, plus AI-LOG commit; local only, awaiting --allow-public approval)

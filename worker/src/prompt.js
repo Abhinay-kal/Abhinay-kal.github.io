@@ -14,20 +14,20 @@ Name: Abhinay Kalkhanday. Based in Jaipur, Rajasthan, India. Open to 2026 roles.
 Education: B.Tech in Computer Science (IoT & Intelligent Systems), Manipal University Jaipur, expected graduation 2026.
 
 Experience:
-- Backend Developer, Matrix Education (Jaipur), Jan 2026 - present.
-  * Improved performance across 12 production websites: load time 45s to 5.6s, LCP 9.6s to 0.9s, TTFB 4.0s to 0.3s.
-  * Supports platforms serving 31k monthly visitors and 388k requests/month; optimizes CDN delivery and caching with Cloudflare.
-  * Designed reusable CMS architectures and browser automation workflows with Playwright and Express.js across multiple production sites.
-  * Investigated and mitigated a production SEO spam incident: audited database records, hardened deployments, added automated dependency vulnerability monitoring.
-- Intern, ATS & SCADA Systems, Jaipur Metro Rail Corporation, May-June 2024. Analyzed ATS & SCADA architectures and wrote a technical training suite that became standard onboarding material for new interns.
+- Backend Developer (Intern: Jan–Jun 2026), Matrix Education (Jaipur), Jan 2026 - present.
+  * Architected 3-layer caching (origin, Cloudflare edge, browser) across 14 production sites, cutting TTFB from 4.0s to 0.3s, page load from 45s to 5-6s, and fixing a 1 req/s polling leak.
+  * Engineered a decoupled Express 5 + SQLite job queue (crash-recovery FSM, backoff retries) with Playwright workers, FastAPI verification, and REST draft versioning, cutting n8n LLM overhead.
+  * Built an event-driven ingestion pipeline (TypeScript, BullMQ/Redis, MongoDB, Socket.IO) processing 514 live feeds with NLP deduplication and automated health monitoring across 70 portals.
+  * Automated 0-LLM-token QA and regression checks across 12 production sites via GitHub Actions CI/CD, Playwright, Vitest, and Jira Cloud REST v3 ticket auto-triage.
+  * Hardened 14 production deployments via RPC endpoint locks, Dependabot supply-chain alerts, weekly GitLab backups, and OWASP ZAP scans.
+- Intern, ATS & SCADA Systems, Jaipur Metro Rail Corporation, May-June 2024. Analyzed Automatic Train Supervision (ATS) & SCADA architectures and authored onboarding documentation adopted for incoming interns.
 
 Projects:
-- Content Operations Automation Platform (Node.js, Express.js, Playwright, SQLite, PM2): stateful job orchestration for long-running browser workloads with persistent queues, priority scheduling and durable job storage. Crash recovery via a finite state machine (8 worker states, 7 failure categories, up to 5 recovery attempts) restores service within 60 seconds. Automates maintenance of stale or low-quality articles and routes rewritten drafts to a human review queue before publication.
-- Judicial Transparency Delay Analytics Platform (FastAPI, PostgreSQL, Redis, Celery, Docker, Next.js): aggregates public court data from 4 Indian judicial sources to find delay patterns, adjournments and case lifecycle trends. Resilient ingestion with schema validation, anomaly detection, audit logging and automated recovery. 29 Celery tasks plus scheduled retraining. ML models for case duration prediction, hearing outcome classification and delay severity detection.
-- Electra-Core, Intelligent Voter Roll Extraction Platform (OpenCV, Tesseract OCR, Streamlit): extracts structured voter records from degraded voter-roll PDFs. 4 extraction strategies with automatic fallback, 5 validation rules that route low-confidence records to manual review, a human-in-the-loop Streamlit review UI, Excel export. Processes 26-page rolls with up to 780 records in about 30-75 seconds with end-to-end traceability.
-- Incident Impact Mapper: live demo at incident-impact-mapper.onrender.com.
-- Other public repos on GitHub: WP AI Context (WordPress plugin that exports site context for AI assistants), Weekly Wayback Archiver, AI News Dashboard.
+- Judicial Delay Analytics Platform (FastAPI, PostgreSQL, Redis, Celery, Alembic, Docker): 3-tier cache (in-memory, Redis, Postgres materialized views & pg_trgm), rate limiting, Prometheus; 9-service Docker stack with 6-queue priority Celery pipeline; Kaplan-Meier survival and delay-detection pipeline serving single-case lookups and up-to-1,000-case batch scoring APIs.
+- Api-everything (Python, FastAPI, asyncio, Playwright, Prometheus, pytest): wraps websites lacking public APIs into 244 verified REST endpoints with bounded queues, HTTP 429 backpressure, per-domain GCRA rate limiting, pre-warmed isolated browsers (2.3-4.6s warm vs. 6.7-14.8s contending), 100-caller overload shedding verified, Bearer and DNS-rebinding guards.
+- Quora & Reddit Activity Dashboard (Node.js, Express 5, SQLite, Cloudflare Workers/KV, Playwright; Private Repo): tracks 78 accounts; eliminates Google Sheets 429 failures via TTL caches & batch writes (150+ to 1 read); GraphQL interception achieving 100% parity benchmark; Cloudflare Workers + KV 5-device licensing proxy and atomic auto-updater with DB rollback.
+- Other repos on GitHub: Content Operations Automation Platform, WP AI Context, Weekly Wayback Archiver, AI News Dashboard, Electra-Core.
 
-Skills: Languages: Java, Python, JavaScript, PHP, SQL. Backend: FastAPI, Express.js, Node.js, REST APIs. Databases: PostgreSQL, Redis, SQLite, MySQL, MongoDB. Infrastructure: Docker, Git, GitHub Actions, Cloudflare, Postman. Automation: Playwright, browser automation, job queues, workflow orchestration. ML/AI: Scikit-learn, spaCy, OpenCV, Tesseract OCR. Frontend: HTML5, CSS3, vanilla JavaScript.
+Skills: Languages: Python, TypeScript, JavaScript, SQL, Java (basic). Backend & APIs: FastAPI, Node.js, Express 5, Celery, BullMQ, REST APIs, GCRA Rate Limiting, Idempotency Guards. Databases & Caching: PostgreSQL (pg_trgm, Materialized Views), Redis, SQLite, MongoDB, Alembic. Infra, Security & Testing: Docker, Cloudflare Workers/KV, GitHub Actions (CI/CD), GitLab, Prometheus, Playwright, Pytest, Vitest, OWASP ZAP.
 
 Focus: building production systems that stay up when things break (performance engineering, resilient automation, data pipelines).`;

@@ -1,222 +1,335 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abhinay Kalkhanday | Portfolio</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fira-code@5.0.0/index.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhinay Kalkhanday — Backend Developer</title>
+<meta name="description" content="Backend developer building resilient backend, automation and data systems. Cut time to first byte from 4.0s to 0.3s across 14 production sites. Open to backend roles.">
+<link rel="canonical" href="https://abhinay-kal.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abhinay-kal.github.io/">
+<meta property="og:title" content="Abhinay Kalkhanday — Backend Developer">
+<meta property="og:description" content="I build systems that stay up when things break. 14 production sites, 8× faster.">
+<meta name="twitter:card" content="summary">
+<script>
+    document.documentElement.className = 'js';
+    try {
+        var saved = localStorage.getItem('ak-portfolio-theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="home.css">
+<script src="home.js" defer></script>
 </head>
 <body>
-    <!-- Title Bar -->
-    <div class="titlebar">
-        <div class="titlebar-left">
-            <div class="titlebar-controls">
-                <span class="ctrl-close" onclick="closeWindow()" title="Close"></span>
-                <span class="ctrl-minimize" onclick="minimizeWindow()" title="Minimize"></span>
-                <span class="ctrl-maximize" onclick="maximizeWindow()" title="Full screen"></span>
-            </div>
-            <div class="titlebar-menu">
-                <span onclick="menuAction('File')" style="cursor:pointer;">File</span>
-                <span onclick="menuAction('Edit')" style="cursor:pointer;">Edit</span>
-                <span onclick="menuAction('View')" style="cursor:pointer;">View</span>
-                <span onclick="menuAction('Go')" style="cursor:pointer;">Go</span>
-                <span onclick="menuAction('Run')" style="cursor:pointer;">Run</span>
-                <span onclick="toggleTerminal()" style="cursor:pointer;">Terminal</span>
-                <span onclick="menuAction('Help')" style="cursor:pointer;">Help</span>
-            </div>
-        </div>
-        <div class="titlebar-center">Abhinay Kalkhanday | Portfolio</div>
-        <div class="titlebar-right">
-            <div class="titlebar-btn" title="Toggle Live Preview" onclick="togglePreview()"><i class="fas fa-columns"></i></div>
-            <div class="titlebar-btn" title="Search" onclick="document.querySelector('.activity-icon[title=Search]').click()"><i class="fas fa-search"></i></div>
-            <div class="titlebar-btn" title="More" onclick="showToast('More actions coming soon')"><i class="fas fa-ellipsis-h"></i></div>
-        </div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+    <div class="wrap">
+        <a class="brand" href="#top">Abhinay Kalkhanday</a>
+        <button type="button" class="btn menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+            <a href="#work">Work</a>
+            <a href="#system">System</a>
+            <a href="#experience">Experience</a>
+            <a href="#principles">Principles</a>
+            <a href="#contact">Contact</a>
+            <a class="ide-link" href="ide.html">Open as IDE</a>
+            <button type="button" class="btn" data-theme-toggle>Theme</button>
+            <a class="btn primary" href="Abhinay_Kalkhanday_Resume.pdf" download>Résumé ↓</a>
+        </nav>
     </div>
+</header>
 
-    <!-- Main Container -->
-    <div class="main-container">
-        <!-- Activity Bar -->
-        <div class="activity-bar">
-            <div class="activity-icon active" title="Explorer" onclick="switchActivity(this, 'Explorer')"><i class="fas fa-copy"></i></div>
-            <div class="activity-icon" title="Search" onclick="switchActivity(this, 'Search')"><i class="fas fa-search"></i></div>
-            <div class="activity-icon" title="Source Control" onclick="switchActivity(this, 'Source Control')"><i class="fas fa-code-branch"></i></div>
-            <div class="activity-icon" title="Run & Debug" onclick="switchActivity(this, 'Run & Debug')"><i class="fas fa-bug"></i></div>
-            <div class="activity-icon" title="Extensions" onclick="switchActivity(this, 'Extensions')"><i class="fas fa-puzzle-piece"></i></div>
-            <div class="activity-bottom">
-                <div class="activity-icon" title="Accounts" onclick="openActivityMenu(this, 'accounts')"><i class="fas fa-user-circle"></i></div>
-                <div class="activity-icon" title="Settings" onclick="openActivityMenu(this, 'settings')"><i class="fas fa-cog"></i></div>
+<main class="wrap" id="main">
+    <section class="hero" id="top">
+        <div>
+            <p class="mono">Backend Developer · Jaipur, India<span id="clock"></span> · Open to backend roles</p>
+            <h1>I build systems that stay up when things break.</h1>
+        </div>
+        <div>
+            <p class="lede">I make production systems faster and build data platforms that survive messy, real-world input. Backend Developer at Matrix Education (Intern: Jan–Jun 2026); B.Tech CSE ’26, Manipal University Jaipur.</p>
+            <div class="actions">
+                <a class="btn primary" href="#work">See the work ↓</a>
+                <a class="btn" href="#contact">Get in touch</a>
             </div>
         </div>
+        <dl class="facts">
+            <dt>Now</dt><dd>Backend Developer, Matrix Education</dd>
+            <dt>Study</dt><dd>B.Tech CSE, Manipal University Jaipur ’26</dd>
+            <dt>Stack</dt><dd>FastAPI · TypeScript · PostgreSQL · Redis · Playwright</dd>
+        </dl>
+    </section>
 
-        <!-- Sidebar -->
-        <div class="sidebar" id="sidebar">
-            <div class="sidebar-header">
-                <span>abhinay-kalkhanday</span>
-                <i class="fas fa-ellipsis-h" style="cursor:pointer; font-size:12px;"></i>
+    <section id="proof" aria-labelledby="proof-title">
+        <div class="panel proof">
+            <div class="head">
+                <h2 id="proof-title">14 production sites. 8× faster.</h2>
+                <p>Matrix Education, 2026. End-to-end 3-layer caching (origin, Cloudflare edge, browser) cutting backend TTFB 13× and page load 8×.</p>
             </div>
-            <div class="file-tree">
-                <div class="tree-item folder">
-                    <i class="fas fa-chevron-down" style="font-size:10px; width:12px;"></i>
-                    <i class="fas fa-folder-open file-icon icon-folder"></i>
-                    <span>src</span>
+            <div class="legend" aria-hidden="true"><span><i></i>Before</span><span class="is-after"><i></i>After</span></div>
+            <div class="row">
+                <div><b>Time to First Byte</b><small>How fast the server responds</small></div>
+                <div class="track">
+                    <div class="bar is-before" style="--f:.0889"><i></i><span><span class="visually-hidden">Before </span>4.0s</span></div>
+                    <div class="bar is-after" style="--f:.0067"><i></i><b><span class="visually-hidden">After </span>0.3s</b></div>
                 </div>
-                <div class="tree-item file" data-file="home" onclick="openFile('home')">
-                    <i class="fab fa-react file-icon icon-ts"></i>
-                    <span>home.tsx</span>
+            </div>
+            <div class="row">
+                <div><b>Page load</b><small>Time until the page is usable</small></div>
+                <div class="track">
+                    <div class="bar is-before" style="--f:1"><i></i><span><span class="visually-hidden">Before </span>45s</span></div>
+                    <div class="bar is-after" style="--f:.1244"><i></i><b><span class="visually-hidden">After </span>5.6s</b></div>
                 </div>
-                <div class="tree-item file" data-file="about" onclick="openFile('about')">
-                    <i class="fab fa-html5 file-icon icon-html"></i>
-                    <span>about.html</span>
+            </div>
+            <div class="row">
+                <div><b>Largest Contentful Paint</b><small>Time until the main content appears</small></div>
+                <div class="track">
+                    <div class="bar is-before" style="--f:.2133"><i></i><span><span class="visually-hidden">Before </span>9.6s</span></div>
+                    <div class="bar is-after" style="--f:.02"><i></i><b><span class="visually-hidden">After </span>0.9s</b></div>
                 </div>
-                <div class="tree-item file" data-file="projects" onclick="openFile('projects')">
-                    <i class="fab fa-js file-icon icon-js"></i>
-                    <span>projects.js</span>
+            </div>
+            <div class="axis" aria-hidden="true">
+                <span></span>
+                <div><span style="--f:0">0s</span><span style="--f:.2222">10</span><span style="--f:.4444">20</span><span style="--f:.6667">30</span><span style="--f:.8889">40</span><span style="--f:1">45s</span></div>
+            </div>
+            <p class="note">All bars share one time scale.</p>
+        </div>
+        <ul class="shipped">
+            <li>Shipped for</li>
+            <li>Matrix Education</li>
+            <li>Jaipur Metro Rail Corporation</li>
+            <li>Open-Source &amp; SaaS Tools</li>
+        </ul>
+    </section>
+
+    <section class="block" id="work" aria-labelledby="work-title">
+        <div class="head"><h2 id="work-title">Built for the day the input is wrong.</h2></div>
+        <article>
+            <p class="mono">Case 01 · Full-stack · Data · ML</p>
+            <div class="head case-head">
+                <h3>Judicial Delay Analytics Platform</h3>
+                <a href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform">Source on GitHub →</a>
+            </div>
+            <p class="summary">Makes court delays in India measurable: which cases are stalling, why, and how that compares to the norm.</p>
+            <p class="stack">FastAPI · Next.js 15 · PostgreSQL · Redis · Celery · scikit-learn</p>
+            <dl class="grid-2">
+                <div><dt>Problem</dt><dd>Court data is spread across eCourts and NJDG pages and PDFs. Delays get argued about anecdotally, never measured.</dd></div>
+                <div><dt>Constraints</dt><dd>Sources change without notice. Statements about judges must be legally defensible. Every figure has to be traceable to its source.</dd></div>
+                <div><dt>Decisions</dt><dd>Survival analysis instead of averages, so unresolved cases count. Field-level provenance. A defamation-safety layer and Right-to-Respond before anything publishes.</dd></div>
+                <div><dt>Result</dt><dd>4 judicial sources ingested with zero data loss. Delay-probability API answers in under 200ms per case, 8–10ms per case in batch.</dd></div>
+            </dl>
+        </article>
+    </section>
+
+    <section class="block" id="system" aria-labelledby="system-title">
+        <div class="head">
+            <h2 id="system-title">From a court PDF to a published number.</h2>
+            <p>Six stages, each with its own failure mode.<span class="js-only"> Click a stage to see what it guards against.</span></p>
+        </div>
+        <div class="pipeline">
+            <ol class="spans">
+                <li style="--i:0"><button type="button" class="span-btn" aria-controls="stage-1" aria-pressed="false">01 Collect <span>eCourts · NJDG</span></button></li>
+                <li style="--i:1"><button type="button" class="span-btn" aria-controls="stage-2" aria-pressed="false">02 Ingest <span>parse · dedupe</span></button></li>
+                <li style="--i:2"><button type="button" class="span-btn" aria-controls="stage-3" aria-pressed="false">03 Store <span>Postgres · provenance</span></button></li>
+                <li style="--i:3"><button type="button" class="span-btn" aria-controls="stage-4" aria-pressed="false">04 Analyse <span>Celery · ML</span></button></li>
+                <li style="--i:4"><button type="button" class="span-btn" aria-controls="stage-5" aria-pressed="false">05 Verify <span>safety · right to respond</span></button></li>
+                <li style="--i:5"><button type="button" class="span-btn" aria-controls="stage-6" aria-pressed="false">06 Serve <span>cache · Next.js</span></button></li>
+            </ol>
+            <div aria-live="polite">
+                <article class="panel stage" id="stage-1">
+                    <p class="stage-meta mono"><span>Stage 01 / 06</span><span>BeautifulSoup · PyMuPDF</span></p>
+                    <h3>Collect from eCourts and NJDG</h3>
+                    <p>Scrapers pull case histories, hearings, orders and judge assignments from public court portals — both HTML pages and PDF orders.</p>
+                    <p class="guard"><b>What it guards against</b>Portals change layout without notice. Scrapers run against saved HTML/PDF fixtures, so a broken parser fails a test instead of silently producing bad data.</p>
+                </article>
+                <article class="panel stage" id="stage-2">
+                    <p class="stage-meta mono"><span>Stage 02 / 06</span><span>Pydantic · pg_trgm</span></p>
+                    <h3>Parse, clean, deduplicate</h3>
+                    <p>Raw records are normalised into Court, Judge, Case, Hearing, Adjournment and Order entities, validated against strict schemas and deduplicated.</p>
+                    <p class="guard"><b>What it guards against</b>Schema validation and anomaly detection quarantine malformed records; audit logs and automated recovery mean a bad batch never corrupts good data.</p>
+                </article>
+                <article class="panel stage" id="stage-3">
+                    <p class="stage-meta mono"><span>Stage 03 / 06</span><span>PostgreSQL · SQLAlchemy 2</span></p>
+                    <h3>Store with provenance</h3>
+                    <p>Every field carries its origin: which source, when it was ingested, and a confidence score. Trigram GIN indexes make fuzzy case search fast.</p>
+                    <p class="guard"><b>What it guards against</b>Any published figure can be traced back to the exact document it came from — essential when the subject is a sitting judge.</p>
+                </article>
+                <article class="panel stage" id="stage-4">
+                    <p class="stage-meta mono"><span>Stage 04 / 06</span><span>Celery · Redis · scikit-learn</span></p>
+                    <h3>Analyse in the background</h3>
+                    <p>Workers run Kaplan-Meier survival models, dormancy scoring and a three-phase deliberate-delay detector that turns adjournment patterns into a probability.</p>
+                    <p class="guard"><b>What it guards against</b>Survival analysis counts cases that are still open instead of ignoring them, so delay estimates aren’t biased toward the cases that happened to finish.</p>
+                </article>
+                <article class="panel stage" id="stage-5">
+                    <p class="stage-meta mono"><span>Stage 05 / 06</span><span>Moderation · Right to Respond</span></p>
+                    <h3>Check before publishing</h3>
+                    <p>A defamation-safety layer separates statistical fact from claims. Judges, advocates and officials can submit verified corrections before anything goes public.</p>
+                    <p class="guard"><b>What it guards against</b>Accurate-but-unfair framing. The platform reports measurements, not accusations, and gives the people measured a channel to respond.</p>
+                </article>
+                <article class="panel stage" id="stage-6">
+                    <p class="stage-meta mono"><span>Stage 06 / 06</span><span>FastAPI · L1/L2/L3 cache · Next.js 15</span></p>
+                    <h3>Serve fast, openly</h3>
+                    <p>A three-tier cache (in-memory, Redis, materialised views) feeds public dashboards, case timelines, a delay heatmap and downloadable open data.</p>
+                    <p class="guard"><b>What it guards against</b>Heavy analytics never run on a page view. Single-case scoring answers in under 200ms.</p>
+                </article>
+            </div>
+        </div>
+        <div class="panel broke">
+            <h3>What broke, and the fix</h3>
+            <p>The batch-analysis endpoint returned 200 OK with zero results. The route was returning a plain dict where FastAPI expected the Pydantic model, so response validation dropped the payload without an error. I returned the model itself and added tests for mixed valid and invalid batches.</p>
+        </div>
+    </section>
+
+    <article class="block" id="api-everything">
+        <p class="mono">Case 02 · API infrastructure · Concurrency</p>
+        <div class="head case-head">
+            <h3>Api-everything</h3>
+            <a href="https://github.com/Abhinay-kal/Api-everything">Source on GitHub →</a>
+        </div>
+        <p class="summary">Turns websites lacking public APIs into 244 verified REST endpoints with HTTP 429 backpressure and GCRA rate limiting.</p>
+        <p class="stack">Python · FastAPI · asyncio · Playwright · Prometheus · pytest</p>
+        <dl class="grid-3">
+            <div><dt>How</dt><dd>Async FastAPI + Playwright browser pool with per-domain GCRA virtual scheduling, bounded queues, timeout budgets, and pre-warmed isolated contexts.</dd></div>
+            <div><dt>Result</dt><dd>Zero launch contention (2.3–4.6s warm vs. 6.7–14.8s contending), clean 429 shedding under 100 concurrent callers, and bounded-memory browser restarts.</dd></div>
+            <div><dt>Trade-off</dt><dd>Isolated per-run contexts over shared browser state: small memory cost, but zero cross-request cookie leaks.</dd></div>
+        </dl>
+    </article>
+
+    <section class="block" aria-labelledby="more-title">
+        <div class="head">
+            <h2 id="more-title">More things I’ve built</h2>
+            <a href="https://github.com/Abhinay-kal">All on GitHub →</a>
+        </div>
+        <div class="cards">
+            <a class="card" href="https://github.com/Abhinay-kal/Electra-Core-Intelligent-Voter-Roll-Extraction-Platform">
+                <h3>Electra-Core</h3>
+                <p class="what">Turns scanned voter-roll PDFs into clean spreadsheets.</p>
+                <p>Three computer-vision strategies, tried in turn on each page; low-confidence records go to a human review queue.</p>
+                <span class="mono">OpenCV · Tesseract · Streamlit</span>
+            </a>
+            <div class="card">
+                <h3>Quora &amp; Reddit Dashboard</h3>
+                <span class="tag">Private repo</span>
+                <p class="what">Analytics platform &amp; edge licensing proxy tracking 78 accounts.</p>
+                <p>GraphQL interception (100% parity), batched Sheets reads (150+ to 1), 5-device KV proxy, and atomic OTA rollback.</p>
+                <span class="mono">Node.js · Express 5 · SQLite · Cloudflare KV</span>
+            </div>
+            <a class="card" href="https://github.com/Abhinay-kal/ai-context-engine">
+                <h3>WP AI Context</h3>
+                <p class="what">Lets a WordPress site explain its own setup to ChatGPT or Claude — no screenshots.</p>
+                <p>Plugin built from collectors, adapters and exporters; privacy filters redact keys and tokens.</p>
+                <span class="mono">PHP · WordPress · JSON</span>
+            </a>
+            <a class="card" href="https://github.com/Abhinay-kal/Content-Operations-Automation-Platform">
+                <h3>Content Operations Automation</h3>
+                <p class="what">Decoupled job queue for browser workloads that survive crashes cleanly.</p>
+                <p>Crash-recovery finite state machine on Express 5 + SQLite with FastAPI verification and REST draft versioning.</p>
+                <span class="mono">Express 5 · SQLite · FastAPI · Playwright</span>
+            </a>
+            <a class="card" href="https://github.com/Abhinay-kal/weekly-wayback-archiver">
+                <h3>Weekly Wayback Archiver</h3>
+                <p class="what">Saves weekly snapshots of company websites to the Internet Archive.</p>
+                <p>Sitemap discovery, URL filtering and rate-limited SPN2 submission; dry-run by default.</p>
+                <span class="mono">Python · GitHub Actions</span>
+            </a>
+            <a class="card" href="https://github.com/Abhinay-kal/news-dashboard">
+                <h3>AI News &amp; Portal Monitor</h3>
+                <p class="what">Event-driven ingestion pipeline tracking 514 live feeds and 70 portals.</p>
+                <p>BullMQ/Redis queues, NLP story deduplication, Naive Bayes triage, and Playwright health monitoring.</p>
+                <span class="mono">TypeScript · BullMQ · Redis · MongoDB</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="block" id="experience" aria-labelledby="experience-title">
+        <div class="head">
+            <h2 id="experience-title">Where I’ve shipped.</h2>
+            <a href="Abhinay_Kalkhanday_Resume.pdf" download>Full résumé (PDF) ↓</a>
+        </div>
+        <ol class="jobs">
+            <li class="job">
+                <div><h3>Matrix Education</h3><span class="mono">Jan 2026 — now</span></div>
+                <div><b>Backend Developer (Intern: Jan–Jun 2026)</b><p>Cut TTFB 4.0s → 0.3s across 14 production sites via 3-layer caching, built Express 5/SQLite &amp; BullMQ pipelines (514 feeds, 70 portals), automated GitHub Actions + Jira QA, and hardened deployments via Dependabot and OWASP ZAP.</p></div>
+            </li>
+            <li class="job">
+                <div><h3>Jaipur Metro Rail Corp.</h3><span class="mono">May — Jun 2024</span></div>
+                <div><b>Intern</b><p>Wrote the ATS/SCADA training suite that is now the standard onboarding material for new interns.</p></div>
+            </li>
+            <li class="job">
+                <div><h3>Manipal University Jaipur</h3><span class="mono">Class of 2026</span></div>
+                <div><b>B.Tech, CSE (IoT &amp; Intelligent Systems)</b><p>Relevant Coursework: Data Structures &amp; Algorithms, DBMS, Operating Systems, Computer Networks, OOP</p></div>
+            </li>
+        </ol>
+    </section>
+
+    <section class="block" id="principles" aria-labelledby="principles-title">
+        <div class="head"><h2 id="principles-title">Four rules I keep coming back to.</h2></div>
+        <ol class="rules">
+            <li><h3>Design for the crash first.</h3><p>State machines and durable queues before features. If it can’t restart cleanly, it isn’t done.</p></li>
+            <li><h3>Dry-run by default.</h3><p>Anything that writes to the outside world ships switched off, and has to be turned on deliberately.</p></li>
+            <li><h3>Every number has a source.</h3><p>Provenance down to the field: where it came from, when, and how confident we are.</p></li>
+            <li><h3>Machines flag, people decide.</h3><p>Human review queues for low-confidence OCR; a right to respond before anything is published about a person.</p></li>
+        </ol>
+        <div class="writing">
+            <h3>Writing</h3>
+            <div class="cards">
+                <a class="card" href="https://github.com/Abhinay-kal/Content-Operations-Automation-Platform" target="_blank" rel="noopener">
+                    <span class="tag">Jan 2026</span>
+                    <h3>Resilient automation pipelines</h3>
+                    <p>State machines + durable queues = browser jobs that recover from crashes in 60 seconds.</p>
+                </a>
+                <a class="card" href="https://github.com/Abhinay-kal/Electra-Core-Intelligent-Voter-Roll-Extraction-Platform" target="_blank" rel="noopener">
+                    <span class="tag">Dec 2025</span>
+                    <h3>OCR in document intelligence</h3>
+                    <p>Strategy-based extraction with fallbacks: structured data from degraded PDFs at scale.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="block" id="contact" aria-labelledby="contact-title">
+        <div class="contact">
+            <div>
+                <h2 id="contact-title">Let’s talk.</h2>
+                <p class="muted">Hiring a backend developer? I reply within a day.</p>
+                <div class="actions">
+                    <a class="btn primary" href="mailto:abhinay2003kalkhanday@gmail.com">Email me</a>
+                    <a class="btn" href="Abhinay_Kalkhanday_Resume.pdf" download>Download résumé</a>
                 </div>
-                <div class="tree-item file" data-file="skills" onclick="openFile('skills')">
-                    <i class="fas fa-brackets-curly file-icon icon-json" style="font-size:11px;">{}</i>
-                    <span>skills.json</span>
-                </div>
-                <div class="tree-item file" data-file="experience" onclick="openFile('experience')">
-                    <i class="fab fa-js file-icon icon-ts"></i>
-                    <span>experience.ts</span>
-                </div>
-                <div class="tree-item file" data-file="contact" onclick="openFile('contact')">
-                    <i class="fab fa-css3-alt file-icon icon-css"></i>
-                    <span>contact.css</span>
-                </div>
-                <div class="tree-item folder" style="margin-top: 8px;">
-                    <i class="fas fa-chevron-right" style="font-size:10px; width:12px;"></i>
-                    <i class="fas fa-folder file-icon icon-folder"></i>
-                    <span>public</span>
-                </div>
-                <div class="tree-item file" data-file="readme" onclick="openFile('readme')">
-                    <i class="fas fa-book file-icon icon-md"></i>
-                    <span>README.md</span>
-                </div>
-                <div class="tree-item file" onclick="openFile('resume')">
-                    <i class="fas fa-file-pdf file-icon icon-pdf"></i>
-                    <span>Abhinay_Kalkhanday_Resume.pdf</span>
+                <address>
+                    <a href="mailto:abhinay2003kalkhanday@gmail.com">abhinay2003kalkhanday@gmail.com</a>
+                    <a href="tel:+919875800189">+91 98758 00189</a>
+                </address>
+            </div>
+            <div>
+                <form class="panel" id="contact-form">
+                    <label>Name<input name="name" autocomplete="name" required></label>
+                    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+                    <label>Message<textarea name="message" rows="4" required></textarea></label>
+                    <button type="submit" class="btn primary">Send via email →</button>
+                </form>
+                <div class="panel" id="contact-sent" tabindex="-1" hidden>
+                    <h3>Draft opened</h3>
+                    <p class="muted">Your mail app should have opened with the message ready to send.</p>
+                    <div class="actions"><button type="button" class="btn" id="contact-again">Write another</button></div>
                 </div>
             </div>
         </div>
+    </section>
+</main>
 
-        <!-- Editor Area -->
-        <div class="resizer-x" id="sidebarResizer"></div>
-        <div class="editor-area" style="display: flex; flex-direction: row;">
-            <div class="editor-left" id="editorLeft" style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
-
-            <div class="tabs-container" id="tabsContainer">
-                <div class="tab active" data-file="home" onclick="switchTab('home')">
-                    <i class="fab fa-react" style="color:#61dafb; font-size:12px;"></i>
-                    <span>home.tsx</span>
-                    <span class="tab-close" onclick="event.stopPropagation(); closeTab('home')">×</span>
-                </div>
-            </div>
-
-            <div class="breadcrumb" id="breadcrumb">
-                <span>abhinay-kalkhanday</span>
-                <i class="fas fa-chevron-right" style="font-size:8px;"></i>
-                <span>src</span>
-                <i class="fas fa-chevron-right" style="font-size:8px;"></i>
-                <span>home.tsx</span>
-            </div>
-
-            <div class="editor-content" id="editorContent"></div>
-
-            <div class="resizer-y" id="terminalResizer"></div>
-            <div class="terminal-panel" id="terminalPanel">
-                <div class="terminal-header">
-                    <div class="terminal-tabs">
-                        <span class="terminal-tab active">TERMINAL</span>
-                        <span class="terminal-tab">PROBLEMS</span>
-                        <span class="terminal-tab">OUTPUT</span>
-                    </div>
-                    <div class="terminal-actions">
-                        <span title="New Terminal"><i class="fas fa-plus"></i></span>
-                        <span title="Split Terminal"><i class="fas fa-columns"></i></span>
-                        <span title="Kill Terminal" onclick="clearTerminal()"><i class="fas fa-trash"></i></span>
-                        <span title="Close Panel" onclick="toggleTerminal()" style="margin-left:8px;"><i class="fas fa-times"></i></span>
-                    </div>
-                </div>
-                <div class="terminal-body" id="terminalBody">
-                    <div class="terminal-line" style="color: var(--text-secondary);">Welcome! Type 'help' to see available commands.</div>
-                    <div class="terminal-input-line">
-                        <span class="terminal-prompt">abhinay@portfolio:~$ </span>
-                        <input type="text" class="terminal-input" id="terminalInput" autofocus spellcheck="false" autocomplete="off">
-                    </div>
-                </div>
-            </div>
-        
-            </div>
-            
-            <div class="resizer-x" id="previewResizer"></div>
-            
-            <div class="editor-right" id="previewPane" style="width: 50%; display: flex; flex-direction: column; border-left: 1px solid var(--border-color); background: #fff;">
-                <div style="background: var(--bg-secondary); color: var(--text-primary); padding: 6px 12px; font-size: 12px; display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color);">
-                    <span><i class="fas fa-globe"></i> Live Preview</span>
-                    <div>
-                        <span style="cursor:pointer; margin-right: 12px;" onclick="window.open('preview.html', '_blank')" title="Open in New Tab"><i class="fas fa-external-link-alt"></i></span>
-                        <span style="cursor:pointer;" onclick="togglePreview()"><i class="fas fa-times"></i></span>
-                    </div>
-                </div>
-                <iframe src="preview.html" style="flex: 1; border: none; width: 100%;"></iframe>
-            </div>
-        </div>
-
-        <!-- Copilot Panel -->
-        <div class="copilot-panel" id="copilotPanel">
-            <div class="copilot-header">
-                <h3><i class="fas fa-robot"></i> Abhinay's Copilot</h3>
-                <span class="copilot-close" onclick="toggleCopilot()"><i class="fas fa-times"></i></span>
-            </div>
-            <div class="copilot-messages" id="copilotMessages">
-                <div class="copilot-welcome">
-                    <div class="avatar">👋</div>
-                    <h4>Hi! I'm Abhinay's Copilot</h4>
-                    <p>Ask me anything about his projects, skills, experience, or achievements.</p>
-                </div>
-            </div>
-            <div class="copilot-suggestions" id="copilotSuggestions">
-                <div class="copilot-suggestion" onclick="askCopilot('Tell me about Abhinay?')">Tell me about Abhinay?</div>
-                <div class="copilot-suggestion" onclick="askCopilot('What projects has Abhinay built?')">Projects</div>
-                <div class="copilot-suggestion" onclick="askCopilot('Tell me about his work experience')">Work experience</div>
-                <div class="copilot-suggestion" onclick="askCopilot('What is his tech stack?')">Tech stack</div>
-                <div class="copilot-suggestion" onclick="askCopilot('How can I contact Abhinay?')">Contact info</div>
-                <div class="copilot-suggestion" onclick="askCopilot('Tell me about his education')">Education</div>
-                <div class="copilot-suggestion" onclick="askCopilot('Show live preview')" style="background: rgba(0, 198, 255, 0.2); color: #00c6ff; border: 1px solid #00c6ff;">Show Live Preview <i class="fas fa-columns"></i></div>
-            </div>
-            <div class="copilot-input-area">
-                <div class="copilot-input-wrapper">
-                    <textarea class="copilot-input" id="copilotInput" placeholder="Ask about Abhinay..." rows="1"></textarea>
-                    <button class="copilot-send" onclick="sendCopilotMessage()"><i class="fas fa-paper-plane"></i></button>
-                </div>
-            </div>
-            <div class="copilot-footer">
-                <span>AI can make mistakes · Contact Abhinay directly for important info</span>
-            </div>
-        </div>
+<footer>
+    <div class="wrap">
+        <span>© 2026 Abhinay Kalkhanday</span>
+        <ul>
+            <li><a href="https://github.com/Abhinay-kal">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/abhinay-kalkhanday">LinkedIn</a></li>
+            <li><a href="#top">Back to top ↑</a></li>
+        </ul>
     </div>
-
-    <!-- Status Bar -->
-    <div class="statusbar">
-        <div class="statusbar-left">
-            <div class="statusbar-item"><i class="fas fa-code-branch"></i> main</div>
-            <div class="statusbar-item"><i class="fas fa-sync-alt"></i> Abhinay's Portfolio</div>
-            <div class="statusbar-item"><i class="fas fa-circle" style="font-size:8px; color: #4ec9b0;"></i> Copilot</div>
-        </div>
-        <div class="statusbar-right">
-            <div class="statusbar-item" id="statusLang">TypeScript</div>
-            <div class="statusbar-item">UTF-8</div>
-            <div class="statusbar-item">Prettier</div>
-            <div class="statusbar-item">💜 Abhinay Dark</div>
-            <div class="statusbar-item" id="statusTime"></div>
-        </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-    <script src="script.js"></script>
+</footer>
 </body>
 </html>
