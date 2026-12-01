@@ -15,7 +15,7 @@ Education: B.Tech in Computer Science (IoT & Intelligent Systems), Manipal Unive
 
 Experience:
 - Backend Developer (Intern: Jan–Jun 2026), Matrix Education (Jaipur), Jan 2026 - present.
-  * Architected 3-layer caching (origin, Cloudflare edge, browser) across 14 production sites, cutting TTFB from 4.0s to 0.3s, page load from 45s to 5-6s, and fixing a 1 req/s polling leak.
+  * Architected 3-layer caching (origin, Cloudflare edge, browser) across 14 production sites, cutting TTFB from 4.0s to 0.3s, page load from 45s to 5.6s, and fixing a 1 req/s polling leak.
   * Engineered a decoupled Express 5 + SQLite job queue (crash-recovery FSM, backoff retries) with Playwright workers, FastAPI verification, and REST draft versioning, cutting n8n LLM overhead.
   * Built an event-driven ingestion pipeline (TypeScript, BullMQ/Redis, MongoDB, Socket.IO) processing 514 live feeds with NLP deduplication and automated health monitoring across 70 portals.
   * Automated 0-LLM-token QA and regression checks across 12 production sites via GitHub Actions CI/CD, Playwright, Vitest, and Jira Cloud REST v3 ticket auto-triage.

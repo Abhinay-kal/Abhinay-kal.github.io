@@ -1,4 +1,5 @@
 /* Home page. Direction "Trace": numbers and stages drawn like a request trace. */
+/* Light is the default for everyone; dark only after the visitor picks it. */
 
 :root {
     --bg: #f7f8fa; --panel: #fff; --ink: #10172a; --muted: #59627a; --line: #dde1ea;
@@ -7,13 +8,6 @@
     --sans: Archivo, system-ui, sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, monospace;
     color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        --bg: #0b0f1a; --panel: #111726; --ink: #e9ecf5; --muted: #929bb3; --line: #242c40;
-        --before: #3a435c; --after: #8d8fff; --on-after: #0b0f1a; --field: #5d6784;
-        color-scheme: dark;
-    }
 }
 :root[data-theme="dark"] {
     --bg: #0b0f1a; --panel: #111726; --ink: #e9ecf5; --muted: #929bb3; --line: #242c40;
@@ -151,6 +145,26 @@ h3 { font-size: 20px; line-height: 1.25; font-weight: 700; }
 .broke { margin-top: 24px; }
 .broke p { color: var(--muted); max-width: 72ch; margin-top: 6px; }
 
+/* Architecture diagrams: each row is one path, read left to right (top to bottom on phones). */
+.arch { margin-top: 12px; }
+.arch figcaption { font-weight: 700; margin-bottom: 12px; }
+.lane { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.lane > p { font: 400 12px/1.4 var(--mono); color: var(--muted); }
+.flow { list-style: none; display: flex; gap: 28px; }
+.flow li { position: relative; flex: 1 1 0; min-width: 0; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; font-size: 14px; line-height: 1.35; }
+.flow b { display: block; font-weight: 600; }
+.flow small { display: block; color: var(--muted); font-size: 12px; }
+.flow li + li::before { content: ""; position: absolute; left: -18px; top: 50%; width: 7px; height: 7px; border: solid var(--after); border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); }
+.flow.mini { flex-direction: column; gap: 16px; margin-top: 4px; }
+.flow.mini li { flex: none; padding: 7px 10px; font-size: 13px; }
+.flow.mini li + li::before { left: 18px; top: -13px; width: 6px; height: 6px; transform: rotate(135deg); }
+
+/* Screenshots */
+.shot { margin-top: 12px; }
+.shot a { display: block; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+
 /* More work */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .card {
@@ -201,6 +215,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; }
     .pipeline, .contact { grid-template-columns: minmax(0, 1fr); }
     .cards, .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-3 { grid-template-columns: minmax(0, 1fr); }
+    .lane { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
 @media (max-width: 800px) {
     .hero { grid-template-columns: minmax(0, 1fr); padding: 44px 0 40px; gap: 24px; }
@@ -212,6 +227,10 @@ footer ul { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; }
     .panel { padding: 18px; }
     .grid-2, .cards, .rules, .writing .cards { grid-template-columns: minmax(0, 1fr); }
     .spans li { margin-left: calc(var(--i) * 3%); width: 85%; }
+    .arch .flow { flex-direction: column; gap: 14px; }
+    .arch .flow li { flex: none; padding: 7px 10px; }
+    .arch .flow b, .arch .flow small { display: inline; margin-right: 4px; }
+    .arch .flow li + li::before { left: 18px; top: -12px; width: 6px; height: 6px; transform: rotate(135deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

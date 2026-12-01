@@ -200,7 +200,7 @@
         .terminal-input {
             background: transparent; border: none; color: var(--text-primary);
             font-family: 'Fira Code', monospace; font-size: 13px; outline: none;
-            flex: 1; caret-color: var(--text-bright);
+            flex: 1; min-width: 0; caret-color: var(--text-bright);
         }
 
         /* Copilot Panel */
