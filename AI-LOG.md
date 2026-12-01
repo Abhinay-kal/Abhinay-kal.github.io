@@ -1,3 +1,11 @@
+## 2026-12-01 18:18 | Claude Code | Add a social preview image for shared links
+- Changed: new social-card.html (design source) and social-card.png (1200x630, light colours); share tags in index.html
+- Why: shared links showed no image; user approved the plan and chose a light palette
+- Verify: ran PNG size 1200x630, looked at it full size and at 400px wide, share tags parsed, local server returns the image, no console errors. Not run: LinkedIn/WhatsApp/X previews (needs the live site)
+- Undo: git revert 9c15410
+- Risks/unknown: numbers in the image are fixed, so re-render if they change (command is in social-card.html); social apps may cache the old preview
+- Git: branch feature/social-preview, commit 9c15410; local only until the user OKs the push (public repo)
+
 ## 2026-12-01 15:31 | Claude Code | Fix the failed SonarCloud quality gate on PR #1
 - Changed: ide.html (real buttons, input labels, CDN integrity hashes), style.css, script.js (startup tab, file text as blocks)
 - Why: gate failed on reliability (44 bugs), security (4 CDN files) and duplication (file text rows)
