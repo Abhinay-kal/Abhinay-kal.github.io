@@ -4,7 +4,7 @@
 - Verify: ran PNG size 1200x630, looked at it full size and at 400px wide, share tags parsed, local server returns the image, no console errors. Not run: LinkedIn/WhatsApp/X previews (needs the live site)
 - Undo: git revert the "fix the card regenerate command" commit, then git revert 9c15410
 - Risks/unknown: numbers in the image are fixed, so re-render if they change (command is in social-card.html); social apps may cache the old preview
-- Git: branch feature/social-preview, commit 9c15410 plus the regenerate command fix (command run as written, image unchanged); local only until the user OKs the push (public repo)
+- Git: branch feature/social-preview, commit 9c15410 plus the regenerate command fix (command run as written, image unchanged); pushed and PR to main opened with the user's OK (public repo)
 
 ## 2026-12-01 15:31 | Claude Code | Fix the failed SonarCloud quality gate on PR #1
 - Changed: ide.html (real buttons, input labels, CDN integrity hashes), style.css, script.js (startup tab, file text as blocks)
