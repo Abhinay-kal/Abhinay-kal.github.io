@@ -65,7 +65,10 @@
     if ('IntersectionObserver' in window && !reduceMotion.matches && Element.prototype.animate) {
         document.querySelectorAll('.proof .row').forEach(function (row, i) {
             var afterBar = row.querySelector('.is-after i');
-            var ratio = row.querySelector('.is-before i').getBoundingClientRect().width / afterBar.getBoundingClientRect().width;
+            var afterWidth = afterBar.getBoundingClientRect().width;
+            // No layout yet (hidden preview frame in the IDE view): keep the final bars, no animation.
+            if (!afterWidth) return;
+            var ratio = row.querySelector('.is-before i').getBoundingClientRect().width / afterWidth;
             var timing = { duration: 900, delay: 250 + i * 80, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'backwards' };
             var animations = [
                 afterBar.animate([{ transform: 'scaleX(' + ratio + ')' }, { transform: 'scaleX(1)' }], timing),
