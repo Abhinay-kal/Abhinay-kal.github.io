@@ -1,3 +1,11 @@
+## 2026-12-03 15:09 | Antigravity | Sync full-page Backend_Developer_v2.pdf into Portfolio
+- Changed: Abhinay_Kalkhanday_Resume.pdf
+- Why: Keep hosted portfolio PDF synced with Round 3 full-page typography rebalance of Backend_Developer_v2.pdf
+- Verify: cmp -s byte-for-byte match against Backend_Developer_v2.pdf; not pushed or tested interactively in browser
+- Undo: git revert c5fd5e0
+- Risks/unknown: Branch is feature/visuals-light-default (open PR to main); push pending user approval (--allow-public)
+- Git: branch feature/visuals-light-default (commit c5fd5e0 + AI-LOG commit; local only)
+
 ## 2026-12-01 22:45 | Claude Code | Part 1 of visuals: light by default, diagrams, one screenshot
 - Changed: home.css, home.js (light default), index.html (2 architecture diagrams, 6 card flows, screenshot), new assets/api-everything-playground.webp (86 KB)
 - Why: user asked for light default and more visuals; approved Part 1
