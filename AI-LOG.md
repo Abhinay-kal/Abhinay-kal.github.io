@@ -1,3 +1,11 @@
+## 2026-12-15 00:45 | Antigravity | Rebuild portfolio with design-taste-frontend, visuals, and recruiter optimizations
+- Changed: index.html, assets/ (runtime, icons, responsive webp), favicon.svg, share.jpg; removed home.css, home.js
+- Why: Align visual system to cool-grey-cobalt devtool, add latency bars + Matrix cache diagram, optimize for SDE-1 recruiters
+- Verify: copy-lint (0 FAIL), moments, 5-size layout/check (no findings), perf (0 FAIL), and gate.mjs (GATE: PASS)
+- Undo: git revert HEAD~1..HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Local headless Chromium verified; Safari/Firefox, real device, and live GitHub Pages deployment untested
+- Git: branch feature/tasteskill-redesign (local only; public remote push awaiting user OK)
+
 ## 2026-12-03 15:09 | Antigravity | Sync full-page Backend_Developer_v2.pdf into Portfolio
 - Changed: Abhinay_Kalkhanday_Resume.pdf
 - Why: Keep hosted portfolio PDF synced with Round 3 full-page typography rebalance of Backend_Developer_v2.pdf
