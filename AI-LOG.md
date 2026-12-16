@@ -1,3 +1,27 @@
+## 2026-12-16 18:45 | Antigravity | Rebuild portfolio with 66,000-dot WebGL hero and #0f110d dark moss system
+- Changed: index.html, assets/hero-bust.glb (new placeholder GLB), share.jpg
+- Why: Adopt Noa-inspired 66,000-dot Three.js WebGL hero & #0f110d/#f0e5c8/#7fa8a3 dark moss tokens across all sections
+- Verify: copy-lint (0 FAIL, 0 WARN); headless Chrome verify_66k.mjs (66,000 dots, 0 console/network errors, 7 viewports OK); perf (CLS 0.000, WebGL peak 1; JS parsed FAIL expected due to Three.js)
+- Undo: git revert HEAD~2..HEAD (feature/tasteskill-redesign)
+- Risks/unknown: assets/hero-bust.glb is a procedural placeholder bust until custom GLB swap; Safari/Firefox & real GPU untested
+- Git: branch feature/tasteskill-redesign (local only; public remote push awaiting user OK)
+
+## 2026-12-15 00:45 | Antigravity | Rebuild portfolio with design-taste-frontend, visuals, and recruiter optimizations
+- Changed: index.html, assets/ (runtime, icons, responsive webp), favicon.svg, share.jpg; removed home.css, home.js
+- Why: Align visual system to cool-grey-cobalt devtool, add latency bars + Matrix cache diagram, optimize for SDE-1 recruiters
+- Verify: copy-lint (0 FAIL), moments, 5-size layout/check (no findings), perf (0 FAIL), and gate.mjs (GATE: PASS)
+- Undo: git revert HEAD~1..HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Local headless Chromium verified; Safari/Firefox, real device, and live GitHub Pages deployment untested
+- Git: branch feature/tasteskill-redesign (local only; public remote push awaiting user OK)
+
+## 2026-12-03 15:09 | Antigravity | Sync full-page Backend_Developer_v2.pdf into Portfolio
+- Changed: Abhinay_Kalkhanday_Resume.pdf
+- Why: Keep hosted portfolio PDF synced with Round 3 full-page typography rebalance of Backend_Developer_v2.pdf
+- Verify: cmp -s byte-for-byte match against Backend_Developer_v2.pdf; not pushed or tested interactively in browser
+- Undo: git revert c5fd5e0
+- Risks/unknown: Branch is feature/visuals-light-default (open PR to main); push pending user approval (--allow-public)
+- Git: branch feature/visuals-light-default (commit c5fd5e0 + AI-LOG commit; local only)
+
 ## 2026-12-01 22:45 | Claude Code | Part 1 of visuals: light by default, diagrams, one screenshot
 - Changed: home.css, home.js (light default), index.html (2 architecture diagrams, 6 card flows, screenshot), new assets/api-everything-playground.webp (86 KB)
 - Why: user asked for light default and more visuals; approved Part 1
