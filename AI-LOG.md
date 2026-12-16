@@ -1,3 +1,11 @@
+## 2026-12-17 00:19 | Antigravity | Add root cause and 3-tier invalidation boundary to Matrix card
+- Changed: index.html
+- Why: Explain 4.0s TTFB root cause (origin queries + 1 req/s leak) and why 3-tier invalidation prevents stale reads
+- Verify: copy-lint (0 FAIL, 0 WARN)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Copy-only change; browser render not re-run
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
 ## 2026-12-17 00:18 | Antigravity | Link PyPI (v0.8.0) and Official MCP Registry in #api-everything
 - Changed: index.html
 - Why: Surface verified package distribution proof (PyPI + io.github.Abhinay-kal/api-everything) for recruiters

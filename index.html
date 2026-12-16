@@ -843,7 +843,7 @@ html[data-ground] {
         <div class="grid">
           <article class="card card--row card--open span-6">
             <h3>Matrix 3-layer caching across 14 sites</h3>
-            <p>Owned origin, Cloudflare, and browser cache for 14 internal sites: TTFB 4.0s to 0.3s, load 45s to 5.6s.</p>
+            <p>Uncached origin queries and a 1 req/s leak drove 4.0s TTFB; origin, Cloudflare, and browser invalidation boundaries cut it to 0.3s without stale reads.</p>
             <div class="panel">
               <div class="dg" data-dg-still data-diagram='{"layout":"lanes","curve":"curve","ground":"none","alt":"Requests flow from Browser through Cloudflare Edge into 0.3s TTFB origin cache, 5.6s full load, and RPC/leak hardening across 14 sites.","input":{"label":"Browser","icon":"ui:file-text","kind":"pill"},"core":{"label":"Cloudflare","icon":"cloudflare-workers","kind":"core-pill"},"lanes":[{"label":"0.3s TTFB","icon":"redis","kind":"pill","done":true},{"label":"5.6s Load","icon":"ui:file-text","kind":"pill","done":true},{"label":"RPC + Leak","icon":"github-actions","kind":"pill","done":true}]}'></div>
             </div>
