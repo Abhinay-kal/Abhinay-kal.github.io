@@ -914,7 +914,7 @@ html[data-ground] {
         <div class="span-5 stack-4">
           <h2 id="api-h">Api-everything wraps 244 live endpoints</h2>
           <p class="t-lead">Async FastAPI and Playwright browser pools serve 244 verified REST endpoints across 248 recipes.</p>
-          <p>HTTP and stdio MCP callers share per-domain GCRA limits, timeout budgets, Bearer auth, and DNS-rebinding guards.</p>
+          <p>HTTP and stdio MCP callers share per-domain GCRA rate limits (smooth burst pacing without fixed-window boundary spikes), timeout budgets, Bearer auth, and DNS-rebinding SSRF guards.</p>
           <ul class="rows rows--spec">
             <li><span class="rows__name">Warm vs. contending</span><span class="rows__value">2.3–4.6s vs. 6.7–14.8s</span></li>
             <li><span class="rows__name">Overload shedding</span><span class="rows__value">100 callers, HTTP 429</span></li>

@@ -1,3 +1,11 @@
+## 2026-12-17 00:21 | Antigravity | Highlight GCRA burst pacing and DNS-rebinding SSRF guard in #api-everything
+- Changed: index.html
+- Why: Call out why GCRA beats fixed-window counters under bursts and name SSRF protection explicitly
+- Verify: copy-lint (0 FAIL, 0 WARN)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Copy-only change; browser render not re-run
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
 ## 2026-12-17 00:19 | Antigravity | Add root cause and 3-tier invalidation boundary to Matrix card
 - Changed: index.html
 - Why: Explain 4.0s TTFB root cause (origin queries + 1 req/s leak) and why 3-tier invalidation prevents stale reads
