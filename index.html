@@ -150,6 +150,9 @@ html[data-ground] {
   .nav__menu { background: #FFFFFF; border-bottom: 1px solid rgba(15, 23, 42, 0.10); }
   .menu-card { background: #F8FAFC; border: 1px solid rgba(15, 23, 42, 0.08); }
   .nav__link[aria-current="location"] { color: var(--color-tech); }
+  .nav__actions { display: flex; align-items: center; gap: 10px; }
+  .nav__actions .copy-email--nav { min-height: 0; text-decoration: none; }
+  @media (max-width: 479px) { .nav__resume { display: none; } }
 
   /* Noa-inspired 66,000-dot WebGL hero stage */
   .hero-stage {
@@ -347,9 +350,15 @@ html[data-ground] {
   }
   .hero-pill:hover,
   .hero-pill:focus-visible { background: var(--color-tech); }
+  .hero-pill--ghost { display: none; }
 
   @media (max-width: 700px) {
-    .hero-quick { display: none; }
+    .hero-quick {
+      top: 25px;
+      gap: 12px;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+    }
     .hero-stage h1 {
       font-size: 16px;
       top: 64px;
@@ -377,6 +386,28 @@ html[data-ground] {
       bottom: 12px;
       left: auto;
       right: 12px;
+    }
+    .hero-pill--ghost {
+      display: inline-flex;
+      left: 12px;
+      right: auto;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--color-paper);
+      border: 1px solid rgba(15, 23, 42, 0.18);
+      box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.2);
+    }
+    .hero-pill--ghost:hover,
+    .hero-pill--ghost:focus-visible {
+      background: #FFFFFF;
+      color: var(--color-tech);
+      border-color: var(--color-tech);
+    }
+  }
+  @media (max-width: 380px) {
+    .hero-quick {
+      gap: 9px;
+      font-size: 10px;
+      letter-spacing: 0.04em;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -579,6 +610,8 @@ html[data-ground] {
   #experience :is(.span-5, .section-head, .section-head *, .exp-links, .exp-links *, .rows > li, .rows > li *, .frame--split) { transition: none !important; transition-duration: 0s !important; }
 
   /* Stack diagram panel aligned inside 100svh and still at rest without IO color transitions */
+  #systems .card-link { color: inherit; text-decoration: none; display: inline-block; transition: color 0.18s ease; }
+  #systems .card-link:hover, #systems .card-link:focus-visible { color: var(--color-tech); text-decoration: underline; text-underline-offset: 4px; }
   #systems .dg.is-still .dg-node, #stack .dg.is-still .dg-node { transition: none; }
   #stack .panel--dg { padding: var(--s-5); min-height: 430px; max-height: 500px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; }
   #stack .dg { width: 100%; height: 100%; min-height: 370px; }
@@ -593,7 +626,7 @@ html[data-ground] {
 
   /* Experience OSS links + FAQ & Footer compact mobile/tablet layout */
   .exp-links { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
-  .copy-email { background: none; border: 0; padding: 0; font: inherit; color: var(--action); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
+  .copy-email:not(.btn) { background: none; border: 0; padding: 0; font: inherit; color: var(--action); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
   #faq .faq { display: grid; gap: var(--s-4); }
   @media (max-width: 639px) {
     #faq .span-5.stack-4 { gap: var(--s-2); }
@@ -696,7 +729,8 @@ html[data-ground] {
       <div class="nav__item"><a class="nav__link" href="https://www.linkedin.com/in/abhinay-kalkhanday" target="_blank" rel="noopener">LinkedIn</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="mailto:abhinay2003kalkhanday@gmail.com">Email Abhinay<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--secondary nav__resume" href="Abhinay_Kalkhanday_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <button class="btn btn--primary copy-email copy-email--nav" type="button" data-email="abhinay2003kalkhanday@gmail.com" data-copied="Copied!">Copy email</button>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -719,8 +753,9 @@ html[data-ground] {
       <a href="Abhinay_Kalkhanday_Resume.pdf" target="_blank" rel="noopener">Open résumé</a>
     </nav>
     <h1 id="hero-h">Abhinay Kalkhanday</h1>
-    <p class="hero-tagline">Backend engineer · 4.0s → 0.3s TTFB</p>
+    <p class="hero-tagline">Backend engineer · 4.0s → 0.3s TTFB<br>Python · TypeScript · Redis · Immediate ’26</p>
     <p class="hero-hint">Move the light · Scroll to explore</p>
+    <a class="hero-pill hero-pill--ghost" href="Abhinay_Kalkhanday_Resume.pdf" target="_blank" rel="noopener">Open résumé ↗</a>
     <a class="hero-pill" href="#overview">Explore systems ↓</a>
   </section>
 
@@ -731,7 +766,10 @@ html[data-ground] {
           <h2 id="overview-h">Production systems built for recovery</h2>
           <p>Bounded queues, deterministic retries, and strict schema validation isolate failing scrapes and slow origins.</p>
         </div>
-        <a class="link" href="#systems">See benchmarks</a>
+        <div class="exp-links">
+          <a class="link" href="#systems">See benchmarks</a>
+          <a class="link" href="https://github.com/Abhinay-kal?tab=repositories" target="_blank" rel="noopener">All repositories</a>
+        </div>
       </div>
       <div class="ui app fill" data-visual role="img" aria-label="Index of Abhinay's backend repositories alongside the Matrix CI and QA pipeline board" data-ui-pause-host>
         <div class="app__pane app__pane--list">
@@ -809,15 +847,15 @@ html[data-ground] {
         </div>
         <div class="grid">
           <article class="card card--row card--open span-6">
-            <h3>Matrix 3-layer caching across 14 sites</h3>
-            <p>Owned origin, Cloudflare, and browser cache for 14 internal sites: TTFB 4.0s to 0.3s, load 45s to 5.6s.</p>
+            <h3><a class="card-link" href="https://matrixedu.in" target="_blank" rel="nofollow noopener noreferrer">Matrix 3-layer caching across 14 sites &#8599;</a></h3>
+            <p>Uncached origin queries and a 1 req/s leak drove 4.0s TTFB; origin, Cloudflare, and browser invalidation boundaries cut it to 0.3s without stale reads.</p>
             <div class="panel">
               <div class="dg" data-dg-still data-diagram='{"layout":"lanes","curve":"curve","ground":"none","alt":"Requests flow from Browser through Cloudflare Edge into 0.3s TTFB origin cache, 5.6s full load, and RPC/leak hardening across 14 sites.","input":{"label":"Browser","icon":"ui:file-text","kind":"pill"},"core":{"label":"Cloudflare","icon":"cloudflare-workers","kind":"core-pill"},"lanes":[{"label":"0.3s TTFB","icon":"redis","kind":"pill","done":true},{"label":"5.6s Load","icon":"ui:file-text","kind":"pill","done":true},{"label":"RPC + Leak","icon":"github-actions","kind":"pill","done":true}]}'></div>
             </div>
           </article>
           <article class="card card--row card--open span-6">
-            <h3>Content Ops backend queue with backoff retries</h3>
-            <p>Express 5 and SQLite FSM lease Playwright workers, run FastAPI checks, and version REST drafts.</p>
+            <h3><a class="card-link" href="#overview">Content Ops backend queue with backoff retries &#8595;</a></h3>
+            <p>SQLite FSM leases expire and re-queue crashed Playwright workers without operating a separate Redis or RabbitMQ cluster.</p>
             <div class="panel">
               <div class="stage">
                 <div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:36px;--ay-sm:20px">
@@ -836,7 +874,7 @@ html[data-ground] {
       <div class="group">
         <div class="grid">
           <article class="card card--row card--open span-6">
-            <h3>Api-everything pool with 429 shedding</h3>
+            <h3><a class="card-link" href="https://github.com/Abhinay-kal/Api-everything" target="_blank" rel="noopener">Api-everything pool with 429 shedding &#8599;</a></h3>
             <p>Pre-warmed isolated browsers run 2.3–4.6s warm vs. 6.7–14.8s under 100 concurrent callers.</p>
             <div class="panel">
               <div class="stage">
@@ -864,7 +902,7 @@ html[data-ground] {
             </div>
           </article>
           <article class="card card--row card--open span-6">
-            <h3>Judicial Delay platform in nine Docker services</h3>
+            <h3><a class="card-link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform" target="_blank" rel="noopener">Judicial Delay platform in nine Docker services &#8599;</a></h3>
             <p>Local nine-service stack isolates eCourts and NJDG scrapers, six Celery queues, and three-tier cache.</p>
             <div class="panel">
               <div class="dg" data-dg-still data-diagram='{"layout":"lanes","curve":"curve","ground":"none","alt":"eCourts and NJDG ingestion routes through FastAPI into PostgreSQL and Redis caching, Celery queues, and Grafana monitoring.","input":{"label":"eCourts","icon":"ui:file-text","kind":"pill"},"core":{"label":"FastAPI","icon":"fastapi","kind":"core-pill"},"lanes":[{"label":"PG16 + Redis","icon":"postgres","kind":"pill","done":true},{"label":"Celery","icon":"si:celery","kind":"pill","done":true},{"label":"Grafana","icon":"grafana","kind":"pill","done":true}]}'></div>
@@ -881,7 +919,7 @@ html[data-ground] {
         <div class="span-5 stack-4">
           <h2 id="api-h">Api-everything wraps 244 live endpoints</h2>
           <p class="t-lead">Async FastAPI and Playwright browser pools serve 244 verified REST endpoints across 248 recipes.</p>
-          <p>HTTP and stdio MCP callers share per-domain GCRA limits, timeout budgets, Bearer auth, and DNS-rebinding guards.</p>
+          <p>HTTP and stdio MCP callers share per-domain GCRA rate limits (smooth burst pacing without fixed-window boundary spikes), timeout budgets, Bearer auth, and DNS-rebinding SSRF guards.</p>
           <ul class="rows rows--spec">
             <li><span class="rows__name">Warm vs. contending</span><span class="rows__value">2.3–4.6s vs. 6.7–14.8s</span></li>
             <li><span class="rows__name">Overload shedding</span><span class="rows__value">100 callers, HTTP 429</span></li>
@@ -890,6 +928,8 @@ html[data-ground] {
           <div class="exp-links">
             <a class="link" href="https://github.com/Abhinay-kal/Api-everything" target="_blank" rel="noopener">See Api-everything</a>
             <a class="link" href="https://github.com/Abhinay-kal/Api-everything#latency--benchmarks" target="_blank" rel="noopener">Read benchmarks</a>
+            <a class="link" href="https://pypi.org/project/api-everything/" target="_blank" rel="noopener">PyPI (v0.8.0)</a>
+            <a class="link" href="https://registry.modelcontextprotocol.io/?q=io.github.Abhinay-kal%2Fapi-everything" target="_blank" rel="noopener">MCP Registry</a>
           </div>
         </div>
         <div class="frame frame--split span-6 start-7">
@@ -1302,12 +1342,14 @@ html[data-ground] {
   };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(sync); }, { passive: true });
   sync();
-  const cp = document.querySelector('.copy-email');
-  if (cp) cp.addEventListener('click', async () => {
-    const email = cp.dataset.email || '';
-    try { await navigator.clipboard.writeText(email); cp.textContent = 'Copied ' + email; }
-    catch { cp.textContent = email; }
-    setTimeout(() => { cp.textContent = 'Copy email'; }, 2400);
+  document.querySelectorAll('.copy-email').forEach((cp) => {
+    const label = cp.textContent;
+    cp.addEventListener('click', async () => {
+      const email = cp.dataset.email || '';
+      try { await navigator.clipboard.writeText(email); cp.textContent = cp.dataset.copied || ('Copied ' + email); }
+      catch { cp.textContent = email; }
+      setTimeout(() => { cp.textContent = label; }, 2400);
+    });
   });
 })();
 </script>

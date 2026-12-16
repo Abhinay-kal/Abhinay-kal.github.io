@@ -1,3 +1,67 @@
+## 2026-12-17 00:25 | Antigravity | Link #systems card headings and #overview repositories
+- Changed: index.html
+- Why: Make #systems cards clickable to Matrix, Api-everything, and Judicial Delay repos without breaking role=img
+- Verify: copy-lint (0 FAIL, 0 WARN)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Link-only update; browser click-through not re-run
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
+## 2026-12-17 00:23 | Antigravity | Add SQLite FSM lease-recovery trade-off to Content Ops card
+- Changed: index.html
+- Why: Explain how expiring SQLite FSM leases recover crashed Playwright workers without Redis/RabbitMQ
+- Verify: copy-lint (0 FAIL, 0 WARN)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Copy-only change; browser render not re-run
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
+## 2026-12-17 00:21 | Antigravity | Highlight GCRA burst pacing and DNS-rebinding SSRF guard in #api-everything
+- Changed: index.html
+- Why: Call out why GCRA beats fixed-window counters under bursts and name SSRF protection explicitly
+- Verify: copy-lint (0 FAIL, 0 WARN)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Copy-only change; browser render not re-run
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
+## 2026-12-17 00:19 | Antigravity | Add root cause and 3-tier invalidation boundary to Matrix card
+- Changed: index.html
+- Why: Explain 4.0s TTFB root cause (origin queries + 1 req/s leak) and why 3-tier invalidation prevents stale reads
+- Verify: copy-lint (0 FAIL, 0 WARN)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Copy-only change; browser render not re-run
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
+## 2026-12-17 00:18 | Antigravity | Link PyPI (v0.8.0) and Official MCP Registry in #api-everything
+- Changed: index.html
+- Why: Surface verified package distribution proof (PyPI + io.github.Abhinay-kal/api-everything) for recruiters
+- Verify: copy-lint (0 FAIL, 0 WARN); URLs verified against Api-everything/README.md and server.json
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Live external link clicks untested interactively in browser
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
+## 2026-12-17 00:16 | Antigravity | Add Copy email and Résumé buttons to sticky header.nav
+- Changed: index.html
+- Why: Let recruiters copy email or open PDF résumé from sticky nav without launching mailto:
+- Verify: copy-lint (0 FAIL); Chrome verify_nav.mjs at 1440x900 and 375x667 (0 overflow, 0 errors)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Local headless Chromium verified (clipboard fallback verified); real browser clipboard prompt untested
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
+## 2026-12-17 00:14 | Antigravity | Add core stack and 2026 availability to #hero tagline
+- Changed: index.html
+- Why: Let recruiters qualify Python, TypeScript, Redis, and Immediate '26 status in 3s on screen 1
+- Verify: copy-lint (0 FAIL, 0 WARN); Chrome layout/overflow check pending commit
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Local copy-lint verified; live deploy pending push/merge
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
+## 2026-12-17 00:10 | Antigravity | Surface Open résumé, GitHub, and LinkedIn on mobile hero (<= 700px)
+- Changed: index.html
+- Why: Keep .hero-quick visible on mobile and add bottom-left Open résumé pill beside Explore systems
+- Verify: copy-lint (0 FAIL); Chrome verify_mobile.mjs at 375x667, 320x640, and 1440x900 (0 overflow, 0 errors)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Local headless Chromium verified; real iOS/Android Safari untested
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
 ## 2026-12-16 22:45 | Antigravity | Shift portfolio and 66k-dot WebGL hero to Mineral Paper light theme
 - Changed: index.html, favicon.svg, share.jpg
 - Why: Shift full site to Mineral Paper & Telemetry Blue (#F5F7FA/#FFFFFF/#0F172A/#0369A1/#0EA5E9) with NormalBlending ink-stipple hero
