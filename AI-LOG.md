@@ -1,3 +1,11 @@
+## 2026-12-17 00:25 | Antigravity | Link #systems card headings and #overview repositories
+- Changed: index.html
+- Why: Make #systems cards clickable to Matrix, Api-everything, and Judicial Delay repos without breaking role=img
+- Verify: copy-lint (0 FAIL, 0 WARN)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Link-only update; browser click-through not re-run
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
 ## 2026-12-17 00:23 | Antigravity | Add SQLite FSM lease-recovery trade-off to Content Ops card
 - Changed: index.html
 - Why: Explain how expiring SQLite FSM leases recover crashed Playwright workers without Redis/RabbitMQ

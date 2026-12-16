@@ -610,6 +610,8 @@ html[data-ground] {
   #experience :is(.span-5, .section-head, .section-head *, .exp-links, .exp-links *, .rows > li, .rows > li *, .frame--split) { transition: none !important; transition-duration: 0s !important; }
 
   /* Stack diagram panel aligned inside 100svh and still at rest without IO color transitions */
+  #systems .card-link { color: inherit; text-decoration: none; display: inline-block; transition: color 0.18s ease; }
+  #systems .card-link:hover, #systems .card-link:focus-visible { color: var(--color-tech); text-decoration: underline; text-underline-offset: 4px; }
   #systems .dg.is-still .dg-node, #stack .dg.is-still .dg-node { transition: none; }
   #stack .panel--dg { padding: var(--s-5); min-height: 430px; max-height: 500px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; }
   #stack .dg { width: 100%; height: 100%; min-height: 370px; }
@@ -764,7 +766,10 @@ html[data-ground] {
           <h2 id="overview-h">Production systems built for recovery</h2>
           <p>Bounded queues, deterministic retries, and strict schema validation isolate failing scrapes and slow origins.</p>
         </div>
-        <a class="link" href="#systems">See benchmarks</a>
+        <div class="exp-links">
+          <a class="link" href="#systems">See benchmarks</a>
+          <a class="link" href="https://github.com/Abhinay-kal?tab=repositories" target="_blank" rel="noopener">All repositories</a>
+        </div>
       </div>
       <div class="ui app fill" data-visual role="img" aria-label="Index of Abhinay's backend repositories alongside the Matrix CI and QA pipeline board" data-ui-pause-host>
         <div class="app__pane app__pane--list">
@@ -842,14 +847,14 @@ html[data-ground] {
         </div>
         <div class="grid">
           <article class="card card--row card--open span-6">
-            <h3>Matrix 3-layer caching across 14 sites</h3>
+            <h3><a class="card-link" href="https://matrixedu.in" target="_blank" rel="nofollow noopener noreferrer">Matrix 3-layer caching across 14 sites &#8599;</a></h3>
             <p>Uncached origin queries and a 1 req/s leak drove 4.0s TTFB; origin, Cloudflare, and browser invalidation boundaries cut it to 0.3s without stale reads.</p>
             <div class="panel">
               <div class="dg" data-dg-still data-diagram='{"layout":"lanes","curve":"curve","ground":"none","alt":"Requests flow from Browser through Cloudflare Edge into 0.3s TTFB origin cache, 5.6s full load, and RPC/leak hardening across 14 sites.","input":{"label":"Browser","icon":"ui:file-text","kind":"pill"},"core":{"label":"Cloudflare","icon":"cloudflare-workers","kind":"core-pill"},"lanes":[{"label":"0.3s TTFB","icon":"redis","kind":"pill","done":true},{"label":"5.6s Load","icon":"ui:file-text","kind":"pill","done":true},{"label":"RPC + Leak","icon":"github-actions","kind":"pill","done":true}]}'></div>
             </div>
           </article>
           <article class="card card--row card--open span-6">
-            <h3>Content Ops backend queue with backoff retries</h3>
+            <h3><a class="card-link" href="#overview">Content Ops backend queue with backoff retries &#8595;</a></h3>
             <p>SQLite FSM leases expire and re-queue crashed Playwright workers without operating a separate Redis or RabbitMQ cluster.</p>
             <div class="panel">
               <div class="stage">
@@ -869,7 +874,7 @@ html[data-ground] {
       <div class="group">
         <div class="grid">
           <article class="card card--row card--open span-6">
-            <h3>Api-everything pool with 429 shedding</h3>
+            <h3><a class="card-link" href="https://github.com/Abhinay-kal/Api-everything" target="_blank" rel="noopener">Api-everything pool with 429 shedding &#8599;</a></h3>
             <p>Pre-warmed isolated browsers run 2.3–4.6s warm vs. 6.7–14.8s under 100 concurrent callers.</p>
             <div class="panel">
               <div class="stage">
@@ -897,7 +902,7 @@ html[data-ground] {
             </div>
           </article>
           <article class="card card--row card--open span-6">
-            <h3>Judicial Delay platform in nine Docker services</h3>
+            <h3><a class="card-link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform" target="_blank" rel="noopener">Judicial Delay platform in nine Docker services &#8599;</a></h3>
             <p>Local nine-service stack isolates eCourts and NJDG scrapers, six Celery queues, and three-tier cache.</p>
             <div class="panel">
               <div class="dg" data-dg-still data-diagram='{"layout":"lanes","curve":"curve","ground":"none","alt":"eCourts and NJDG ingestion routes through FastAPI into PostgreSQL and Redis caching, Celery queues, and Grafana monitoring.","input":{"label":"eCourts","icon":"ui:file-text","kind":"pill"},"core":{"label":"FastAPI","icon":"fastapi","kind":"core-pill"},"lanes":[{"label":"PG16 + Redis","icon":"postgres","kind":"pill","done":true},{"label":"Celery","icon":"si:celery","kind":"pill","done":true},{"label":"Grafana","icon":"grafana","kind":"pill","done":true}]}'></div>
