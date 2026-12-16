@@ -1,3 +1,11 @@
+## 2026-12-16 19:08 | Antigravity | Commit missing assets/ runtime, UI, icons, diagrams, and responsive webp
+- Changed: assets/system.css, assets/system.js, assets/ui/, assets/motion/, assets/layout/, assets/icons/, assets/diagrams/, assets/moments/, assets/api-everything-playground-480.webp, assets/api-everything-playground-760.webp
+- Why: Fix 33 HTTP 404 asset requests on live GitHub Pages deployment (assets were untracked locally)
+- Verify: find ... -flags +dataless returned 0 dataless files; live verification pending PR merge
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Unused kit subdirs (backgrounds/, components/, effects/) intentionally omitted
+- Git: branch feature/tasteskill-redesign (PR #4, --allow-public approved)
+
 ## 2026-12-16 18:45 | Antigravity | Rebuild portfolio with 66,000-dot WebGL hero and #0f110d dark moss system
 - Changed: index.html, assets/hero-bust.glb (new placeholder GLB), share.jpg
 - Why: Adopt Noa-inspired 66,000-dot Three.js WebGL hero & #0f110d/#f0e5c8/#7fa8a3 dark moss tokens across all sections
