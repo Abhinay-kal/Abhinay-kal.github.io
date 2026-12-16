@@ -1,3 +1,11 @@
+## 2026-12-16 22:45 | Antigravity | Shift portfolio and 66k-dot WebGL hero to Mineral Paper light theme
+- Changed: index.html, favicon.svg, share.jpg
+- Why: Shift full site to Mineral Paper & Telemetry Blue (#F5F7FA/#FFFFFF/#0F172A/#0369A1/#0EA5E9) with NormalBlending ink-stipple hero
+- Verify: copy-lint (0 FAIL); headless Chrome verify_66k.mjs (66,000 dots, 0 console/network errors, 7 viewports OK); perf (CLS 0.000, WebGL peak 1)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Local headless Chromium verified; Safari/Firefox & live Pages deploy pending push/merge
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
 ## 2026-12-16 21:20 | Antigravity | Re-theme portfolio and 66k-dot WebGL hero to Obsidian Telemetry palette
 - Changed: index.html, favicon.svg, share.jpg
 - Why: Replace botanical moss/cream palette with systems/telemetry Obsidian (#0B0E14/#121722/#EDF2F7/#CBD5E1/#38BDF8)
