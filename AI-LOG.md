@@ -1,3 +1,11 @@
+## 2026-12-17 00:14 | Antigravity | Add core stack and 2026 availability to #hero tagline
+- Changed: index.html
+- Why: Let recruiters qualify Python, TypeScript, Redis, and Immediate '26 status in 3s on screen 1
+- Verify: copy-lint (0 FAIL, 0 WARN); Chrome layout/overflow check pending commit
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Local copy-lint verified; live deploy pending push/merge
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
 ## 2026-12-17 00:10 | Antigravity | Surface Open résumé, GitHub, and LinkedIn on mobile hero (<= 700px)
 - Changed: index.html
 - Why: Keep .hero-quick visible on mobile and add bottom-left Open résumé pill beside Explore systems
