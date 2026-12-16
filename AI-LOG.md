@@ -1,3 +1,11 @@
+## 2026-12-16 21:20 | Antigravity | Re-theme portfolio and 66k-dot WebGL hero to Obsidian Telemetry palette
+- Changed: index.html, favicon.svg, share.jpg
+- Why: Replace botanical moss/cream palette with systems/telemetry Obsidian (#0B0E14/#121722/#EDF2F7/#CBD5E1/#38BDF8)
+- Verify: copy-lint (0 FAIL); headless Chrome verify_66k.mjs (66,000 dots, 0 console/network errors, 7 viewports OK); perf (CLS 0.000, WebGL peak 1)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Local headless Chromium verified; PR #5 + this commit await merge to main for live Pages deploy
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
 ## 2026-12-16 19:08 | Antigravity | Commit missing assets/ runtime, UI, icons, diagrams, and responsive webp
 - Changed: assets/system.css, assets/system.js, assets/ui/, assets/motion/, assets/layout/, assets/icons/, assets/diagrams/, assets/moments/, assets/api-everything-playground-480.webp, assets/api-everything-playground-760.webp
 - Why: Fix 33 HTTP 404 asset requests on live GitHub Pages deployment (assets were untracked locally)
