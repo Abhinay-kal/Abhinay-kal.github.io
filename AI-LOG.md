@@ -1,3 +1,11 @@
+## 2026-12-17 00:16 | Antigravity | Add Copy email and Résumé buttons to sticky header.nav
+- Changed: index.html
+- Why: Let recruiters copy email or open PDF résumé from sticky nav without launching mailto:
+- Verify: copy-lint (0 FAIL); Chrome verify_nav.mjs at 1440x900 and 375x667 (0 overflow, 0 errors)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Local headless Chromium verified (clipboard fallback verified); real browser clipboard prompt untested
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
 ## 2026-12-17 00:14 | Antigravity | Add core stack and 2026 availability to #hero tagline
 - Changed: index.html
 - Why: Let recruiters qualify Python, TypeScript, Redis, and Immediate '26 status in 3s on screen 1
