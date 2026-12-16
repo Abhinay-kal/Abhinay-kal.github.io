@@ -1,3 +1,11 @@
+## 2026-12-17 00:18 | Antigravity | Link PyPI (v0.8.0) and Official MCP Registry in #api-everything
+- Changed: index.html
+- Why: Surface verified package distribution proof (PyPI + io.github.Abhinay-kal/api-everything) for recruiters
+- Verify: copy-lint (0 FAIL, 0 WARN); URLs verified against Api-everything/README.md and server.json
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Live external link clicks untested interactively in browser
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
 ## 2026-12-17 00:16 | Antigravity | Add Copy email and Résumé buttons to sticky header.nav
 - Changed: index.html
 - Why: Let recruiters copy email or open PDF résumé from sticky nav without launching mailto:
