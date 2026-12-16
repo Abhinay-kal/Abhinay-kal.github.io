@@ -11,28 +11,84 @@
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#eef0f3">
+<meta name="theme-color" content="#0f110d">
 <link rel="canonical" href="https://abhinay-kal.github.io/">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2") format("woff2");
+}
+</style>
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
-  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
-  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
-  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
-  --font-display: "Urbanist", system-ui, sans-serif;
-  --font-text: "Urbanist", system-ui, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --color-night: #0f110d;
+  --color-paper: #f0e5c8;
+  --color-dots: #c9d4b8;
+  --color-tech: #7fa8a3;
+  --color-muted: #7f8a6a;
+  --color-surface: #fff;
+  --color-ink: #111;
+  --color-line: #1111111a;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --p-bg: #0f110d;
+  --p-surface: #151812;
+  --p-ink: #f0e5c8;
+  --p-muted: #9aa789;
+  --p-accent: #7fa8a3;
+  --p-accent-ink: #0f110d;
+  --p-action: #7fa8a3;
+  --p-action-ink: #0f110d;
+  --p-inv-bg: #151812;
+  --p-inv-surface: #1d2119;
+  --p-inv-ink: #f0e5c8;
+  --p-inv-muted: #9aa789;
+  --p-inv-accent: #f0e5c8;
+  --p-inv-accent-ink: #0f110d;
+  --p-inv-action: #7fa8a3;
+  --p-inv-action-ink: #0f110d;
+  --card: #151812;
+  --surface: #151812;
+  --line: rgba(240, 229, 200, 0.12);
+  --line-strong: rgba(240, 229, 200, 0.22);
+  --font-display: var(--font-sans);
+  --font-text: var(--font-sans);
   --display-weight: 500;
   --display-tracking: -0.03em;
   --display-tracking-xl: -0.04em;
@@ -47,7 +103,6 @@
 <link rel="stylesheet" href="assets/ui/diff-review/fragment.css">
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
@@ -55,14 +110,272 @@
 <link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
 <script>if(window.self!==window.top)document.documentElement.classList.add('framed');</script>
 <style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--color-night); color: var(--color-paper); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   .framed .ide-link { display: none; }
   @media (max-width: 639px) { .nav__surname { display: none; } }
-  .nav__link[aria-current="location"] { color: var(--action); }
 
-  .hero__proof { font-size: var(--t-small); color: var(--ink); }
-  .hero__art .ui-win__main { padding-right: var(--ly-cut-room); }
-  .hero__art > .ly-piece--note { left: var(--s-5); bottom: var(--s-5); width: min(356px, calc(100% - 2 * var(--s-5))); z-index: 2; }
-  @media (max-width: 639px) { .hero__art > .ly-piece--note { display: none; } }
+  /* Sticky nav: hidden while hero owns the viewport, fades in on scroll */
+  header.nav {
+    z-index: 40;
+    background: rgba(15, 17, 13, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(240, 229, 200, 0.10);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.3s;
+  }
+  header.nav.nav--visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+  }
+  .nav__menu { background: #151812; border-bottom: 1px solid rgba(240, 229, 200, 0.12); }
+  .menu-card { background: #1a1e16; border: 1px solid rgba(240, 229, 200, 0.10); }
+  .nav__link[aria-current="location"] { color: var(--color-tech); }
+
+  /* Noa-inspired 66,000-dot WebGL hero stage */
+  .hero-stage {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 540px;
+    overflow: hidden;
+    background: var(--color-night);
+    color: var(--color-paper);
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+  .hero-stage[data-phase="ready"] { cursor: none; }
+  .hero-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -0.6'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    filter: invert(1);
+    opacity: 0.05;
+  }
+  .hero-stage .stage { position: absolute; inset: 0; z-index: 1; }
+  .hero-stage .stage canvas { width: 100%; height: 100%; display: block; }
+
+  .hero-loader {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    transition: opacity 0.5s ease 0.15s;
+  }
+  .hero-stage[data-phase="ready"] .hero-loader { opacity: 0; }
+  .hero-loader svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 220px;
+    height: 220px;
+    transform: translate(-50%, -50%);
+    overflow: visible;
+  }
+  .hero-loader circle {
+    fill: color-mix(in srgb, var(--color-paper) 18%, transparent);
+    r: 1.6px;
+    transition: fill 0.25s ease, r 0.25s ease;
+  }
+  .hero-loader circle[data-on] {
+    fill: var(--color-paper);
+    r: 2.2px;
+  }
+  .hero-counter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%);
+    font-family: var(--font-mono);
+    font-size: 34px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-paper);
+    white-space: nowrap;
+  }
+  .hero-loader__label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, 26px);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.5;
+    color: var(--color-paper);
+    white-space: nowrap;
+  }
+
+  .hero-logo,
+  .hero-quick,
+  .hero-stage h1,
+  .hero-tagline,
+  .hero-hint {
+    position: absolute;
+    z-index: 5;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hero-logo {
+    top: 20px;
+    left: clamp(20px, 4vw, 64px);
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1;
+    color: inherit;
+    text-decoration: none;
+    cursor: auto;
+  }
+  .hero-stage[data-phase="ready"] .hero-logo { opacity: 0.9; }
+  .hero-logo:hover,
+  .hero-logo:focus-visible { opacity: 1 !important; text-decoration: underline; text-underline-offset: 4px; }
+
+  .hero-quick {
+    top: 26px;
+    right: clamp(20px, 4vw, 64px);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    translate: 0 6px;
+    cursor: auto;
+  }
+  .hero-quick a {
+    color: var(--color-paper);
+    text-decoration: none;
+    opacity: 0.72;
+    transition: opacity 0.2s ease, color 0.2s ease;
+  }
+  .hero-quick a:hover,
+  .hero-quick a:focus-visible { opacity: 1; color: var(--color-tech); text-decoration: underline; text-underline-offset: 4px; }
+  .hero-stage[data-phase="ready"] .hero-quick { opacity: 1; translate: 0 0; transition-delay: 0.18s; }
+
+  .hero-stage h1,
+  .hero-tagline {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: clamp(17px, 1.6vw, 24px);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    top: 50%;
+    translate: 0 calc(10px - 50%);
+    pointer-events: none;
+  }
+  .hero-stage h1 {
+    left: clamp(20px, 4vw, 64px);
+    color: var(--color-paper);
+  }
+  .hero-tagline {
+    right: clamp(20px, 4vw, 64px);
+    color: var(--color-muted);
+    text-align: right;
+    transition-delay: 0.12s;
+  }
+  .hero-stage[data-phase="ready"] h1,
+  .hero-stage[data-phase="ready"] .hero-tagline {
+    opacity: 1;
+    translate: 0 -50%;
+  }
+
+  .hero-hint {
+    bottom: 22px;
+    left: 50%;
+    translate: -50% 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    color: var(--color-paper);
+    pointer-events: none;
+    transition-delay: 0.5s;
+  }
+  .hero-stage[data-phase="ready"] .hero-hint { opacity: 0.45; translate: -50% 0; }
+
+  @keyframes heroPillIn {
+    0% { opacity: 0; transform: translateY(8px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .hero-pill {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 7;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 0 0 1px var(--color-line), 0 10px 24px -12px #0006;
+    animation: heroPillIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 4s both;
+  }
+  .hero-pill:hover,
+  .hero-pill:focus-visible { background: var(--color-paper); }
+
+  @media (max-width: 700px) {
+    .hero-quick { display: none; }
+    .hero-stage h1 {
+      font-size: 16px;
+      top: 64px;
+      left: clamp(20px, 4vw, 64px);
+      translate: 0 10px;
+    }
+    .hero-tagline {
+      font-size: 13px;
+      top: 88px;
+      left: clamp(20px, 4vw, 64px);
+      right: auto;
+      text-align: left;
+      translate: 0 10px;
+    }
+    .hero-stage[data-phase="ready"] h1,
+    .hero-stage[data-phase="ready"] .hero-tagline {
+      translate: 0 0;
+    }
+    .hero-hint { bottom: 60px; }
+  }
+  @media (max-width: 600px) {
+    .hero-pill {
+      padding: 6px 9px;
+      font-size: 11px;
+      bottom: 12px;
+      left: auto;
+      right: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-loader,
+    .hero-logo,
+    .hero-quick,
+    .hero-stage h1,
+    .hero-tagline,
+    .hero-hint { transition: none !important; }
+    .hero-pill { animation: none; opacity: 1; }
+  }
 
   /* Align overview right column edge with span-6 start-7 splits */
   .app.ui { display: grid; grid-template-columns: calc(50% - 12px) minmax(0, 1fr); margin-top: var(--s-6); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
@@ -110,19 +423,40 @@
       min-height: calc(var(--hm, var(--h, 1)) * 100lvh);
     }
   }
+  #systems.bg-halo {
+    background-color: var(--p-bg);
+    background-image: radial-gradient(70% 55% at 50% 0%, rgba(127, 168, 163, 0.08), transparent 72%);
+  }
+  #systems .panel {
+    background-color: #151812;
+    background-image: radial-gradient(60% 80% at 50% 0%, rgba(127, 168, 163, 0.10), transparent 70%);
+    border: 1px solid rgba(240, 229, 200, 0.10);
+  }
   #stack.bg-band {
     background-color: var(--p-surface);
-    background-image: radial-gradient(64% 100% at 0% 0%, color-mix(in oklab, var(--p-bg) 52%, white), transparent 70%);
+    background-image: radial-gradient(64% 100% at 0% 0%, rgba(127, 168, 163, 0.08), transparent 70%);
   }
 
-  /* Lift muted text and avatar initials inside ui mocks above 4.5:1 */
+  /* Dark moss UI panels & high-contrast muted ink (>= 5.5:1 on #151812) */
   .ui, .ui-win, .ui-notify, .ui-pipe, .ui-term, .ui-toggles, .ui-diff {
-    --u-muted: #363c46;
-    --u-soft: #363c46;
+    --u-bg: #151812;
+    --u-surface: #1b1f17;
+    --u-ink: #f0e5c8;
+    --u-muted: #9aa789;
+    --u-soft: #9aa789;
+    --u-border: rgba(240, 229, 200, 0.14);
+    --u-line: rgba(240, 229, 200, 0.10);
+    --u-accent: #7fa8a3;
+    --u-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.65);
   }
-  .ui-win__st.is-done, .ui-note__title time, .ui-pipe__slash, .ui-pipe__run, .ui-pipe__sha, .ui-pipe__cmd, .ui-meta { color: #363c46; }
-  .ui-win__cols, .ui-win__age, .ui-win__sub { color: #363c46; }
-  .ui-avatar { color: #0b0c0e; }
+  .ui-win__st.is-done, .ui-note__title time, .ui-pipe__slash, .ui-pipe__run, .ui-pipe__sha, .ui-pipe__cmd, .ui-meta { color: #9aa789; }
+  .ui-win__cols, .ui-win__age, .ui-win__sub { color: #9aa789; }
+  .ui-avatar { color: #0f110d; }
+  .btn--secondary { border-color: rgba(240, 229, 200, 0.28); color: var(--color-paper); background: transparent; }
+  .btn--secondary:hover { background: rgba(240, 229, 200, 0.08); }
+  .dg { --dg-bg: #151812; --dg-ink: #f0e5c8; --dg-muted: #9aa789; --dg-line: rgba(240, 229, 200, 0.18); --dg-accent: #7fa8a3; }
+  .dg-node { background: #1b1f17; border-color: rgba(240, 229, 200, 0.16); color: #f0e5c8; }
+  .dg-node--core { border-color: rgba(127, 168, 163, 0.5); }
 
   /* Card panel sizing across systems groups (stretch on tablet 640-1023px so Group 2 has no bottom gap) */
   #systems .panel { --p-h: 312px; }
@@ -218,9 +552,9 @@
   .proof-bar { display: grid; gap: 5px; }
   .proof-bar__top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; line-height: 1.3; }
   .proof-bar__label { font-weight: 500; color: var(--ink); }
-  .proof-bar__vals { font-family: var(--font-mono); color: #363c46; white-space: nowrap; }
-  .proof-bar__vals b { color: var(--action); font-weight: 600; }
-  .proof-bar__track { height: 6px; background: var(--surface); border-radius: 999px; overflow: hidden; }
+  .proof-bar__vals { font-family: var(--font-mono); color: #9aa789; white-space: nowrap; }
+  .proof-bar__vals b { color: var(--color-tech); font-weight: 600; }
+  .proof-bar__track { height: 6px; background: #1d2119; border-radius: 999px; overflow: hidden; }
   .proof-bar__fill { display: block; height: 100%; background: var(--action); border-radius: 999px; }
   @media (max-width: 639px) {
     .proof-bars { padding: 10px 12px; gap: 7px; }
@@ -292,7 +626,7 @@
 </head>
 <body>
 <!-- type: software
-     deal: hero collage, nav nav-mega, footer footer-columns, close close-type, rhythm space, buttons solid, mark stack, ground sky, palette cool-grey-cobalt, type urbanist, effect silk-folds (hero), card fluted-glass, backgrounds bg-halo (#systems) bg-band (#stack), moments counter-rolls (#proof) line-carries-colour (#experience) -->
+     deal: noa-66k-dot-webgl hero, nav nav-mega, footer footer-columns, close close-type, rhythm space, buttons solid, mark stack, ground night, palette noa-moss-paper, type geist-instrument-serif, card dark-glow, backgrounds bg-halo (#systems) bg-band (#stack), moments counter-rolls (#proof) line-carries-colour (#experience) -->
 
 <header class="nav">
   <div class="wrap nav__bar">
@@ -359,58 +693,23 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <h1 id="hero-h">Backend engineer for high-load systems</h1>
-        <p class="hero__lead">Cut TTFB 4.0s to 0.3s across 14 sites at Matrix Education. Ships Python, TypeScript, Redis queues, and isolated APIs.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="#overview">Explore systems<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="Abhinay_Kalkhanday_Resume.pdf" target="_blank" rel="noopener">Open résumé</a>
-        </div>
-        <p class="hero__proof">B.Tech CSE ’26 · Manipal University Jaipur · Graduating May 2026 · Immediate start</p>
-      </div>
-      <div class="hero__art span-6 start-7" data-fx="silk-folds" data-fx-seed="17" role="img" aria-label="Production services monitor listing Matrix caching, Api-everything, Judicial Delay, and Content Ops">
-        <div class="ly-piece ly-piece--main">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="Queued" data-work="Checking" data-done="Live">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb">Services <i>/</i> <b>Production</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Filter</span><span class="ui-kbd">/</span></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Systems<em>10</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Queues<em>6</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Verified</span>
-                <span class="ui-win__label">Targets</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Matrix</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>GitHub</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Service</span><span>Layer</span><span>State</span><span class="ly-cut-hide">Note</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">MX</span><span class="ui-win__who">Matrix</span><span class="ui-win__sub">Edge cache</span><span class="ui-win__st is-done">0.3s TTFB</span><span class="ui-win__age ly-cut-hide">0.3s</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">AE</span><span class="ui-win__who">Api-everything</span><span class="ui-win__sub">GCRA pool</span><span class="ui-win__st is-done">244 APIs</span><span class="ui-win__age ly-cut-hide">244</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">JD</span><span class="ui-win__who">Judicial</span><span class="ui-win__sub">6 queues</span><span class="ui-win__st is-done">1k Batch</span><span class="ui-win__age ly-cut-hide">1,000</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">CO</span><span class="ui-win__who">Content Ops</span><span class="ui-win__sub">SQLite FSM</span><span class="ui-win__st is-done">REST v2</span><span class="ui-win__age ly-cut-hide">v2</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="ly-piece ly-piece--note">
-          <div class="ui ui-notify" data-ui="notify">
-            <ul class="ui-notify__list" data-notify-list>
-              <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Matrix cache<time>14 sites</time></span><span class="ui-note__body">TTFB 0.3s, load 5.6s</span></span></li>
-              <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Api-everything<time>100 callers</time></span><span class="ui-note__body">2.3–4.6s warm, 429 shedding</span></span></li>
-              <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">News Monitor<time>514 feeds</time></span><span class="ui-note__body">BullMQ + MongoDB · 70 portals</span></span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div></div>
+  <section class="hero-stage" id="hero" data-phase="loading" aria-labelledby="hero-h">
+    <div class="stage" aria-hidden="true"></div>
+    <div class="hero-loader" role="progressbar" aria-label="Loading the dots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <svg viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+      <span class="hero-counter">000</span>
+      <span class="hero-loader__label">66,000 dots</span>
+    </div>
+    <a class="hero-logo" href="./">Abhinay.</a>
+    <nav class="hero-quick" aria-label="Quick links">
+      <a href="https://github.com/Abhinay-kal" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/abhinay-kalkhanday" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="Abhinay_Kalkhanday_Resume.pdf" target="_blank" rel="noopener">Open résumé</a>
+    </nav>
+    <h1 id="hero-h">Abhinay Kalkhanday</h1>
+    <p class="hero-tagline">Backend engineer · 4.0s → 0.3s TTFB</p>
+    <p class="hero-hint">Move the light · Scroll to explore</p>
+    <a class="hero-pill" href="#overview">Explore systems ↓</a>
   </section>
 
   <section class="section" id="overview" aria-labelledby="overview-h">
@@ -500,14 +799,14 @@
           <article class="card card--row card--open span-6">
             <h3>Matrix 3-layer caching across 14 sites</h3>
             <p>Owned origin, Cloudflare, and browser cache for 14 internal sites: TTFB 4.0s to 0.3s, load 45s to 5.6s.</p>
-            <div class="panel" data-fx="fluted-glass" data-fx-seed="21" data-fx-params='{"drift":0}'>
+            <div class="panel">
               <div class="dg" data-dg-still data-diagram='{"layout":"lanes","curve":"curve","ground":"none","alt":"Requests flow from Browser through Cloudflare Edge into 0.3s TTFB origin cache, 5.6s full load, and RPC/leak hardening across 14 sites.","input":{"label":"Browser","icon":"ui:file-text","kind":"pill"},"core":{"label":"Cloudflare","icon":"cloudflare-workers","kind":"core-pill"},"lanes":[{"label":"0.3s TTFB","icon":"redis","kind":"pill","done":true},{"label":"5.6s Load","icon":"ui:file-text","kind":"pill","done":true},{"label":"RPC + Leak","icon":"github-actions","kind":"pill","done":true}]}'></div>
             </div>
           </article>
           <article class="card card--row card--open span-6">
             <h3>Content Ops backend queue with backoff retries</h3>
             <p>Express 5 and SQLite FSM lease Playwright workers, run FastAPI checks, and version REST drafts.</p>
-            <div class="panel" data-fx="fluted-glass" data-fx-seed="22" data-fx-params='{"drift":0}'>
+            <div class="panel">
               <div class="stage">
                 <div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:36px;--ay-sm:20px">
                   <div class="ui ui-notify" data-ui="notify">
@@ -527,7 +826,7 @@
           <article class="card card--row card--open span-6">
             <h3>Api-everything pool with 429 shedding</h3>
             <p>Pre-warmed isolated browsers run 2.3–4.6s warm vs. 6.7–14.8s under 100 concurrent callers.</p>
-            <div class="panel" data-fx="fluted-glass" data-fx-seed="23" data-fx-params='{"drift":0}'>
+            <div class="panel">
               <div class="stage">
                 <div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:32px;--ay-sm:10px">
                   <div class="ui ui-panel ui-term" data-ui="terminal-run">
@@ -555,7 +854,7 @@
           <article class="card card--row card--open span-6">
             <h3>Judicial Delay platform in nine Docker services</h3>
             <p>Local nine-service stack isolates eCourts and NJDG scrapers, six Celery queues, and three-tier cache.</p>
-            <div class="panel" data-fx="fluted-glass" data-fx-seed="24" data-fx-params='{"drift":0}'>
+            <div class="panel">
               <div class="dg" data-dg-still data-diagram='{"layout":"lanes","curve":"curve","ground":"none","alt":"eCourts and NJDG ingestion routes through FastAPI into PostgreSQL and Redis caching, Celery queues, and Grafana monitoring.","input":{"label":"eCourts","icon":"ui:file-text","kind":"pill"},"core":{"label":"FastAPI","icon":"fastapi","kind":"core-pill"},"lanes":[{"label":"PG16 + Redis","icon":"postgres","kind":"pill","done":true},{"label":"Celery","icon":"si:celery","kind":"pill","done":true},{"label":"Grafana","icon":"grafana","kind":"pill","done":true}]}'></div>
             </div>
           </article>
@@ -966,12 +1265,18 @@
 <script type="module" src="assets/diagrams/mount.js"></script>
 <script>
 (() => {
+  const nav = document.querySelector('header.nav');
+  const heroEl = document.getElementById('hero');
   const navLinks = [...document.querySelectorAll('.nav__links .nav__link[href^="#"]')];
   const sections = navLinks.map((a) => ({ a, el: document.querySelector(a.getAttribute('href')) })).filter((x) => x.el);
-  if (!sections.length) return;
   let raf = 0;
   const sync = () => {
     raf = 0;
+    if (nav && heroEl) {
+      const showNav = scrollY > Math.max(240, heroEl.offsetHeight * 0.55);
+      nav.classList.toggle('nav--visible', showNav);
+    }
+    if (!sections.length) return;
     const markY = scrollY + innerHeight * 0.32;
     let cur = sections[0];
     for (const item of sections) {
@@ -992,6 +1297,797 @@
     catch { cp.textContent = email; }
     setTimeout(() => { cp.textContent = 'Copy email'; }, 2400);
   });
+})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js';
+
+const HERO_MODEL_URL = 'assets/hero-bust.glb';
+const TOTAL_DOTS = 66000;
+const CANDIDATE_COUNT = TOTAL_DOTS * 5;
+const RING_DOTS = 96;
+const DUST_COUNT = 900;
+
+const hero = document.getElementById('hero');
+const stageEl = hero.querySelector('.stage');
+const loaderEl = hero.querySelector('.hero-loader');
+const ringSvg = loaderEl.querySelector('svg');
+const counterEl = loaderEl.querySelector('.hero-counter');
+const labelEl = loaderEl.querySelector('.hero-loader__label');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const circles = [];
+const svgNS = 'http://www.w3.org/2000/svg';
+for (let i = 0; i < RING_DOTS; i++) {
+  const a = (i / RING_DOTS) * Math.PI * 2 - Math.PI / 2;
+  const c = document.createElementNS(svgNS, 'circle');
+  c.setAttribute('cx', (92 * Math.cos(a)).toFixed(2));
+  c.setAttribute('cy', (92 * Math.sin(a)).toFixed(2));
+  c.setAttribute('r', '1.6');
+  ringSvg.appendChild(c);
+  circles.push(c);
+}
+
+function setProgress(p) {
+  const clamped = Math.max(0, Math.min(1, p));
+  const pct = Math.round(clamped * 100);
+  counterEl.textContent = String(pct).padStart(3, '0');
+  loaderEl.setAttribute('aria-valuenow', String(pct));
+  for (let i = 0; i < RING_DOTS; i++) {
+    if (i / RING_DOTS < clamped) circles[i].setAttribute('data-on', '');
+    else circles[i].removeAttribute('data-on');
+  }
+}
+
+async function fetchModelBuffer(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const totalHeader = Number(res.headers.get('content-length')) || 0;
+  if (!res.body) {
+    const buf = await res.arrayBuffer();
+    setProgress(1);
+    return buf;
+  }
+  const reader = res.body.getReader();
+  const chunks = [];
+  let received = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    received += value.byteLength;
+    const p = totalHeader > 0 ? received / totalHeader : Math.min(0.95, received / 1500000);
+    setProgress(p);
+  }
+  const out = new Uint8Array(received);
+  let offset = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return out.buffer;
+}
+
+function isLeafCandidate(x, y, z) {
+  return x > 0.13 && y > 0.6 && (x - 0.02) ** 2 + (z + 0.06) ** 2 > 0.035;
+}
+
+function buildVisorDots(candidatesPos, candidatesNorm, count) {
+  const CELL = 0.01;
+  const cols = Math.ceil(0.64 / CELL) + 1;
+  const rows = Math.ceil(0.25 / CELL) + 1;
+  const grid = new Float32Array(cols * rows).fill(-Infinity);
+
+  for (let i = 0; i < count; i++) {
+    const nz = candidatesNorm[i * 3 + 2];
+    if (nz < 0.2) continue;
+    const x = candidatesPos[i * 3];
+    const y = candidatesPos[i * 3 + 1];
+    if (x < -0.32 || x > 0.32 || y < 0.2 || y > 0.45) continue;
+    const cx = Math.floor((x + 0.32) / CELL);
+    const cy = Math.floor((y - 0.2) / CELL);
+    const idx = cy * cols + cx;
+    const z = candidatesPos[i * 3 + 2];
+    if (z > grid[idx]) grid[idx] = z;
+  }
+
+  function faceHeight(x, y) {
+    const cx = Math.floor((x + 0.32) / CELL);
+    const cy = Math.floor((y - 0.2) / CELL);
+    let best = -Infinity;
+    for (let dy = -1; dy <= 1; dy++) {
+      const yy = cy + dy;
+      if (yy < 0 || yy >= rows) continue;
+      for (let dx = -1; dx <= 1; dx++) {
+        const xx = cx + dx;
+        if (xx < 0 || xx >= cols) continue;
+        const v = grid[yy * cols + xx];
+        if (v > best) best = v;
+      }
+    }
+    return best;
+  }
+
+  const W = 0.215;
+  const clearance = 0.028;
+  const topEdge = (x) => 0.378 - 0.022 * (x / W) ** 2;
+  const lowerEdge = (x) => 0.282 + 0.032 * Math.exp(-((x / 0.034) ** 2)) + 0.026 * (x / W) ** 4;
+
+  let frontMax = -Infinity;
+  for (let x = -0.06; x <= 0.06; x += 0.01) {
+    for (let y = 0.30; y <= 0.36; y += 0.01) {
+      const h = faceHeight(x, y);
+      if (h > frontMax) frontMax = h;
+    }
+  }
+  const front = (frontMax > -Infinity ? frontMax : 0.22) + clearance;
+
+  let wrap = Infinity;
+  for (let x = -W; x <= W + 1e-6; x += 0.01) {
+    if (Math.abs(x) < 0.05) continue;
+    const y0 = lowerEdge(x);
+    const y1 = topEdge(x);
+    let need = -Infinity;
+    for (let y = y0; y <= y1; y += 0.008) {
+      const h = faceHeight(x, y);
+      if (h > need) need = h;
+    }
+    if (need > -Infinity) {
+      const candidateWrap = (front - need - 0.7 * clearance) / (x * x);
+      if (candidateWrap < wrap) wrap = candidateWrap;
+    }
+  }
+  if (!Number.isFinite(wrap) || wrap <= 0) wrap = 2.4;
+
+  const visor = [];
+  const pushVisor = (x, y, z, nx, ny, nz, part) => {
+    const len = Math.hypot(nx, ny, nz) || 1;
+    visor.push(x, y, z, nx / len, ny / len, nz / len, part);
+  };
+  const zCurve = (x) => front - wrap * x * x;
+
+  for (let i = 0; i < 950; i++) {
+    const x = (Math.random() * 2 - 1) * W;
+    const y = topEdge(x) - (Math.random() ** 2) * 0.016 + (Math.random() - 0.5) * 0.0012;
+    const z = zCurve(x) + 0.004 + (Math.random() - 0.5) * 0.0015;
+    pushVisor(x, y, z, 2 * wrap * x, 0, 1, 3);
+  }
+  for (let i = 0; i < 380; i++) {
+    const x = (Math.random() * 2 - 1) * W;
+    const y = lowerEdge(x) + (Math.random() - 0.5) * 0.002;
+    const z = zCurve(x) + 0.002 + (Math.random() - 0.5) * 0.0015;
+    pushVisor(x, y, z, 2 * wrap * x, 0, 1, 3);
+  }
+  for (const side of [-1, 1]) {
+    const xBase = side * W;
+    const y0 = lowerEdge(xBase);
+    const y1 = topEdge(xBase);
+    for (let i = 0; i < 70; i++) {
+      const t = Math.random();
+      const x = xBase + (Math.random() - 0.5) * 0.002;
+      const y = y0 + t * (y1 - y0);
+      const z = zCurve(x) + 0.002 + (Math.random() - 0.5) * 0.0015;
+      pushVisor(x, y, z, 2 * wrap * x, 0, 1, 3);
+    }
+  }
+  for (let i = 0; i < 1500; i++) {
+    const x = (Math.random() * 2 - 1) * (W - 0.003);
+    const y0 = lowerEdge(x) + 0.002;
+    const y1 = topEdge(x) - 0.003;
+    const y = y0 + Math.random() * Math.max(0.002, y1 - y0);
+    const z = zCurve(x) + (Math.random() - 0.5) * 0.0015;
+    pushVisor(x, y, z, 2 * wrap * x, 0, 1, 4);
+  }
+  for (const side of [-1, 1]) {
+    const xStart = side * W;
+    const zStart = zCurve(xStart);
+    const yStart = topEdge(xStart) - 0.008;
+    for (let i = 0; i < 70; i++) {
+      const t = Math.random();
+      const x = xStart + side * 0.03 * t + (Math.random() - 0.5) * 0.0015;
+      const y = yStart + (Math.random() - 0.5) * 0.0025;
+      const z = zStart - 0.15 * t + (Math.random() - 0.5) * 0.0015;
+      pushVisor(x, y, z, side, 0, 0.2, 3);
+    }
+  }
+  return visor;
+}
+
+function buildDotCloud(scene) {
+  let targetMesh = null;
+  scene.traverse((obj) => {
+    if (!targetMesh && obj.isMesh) targetMesh = obj;
+  });
+  if (!targetMesh) throw new Error('No mesh in GLB');
+
+  targetMesh.updateWorldMatrix(true, false);
+  const geom = targetMesh.geometry.clone();
+  geom.applyMatrix4(targetMesh.matrixWorld);
+  if (!geom.attributes.normal) geom.computeVertexNormals();
+
+  const tempMesh = new THREE.Mesh(geom);
+  const sampler = new MeshSurfaceSampler(tempMesh).build();
+
+  const candPos = new Float32Array(CANDIDATE_COUNT * 3);
+  const candNorm = new Float32Array(CANDIDATE_COUNT * 3);
+  const pVec = new THREE.Vector3();
+  const nVec = new THREE.Vector3();
+  for (let i = 0; i < CANDIDATE_COUNT; i++) {
+    sampler.sample(pVec, nVec);
+    candPos[i * 3] = pVec.x;
+    candPos[i * 3 + 1] = pVec.y;
+    candPos[i * 3 + 2] = pVec.z;
+    candNorm[i * 3] = nVec.x;
+    candNorm[i * 3 + 1] = nVec.y;
+    candNorm[i * 3 + 2] = nVec.z;
+  }
+
+  const visorFlat = buildVisorDots(candPos, candNorm, CANDIDATE_COUNT);
+  const visorCount = visorFlat.length / 7;
+
+  const leafIndices = [];
+  const voxelMap = new Map();
+  const VOX = 0.022;
+  for (let i = 0; i < CANDIDATE_COUNT; i++) {
+    const x = candPos[i * 3];
+    const y = candPos[i * 3 + 1];
+    const z = candPos[i * 3 + 2];
+    if (isLeafCandidate(x, y, z)) {
+      leafIndices.push(i);
+      continue;
+    }
+    const kx = Math.floor(x / VOX);
+    const ky = Math.floor(y / VOX);
+    const kz = Math.floor(z / VOX);
+    const key = `${kx},${ky},${kz}`;
+    let list = voxelMap.get(key);
+    if (!list) {
+      list = [];
+      voxelMap.set(key, list);
+    }
+    list.push(i);
+  }
+
+  const keptLeafCount = Math.floor(leafIndices.length * 0.6);
+  const neededBust = TOTAL_DOTS - visorCount - keptLeafCount;
+  const targetPool = Math.ceil(neededBust * 1.8);
+
+  const voxelLists = Array.from(voxelMap.values());
+  let cap = 1;
+  for (;;) {
+    let total = 0;
+    for (let v = 0; v < voxelLists.length; v++) {
+      total += Math.min(voxelLists[v].length, cap);
+    }
+    if (total >= targetPool || cap > 500) break;
+    cap++;
+  }
+
+  const bustPool = [];
+  for (let v = 0; v < voxelLists.length; v++) {
+    const list = voxelLists[v];
+    const take = Math.min(list.length, cap);
+    for (let j = 0; j < take; j++) bustPool.push(list[j]);
+  }
+  for (let i = bustPool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = bustPool[i];
+    bustPool[i] = bustPool[j];
+    bustPool[j] = tmp;
+  }
+
+  const modelPos = new Float32Array(TOTAL_DOTS * 3);
+  const worldPos = new Float32Array(TOTAL_DOTS * 3);
+  const norms = new Float32Array(TOTAL_DOTS * 3);
+  const parts = new Float32Array(TOTAL_DOTS);
+  const rands = new Float32Array(TOTAL_DOTS);
+
+  let cursor = 0;
+  const writeDot = (x, y, z, nx, ny, nz, part) => {
+    const k = cursor;
+    modelPos[k * 3] = x;
+    modelPos[k * 3 + 1] = y;
+    modelPos[k * 3 + 2] = z;
+    worldPos[k * 3] = x * 2.8;
+    worldPos[k * 3 + 1] = y * 2.8 - 0.68;
+    worldPos[k * 3 + 2] = z * 2.8;
+    norms[k * 3] = nx;
+    norms[k * 3 + 1] = ny;
+    norms[k * 3 + 2] = nz;
+    parts[k] = part;
+    rands[k] = Math.random();
+    cursor++;
+  };
+
+  for (let i = 0; i < visorCount && cursor < TOTAL_DOTS; i++) {
+    const o = i * 7;
+    writeDot(visorFlat[o], visorFlat[o + 1], visorFlat[o + 2], visorFlat[o + 3], visorFlat[o + 4], visorFlat[o + 5], visorFlat[o + 6]);
+  }
+  for (let i = 0; i < keptLeafCount && cursor < TOTAL_DOTS; i++) {
+    const idx = leafIndices[i];
+    writeDot(candPos[idx * 3], candPos[idx * 3 + 1], candPos[idx * 3 + 2], candNorm[idx * 3], candNorm[idx * 3 + 1], candNorm[idx * 3 + 2], 2);
+  }
+  for (let i = 0; i < bustPool.length && cursor < TOTAL_DOTS; i++) {
+    const idx = bustPool[i];
+    writeDot(candPos[idx * 3], candPos[idx * 3 + 1], candPos[idx * 3 + 2], candNorm[idx * 3], candNorm[idx * 3 + 1], candNorm[idx * 3 + 2], 1);
+  }
+  while (cursor < TOTAL_DOTS) {
+    const idx = Math.floor(Math.random() * CANDIDATE_COUNT);
+    writeDot(candPos[idx * 3], candPos[idx * 3 + 1], candPos[idx * 3 + 2], candNorm[idx * 3], candNorm[idx * 3 + 1], candNorm[idx * 3 + 2], 1);
+  }
+
+  const R = 0.03;
+  const halfCand = Math.floor(CANDIDATE_COUNT / 2);
+  const hashGrid = new Map();
+  for (let i = 0; i < halfCand; i++) {
+    const gx = Math.floor(candPos[i * 3] / R);
+    const gy = Math.floor(candPos[i * 3 + 1] / R);
+    const gz = Math.floor(candPos[i * 3 + 2] / R);
+    const key = `${gx},${gy},${gz}`;
+    let bucket = hashGrid.get(key);
+    if (!bucket) {
+      bucket = [];
+      hashGrid.set(key, bucket);
+    }
+    bucket.push(i);
+  }
+
+  const rawRidge = new Float32Array(TOTAL_DOTS);
+  const rawCounts = new Int32Array(TOTAL_DOTS);
+  const absRidge = new Float32Array(TOTAL_DOTS);
+  const R2 = R * R;
+
+  for (let i = 0; i < TOTAL_DOTS; i++) {
+    const px = modelPos[i * 3];
+    const py = modelPos[i * 3 + 1];
+    const pz = modelPos[i * 3 + 2];
+    const nx = norms[i * 3];
+    const ny = norms[i * 3 + 1];
+    const nz = norms[i * 3 + 2];
+    const gx = Math.floor(px / R);
+    const gy = Math.floor(py / R);
+    const gz = Math.floor(pz / R);
+
+    let sumDx = 0;
+    let sumDy = 0;
+    let sumDz = 0;
+    let cnt = 0;
+    for (let dz = -1; dz <= 1; dz++) {
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const bucket = hashGrid.get(`${gx + dx},${gy + dy},${gz + dz}`);
+          if (!bucket) continue;
+          for (let b = 0; b < bucket.length; b++) {
+            const ci = bucket[b];
+            const ox = candPos[ci * 3] - px;
+            const oy = candPos[ci * 3 + 1] - py;
+            const oz = candPos[ci * 3 + 2] - pz;
+            if (ox * ox + oy * oy + oz * oz <= R2) {
+              sumDx += ox;
+              sumDy += oy;
+              sumDz += oz;
+              cnt++;
+            }
+          }
+        }
+      }
+    }
+    rawCounts[i] = cnt;
+    const ridgeVal = cnt > 0 ? -((sumDx / cnt) * nx + (sumDy / cnt) * ny + (sumDz / cnt) * nz) / R : 0;
+    rawRidge[i] = ridgeVal;
+    absRidge[i] = Math.abs(ridgeVal);
+  }
+
+  const sortedAbsRidge = Array.from(absRidge).sort((a, b) => a - b);
+  const p90Ridge = sortedAbsRidge[Math.floor(sortedAbsRidge.length * 0.9)] || 1;
+  const sortedCounts = Array.from(rawCounts).sort((a, b) => a - b);
+  const medianCount = sortedCounts[Math.floor(sortedCounts.length * 0.5)] || 1;
+
+  const shades = new Float32Array(TOTAL_DOTS * 2);
+  let glintMinX = Infinity;
+  let glintMaxX = -Infinity;
+
+  for (let i = 0; i < TOTAL_DOTS; i++) {
+    const rNorm = Math.max(-1, Math.min(1, rawRidge[i] / p90Ridge));
+    const tNorm = Math.max(0, Math.min(1, 1 - rawCounts[i] / (0.55 * medianCount)));
+    shades[i * 2] = rNorm;
+    shades[i * 2 + 1] = tNorm;
+    if (parts[i] >= 2) {
+      const wx = worldPos[i * 3];
+      if (wx < glintMinX) glintMinX = wx;
+      if (wx > glintMaxX) glintMaxX = wx;
+    }
+  }
+  if (!Number.isFinite(glintMinX)) { glintMinX = -0.6; glintMaxX = 0.6; }
+
+  geom.dispose();
+  return { worldPos, norms, shades, parts, rands, glintMinX, glintMaxX };
+}
+
+function initWebGL(cloud) {
+  const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(dpr);
+  renderer.setClearColor(0x0f110d, 1);
+  stageEl.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  const target = new THREE.Vector3(0, -0.15, 0);
+
+  const bustGeo = new THREE.BufferGeometry();
+  bustGeo.setAttribute('position', new THREE.BufferAttribute(cloud.worldPos, 3));
+  bustGeo.setAttribute('aNorm', new THREE.BufferAttribute(cloud.norms, 3));
+  bustGeo.setAttribute('aShade', new THREE.BufferAttribute(cloud.shades, 2));
+  bustGeo.setAttribute('aPart', new THREE.BufferAttribute(cloud.parts, 1));
+  bustGeo.setAttribute('aRand', new THREE.BufferAttribute(cloud.rands, 1));
+
+  const uniforms = {
+    uTime: { value: 0 },
+    uAssemble: { value: reduceMotion ? 1 : 0 },
+    uSize: { value: 26 * dpr },
+    uGlint: { value: -9 },
+    uShine: { value: 99 },
+    uHead: { value: new THREE.Vector2(0, 0) },
+    uLight: { value: new THREE.Vector3(-1.4, 1.2, 1.6) },
+    uRingCenter: { value: new THREE.Vector3(0, -0.15, 0) },
+    uRingRadius: { value: 0.7 },
+    uInk: { value: new THREE.Color('#c9d4b8') },
+    uBlue: { value: new THREE.Color('#7fa8a3') },
+    uCream: { value: new THREE.Color('#f0e5c8') }
+  };
+
+  const bustMat = new THREE.ShaderMaterial({
+    uniforms,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: `
+      attribute vec3 aNorm;
+      attribute vec2 aShade;
+      attribute float aPart;
+      attribute float aRand;
+      uniform float uTime;
+      uniform float uAssemble;
+      uniform float uSize;
+      uniform float uGlint;
+      uniform float uShine;
+      uniform vec2 uHead;
+      uniform vec3 uLight;
+      uniform vec3 uRingCenter;
+      uniform float uRingRadius;
+      varying float vBright;
+      varying float vAlpha;
+      varying float vGlint;
+      varying float vShine;
+      varying float vPart;
+
+      mat3 rotY(float a) {
+        float c = cos(a), s = sin(a);
+        return mat3(c, 0.0, s, 0.0, 1.0, 0.0, -s, 0.0, c);
+      }
+      mat3 rotX(float a) {
+        float c = cos(a), s = sin(a);
+        return mat3(1.0, 0.0, 0.0, 0.0, c, -s, 0.0, s, c);
+      }
+
+      void main() {
+        float headW = smoothstep(-1.3, -0.6, position.y);
+        mat3 rot = rotY(uHead.x * (0.25 + 0.75 * headW)) * rotX(uHead.y * headW);
+        vec3 pivot = vec3(0.0, -1.0, 0.0);
+        vec3 turnedHome = rot * (position - pivot) + pivot;
+        vec3 n = normalize(rot * aNorm);
+
+        vec3 home = turnedHome + n * (sin(uTime * 1.4 + aRand * 60.0) * 0.006);
+
+        float r2 = fract(sin(aRand * 91.7) * 43758.5453);
+        float t = clamp((uAssemble - aRand * 0.45) / 0.55, 0.0, 1.0);
+        float e = t < 0.5 ? 4.0 * t * t * t : 1.0 - pow(-2.0 * t + 2.0, 3.0) * 0.5;
+
+        float ang = aRand * 6.28318530718;
+        float rad = uRingRadius * (1.0 + (r2 - 0.5) * 0.06);
+        vec3 startPos = uRingCenter + vec3(cos(ang) * rad, sin(ang) * rad, 0.0);
+
+        vec3 arc = vec3(sin(aRand * 40.0 + uTime * 0.3), cos(aRand * 31.0), 0.9 + r2 * 1.4) * sin(e * 3.14159265) * 0.45;
+        vec3 pos = mix(startPos, home, e) + arc;
+
+        vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+        vec3 viewNorm = normalize(normalMatrix * n);
+
+        vec3 toLight = uLight - pos;
+        float dist2 = dot(toLight, toLight);
+        float lit = max(dot(n, normalize(toLight)), 0.0) / (1.0 + dist2 * 0.32);
+        float key = max(dot(n, normalize(vec3(-0.5, 0.6, 0.7))), 0.0);
+        float facing = viewNorm.z;
+        float rim = pow(1.0 - abs(facing), 3.0);
+
+        float b = 0.3 + key * 0.22 + lit * 1.5 + rim * 0.14;
+        b *= mix(0.55, 1.0, smoothstep(-0.3, 0.25, facing));
+
+        float ridge = aShade.x;
+        float thin = aShade.y;
+        b *= ridge > 0.0 ? (1.0 + ridge * 0.7) : (1.0 + ridge * 0.5);
+        b += thin * (0.26 + key * 0.3);
+
+        if (aPart > 1.5 && aPart < 2.5) b *= 0.9;
+        if (aPart > 2.5) b *= 0.78;
+        if (aPart > 3.5) b *= 0.7;
+        b *= (0.7 + r2 * 0.5);
+
+        float glint = aPart > 1.5 ? smoothstep(0.09, 0.0, abs(position.x - uGlint)) : 0.0;
+        b += glint * 1.2;
+
+        float band = turnedHome.y - turnedHome.x * 0.5 - uShine;
+        float shine = exp(-band * band * 4.0);
+        b += shine * 1.3;
+
+        vBright = b;
+        vAlpha = mix(0.75, 1.0, e);
+        vGlint = glint;
+        vShine = shine;
+        vPart = aPart;
+
+        float depth = max(0.2, -mvPos.z);
+        gl_PointSize = uSize * (0.45 + r2 * r2 * 1.3) * (1.0 + shine * 0.6) / depth;
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uInk;
+      uniform vec3 uBlue;
+      uniform vec3 uCream;
+      varying float vBright;
+      varying float vAlpha;
+      varying float vGlint;
+      varying float vShine;
+      varying float vPart;
+
+      void main() {
+        vec2 c = gl_PointCoord - 0.5;
+        float r = length(c);
+        if (r > 0.5) discard;
+        float a = exp(-16.0 * r * r) * vAlpha;
+        vec3 col = mix(uInk, uCream, vShine * 0.6);
+        if (vPart > 3.5) col = mix(col, uBlue, 0.6);
+        col = mix(col, uBlue, vGlint * 0.7);
+        gl_FragColor = vec4(col * vBright * a, 1.0);
+      }
+    `
+  });
+
+  const bustPoints = new THREE.Points(bustGeo, bustMat);
+  bustPoints.frustumCulled = false;
+  scene.add(bustPoints);
+
+  const lightGeo = new THREE.BufferGeometry();
+  lightGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 0, 0]), 3));
+  const lightUniforms = {
+    uPos: { value: uniforms.uLight.value },
+    uSize: { value: 240 * dpr },
+    uOn: { value: reduceMotion ? 1 : 0 }
+  };
+  const lightMat = new THREE.ShaderMaterial({
+    uniforms: lightUniforms,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: `
+      uniform vec3 uPos;
+      uniform float uSize;
+      uniform float uOn;
+      varying float vOn;
+      void main() {
+        vOn = uOn;
+        vec4 mvPos = modelViewMatrix * vec4(uPos, 1.0);
+        gl_PointSize = uSize * uOn / max(0.2, -mvPos.z);
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `,
+    fragmentShader: `
+      varying float vOn;
+      void main() {
+        float r = length(gl_PointCoord - 0.5) * 2.0;
+        if (r > 1.0) discard;
+        float core = smoothstep(0.14, 0.08, r);
+        float glow = exp(-4.0 * r) * 0.45 + exp(-12.0 * r) * 0.7;
+        float val = (core + glow) * vOn;
+        gl_FragColor = vec4(vec3(val), 1.0);
+      }
+    `
+  });
+  const lightPoint = new THREE.Points(lightGeo, lightMat);
+  lightPoint.frustumCulled = false;
+  scene.add(lightPoint);
+
+  const dustPos = new Float32Array(DUST_COUNT * 3);
+  const dustRand = new Float32Array(DUST_COUNT);
+  for (let i = 0; i < DUST_COUNT; i++) {
+    dustPos[i * 3] = (Math.random() * 2 - 1) * 9;
+    dustPos[i * 3 + 1] = (Math.random() * 2 - 1) * 6;
+    dustPos[i * 3 + 2] = -6 + Math.random() * 8;
+    dustRand[i] = Math.random();
+  }
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+  dustGeo.setAttribute('aRand', new THREE.BufferAttribute(dustRand, 1));
+  const dustUniforms = {
+    uTime: { value: 0 },
+    uSize: { value: 22 * dpr },
+    uOn: { value: reduceMotion ? 1 : 0 },
+    uInk: { value: new THREE.Color('#c9d4b8') }
+  };
+  const dustMat = new THREE.ShaderMaterial({
+    uniforms: dustUniforms,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: `
+      attribute float aRand;
+      uniform float uTime;
+      uniform float uSize;
+      uniform float uOn;
+      varying float vBright;
+      void main() {
+        vec3 p = position;
+        p.y = mod(p.y + uTime * (0.03 + aRand * 0.05) + 6.0, 12.0) - 6.0;
+        p.x += sin(uTime * 0.2 + aRand * 40.0) * 0.15;
+        vec4 mvPos = modelViewMatrix * vec4(p, 1.0);
+        vBright = (0.1 + aRand * 0.18) * uOn;
+        gl_PointSize = uSize * (0.5 + aRand) / max(0.2, -mvPos.z);
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uInk;
+      varying float vBright;
+      void main() {
+        vec2 c = gl_PointCoord - 0.5;
+        float r = length(c);
+        if (r > 0.5) discard;
+        float a = exp(-16.0 * r * r);
+        gl_FragColor = vec4(uInk * vBright * a, 1.0);
+      }
+    `
+  });
+  const dustPoints = new THREE.Points(dustGeo, dustMat);
+  dustPoints.frustumCulled = false;
+  scene.add(dustPoints);
+
+  function resize() {
+    const w = hero.clientWidth || window.innerWidth;
+    const h = hero.clientHeight || window.innerHeight;
+    const aspect = w / Math.max(1, h);
+    const tan15 = Math.tan((15 * Math.PI) / 180);
+    const dist = Math.max(2.35 / tan15, 1.7 / (tan15 * aspect));
+    camera.aspect = aspect;
+    camera.position.set(0, -0.15, dist);
+    camera.lookAt(target);
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+    const pxWorld = (2 * dist * tan15) / Math.max(1, h);
+    uniforms.uRingRadius.value = 92 * pxWorld;
+    uniforms.uRingCenter.value.set(0, -0.15, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const pointerNdc = new THREE.Vector2(0, 0);
+  const raycaster = new THREE.Raycaster();
+  const hitPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -2.6);
+  const planeHit = new THREE.Vector3();
+  const lightTarget = new THREE.Vector3(-1.4, 1.2, 1.6);
+  const headState = new THREE.Vector2(0, 0);
+  const headTarget = new THREE.Vector2(0, 0);
+  let pointerActive = false;
+  let lastTouchTime = -Infinity;
+
+  const updatePointer = (e) => {
+    const rect = hero.getBoundingClientRect();
+    pointerNdc.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+    pointerNdc.y = -((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 + 1;
+    pointerActive = true;
+    if (e.pointerType === 'touch') lastTouchTime = performance.now();
+  };
+  hero.addEventListener('pointermove', updatePointer);
+  hero.addEventListener('pointerdown', updatePointer);
+  hero.addEventListener('pointerleave', () => { pointerActive = false; });
+
+  window.__HERO_DOTS = { count: bustGeo.attributes.position.count, getPhase: () => hero.dataset.phase };
+
+  let startTime = performance.now();
+  let lastTime = startTime;
+  let readySet = false;
+  let heroVisible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; }, { threshold: 0.02 }).observe(hero);
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!heroVisible && readySet) return;
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    const t = reduceMotion ? 0 : (now - startTime) / 1000;
+
+    uniforms.uTime.value = t;
+    dustUniforms.uTime.value = t;
+
+    const assemble = reduceMotion ? 1 : Math.min(1, t / 2.6);
+    uniforms.uAssemble.value = assemble;
+
+    if (!readySet && (reduceMotion || assemble > 0.55)) {
+      hero.dataset.phase = 'ready';
+      readySet = true;
+    }
+
+    if (!reduceMotion) {
+      const targetLightOn = Math.min(1, 1.6 * assemble);
+      lightUniforms.uOn.value += (targetLightOn - lightUniforms.uOn.value) * (1 - Math.exp(-dt * 4));
+      dustUniforms.uOn.value += (1 - dustUniforms.uOn.value) * (1 - Math.exp(-dt * 0.8));
+
+      if (t >= 2.34 && t <= 4.54) {
+        const s = (t - 2.34) / 2.2;
+        uniforms.uShine.value = 2.8 - (1 - (1 - s) ** 2) * 7.4;
+      } else {
+        uniforms.uShine.value = 99;
+      }
+
+      if (t >= 4.6) {
+        const cycle = (t - 4.6) % 4.2;
+        if (cycle <= 0.9) {
+          const g = cycle / 0.9;
+          const x0 = cloud.glintMinX - 0.15;
+          const x1 = cloud.glintMaxX + 0.15;
+          uniforms.uGlint.value = x0 + (x1 - x0) * g;
+        } else {
+          uniforms.uGlint.value = -9;
+        }
+      }
+    }
+
+    const touchTimedOut = now - lastTouchTime > 1500 && lastTouchTime > 0;
+    const usePointer = pointerActive && !touchTimedOut;
+    if (reduceMotion) {
+      if (usePointer) {
+        raycaster.setFromCamera(pointerNdc, camera);
+        if (raycaster.ray.intersectPlane(hitPlane, planeHit)) uniforms.uLight.value.copy(planeHit);
+      }
+    } else if (usePointer) {
+      raycaster.setFromCamera(pointerNdc, camera);
+      if (raycaster.ray.intersectPlane(hitPlane, planeHit)) lightTarget.copy(planeHit);
+      headTarget.set(0.5 * pointerNdc.x, 0.18 * pointerNdc.y);
+      uniforms.uLight.value.lerp(lightTarget, 1 - Math.exp(-dt * 5));
+      headState.lerp(headTarget, 1 - Math.exp(-dt * 3));
+    } else {
+      lightTarget.set(1.9 * Math.sin(0.45 * t), 0.5 + 0.8 * Math.cos(0.33 * t), 2.6);
+      headTarget.set(0.35 * Math.sin(0.45 * t), 0.12 * Math.cos(0.33 * t));
+      uniforms.uLight.value.lerp(lightTarget, 1 - Math.exp(-dt * 5));
+      headState.lerp(headTarget, 1 - Math.exp(-dt * 1.5));
+    }
+    uniforms.uHead.value.set(headState.x, -headState.y);
+
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+}
+
+(async () => {
+  try {
+    const buffer = await fetchModelBuffer(HERO_MODEL_URL);
+    const loader = new GLTFLoader();
+    const gltf = await loader.parseAsync(buffer, '');
+    const cloud = buildDotCloud(gltf.scene);
+    setProgress(1);
+    if (!reduceMotion) await new Promise((r) => setTimeout(r, 380));
+    initWebGL(cloud);
+  } catch (err) {
+    console.error('Hero 3D model load error:', err);
+    counterEl.textContent = 'Could not load';
+    counterEl.style.fontSize = '18px';
+    labelEl.textContent = 'Refresh to try again';
+  }
 })();
 </script>
 </body>

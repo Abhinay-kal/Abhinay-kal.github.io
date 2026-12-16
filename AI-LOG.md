@@ -1,3 +1,11 @@
+## 2026-12-16 18:45 | Antigravity | Rebuild portfolio with 66,000-dot WebGL hero and #0f110d dark moss system
+- Changed: index.html, assets/hero-bust.glb (new placeholder GLB), share.jpg
+- Why: Adopt Noa-inspired 66,000-dot Three.js WebGL hero & #0f110d/#f0e5c8/#7fa8a3 dark moss tokens across all sections
+- Verify: copy-lint (0 FAIL, 0 WARN); headless Chrome verify_66k.mjs (66,000 dots, 0 console/network errors, 7 viewports OK); perf (CLS 0.000, WebGL peak 1; JS parsed FAIL expected due to Three.js)
+- Undo: git revert HEAD~2..HEAD (feature/tasteskill-redesign)
+- Risks/unknown: assets/hero-bust.glb is a procedural placeholder bust until custom GLB swap; Safari/Firefox & real GPU untested
+- Git: branch feature/tasteskill-redesign (local only; public remote push awaiting user OK)
+
 ## 2026-12-15 00:45 | Antigravity | Rebuild portfolio with design-taste-frontend, visuals, and recruiter optimizations
 - Changed: index.html, assets/ (runtime, icons, responsive webp), favicon.svg, share.jpg; removed home.css, home.js
 - Why: Align visual system to cool-grey-cobalt devtool, add latency bars + Matrix cache diagram, optimize for SDE-1 recruiters
