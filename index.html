@@ -347,9 +347,15 @@ html[data-ground] {
   }
   .hero-pill:hover,
   .hero-pill:focus-visible { background: var(--color-tech); }
+  .hero-pill--ghost { display: none; }
 
   @media (max-width: 700px) {
-    .hero-quick { display: none; }
+    .hero-quick {
+      top: 25px;
+      gap: 12px;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+    }
     .hero-stage h1 {
       font-size: 16px;
       top: 64px;
@@ -377,6 +383,28 @@ html[data-ground] {
       bottom: 12px;
       left: auto;
       right: 12px;
+    }
+    .hero-pill--ghost {
+      display: inline-flex;
+      left: 12px;
+      right: auto;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--color-paper);
+      border: 1px solid rgba(15, 23, 42, 0.18);
+      box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.2);
+    }
+    .hero-pill--ghost:hover,
+    .hero-pill--ghost:focus-visible {
+      background: #FFFFFF;
+      color: var(--color-tech);
+      border-color: var(--color-tech);
+    }
+  }
+  @media (max-width: 380px) {
+    .hero-quick {
+      gap: 9px;
+      font-size: 10px;
+      letter-spacing: 0.04em;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -721,6 +749,7 @@ html[data-ground] {
     <h1 id="hero-h">Abhinay Kalkhanday</h1>
     <p class="hero-tagline">Backend engineer · 4.0s → 0.3s TTFB</p>
     <p class="hero-hint">Move the light · Scroll to explore</p>
+    <a class="hero-pill hero-pill--ghost" href="Abhinay_Kalkhanday_Resume.pdf" target="_blank" rel="noopener">Open résumé ↗</a>
     <a class="hero-pill" href="#overview">Explore systems ↓</a>
   </section>
 

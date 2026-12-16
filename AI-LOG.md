@@ -1,3 +1,11 @@
+## 2026-12-17 00:10 | Antigravity | Surface Open résumé, GitHub, and LinkedIn on mobile hero (<= 700px)
+- Changed: index.html
+- Why: Keep .hero-quick visible on mobile and add bottom-left Open résumé pill beside Explore systems
+- Verify: copy-lint (0 FAIL); Chrome verify_mobile.mjs at 375x667, 320x640, and 1440x900 (0 overflow, 0 errors)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Local headless Chromium verified; real iOS/Android Safari untested
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
 ## 2026-12-16 22:45 | Antigravity | Shift portfolio and 66k-dot WebGL hero to Mineral Paper light theme
 - Changed: index.html, favicon.svg, share.jpg
 - Why: Shift full site to Mineral Paper & Telemetry Blue (#F5F7FA/#FFFFFF/#0F172A/#0369A1/#0EA5E9) with NormalBlending ink-stipple hero
