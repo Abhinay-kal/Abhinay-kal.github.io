@@ -1,3 +1,11 @@
+## 2026-12-18 00:55 | Antigravity | Move #proof right under #hero as #0F172A dark telemetry band (Beat 2)
+- Changed: index.html
+- Why: Break uniform light-page pacing with a Light Hero -> #0F172A Proof -> Light Deep Dives contrast cut
+- Verify: copy-lint (0 FAIL); Chrome verify_beat2.mjs (nextAfterHero=proof, #0F172A/#EDF2F7/#38BDF8, 1440/375/320 0 overflow, 0 errors)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Local headless Chromium verified; real mobile/Safari scroll untested
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
 ## 2026-12-18 00:15 | Antigravity | Replace botanical bust with leafless engineer hero-bust.glb
 - Changed: assets/hero-bust.glb, index.html, share.jpg
 - Why: Remove Noa Ellsworth leaf/bun silhouette from Beat 1 and scope 66k dots + glint strictly to engineer bust + visor
