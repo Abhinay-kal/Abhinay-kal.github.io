@@ -431,24 +431,6 @@ html[data-ground] {
     .hero-pill { animation: none; opacity: 1; }
   }
 
-  /* Align overview right column edge with span-6 start-7 splits */
-  .app.ui { display: grid; grid-template-columns: calc(50% - 12px) minmax(0, 1fr); margin-top: var(--s-6); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
-  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-  @media (max-width: 1023px) {
-    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-    .app > .app__pane--list { max-height: none; }
-    .app .ui-win__side { display: none; }
-    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
-  }
-  @media (max-width: 639px) {
-    .app.ui { grid-template-rows: minmax(0, 1fr); }
-    .app > .app__pane--list { display: none; }
-    .app > .app__pane + .app__pane { border-top: 0; }
-  }
-
   /* Restore system.css section rhythm geometry over backgrounds.css section rules (specificity beats .section:is(...):not(...)) */
   html body main > section.section:is(.bg-halo, .bg-band):not(.hero, .section--hero) {
     display: block;
@@ -486,7 +468,7 @@ html[data-ground] {
     background-image: radial-gradient(60% 80% at 50% 0%, rgba(14, 165, 233, 0.08), transparent 72%);
     border: 1px solid rgba(15, 23, 42, 0.10);
   }
-  #stack.bg-band {
+  #api-everything.bg-band, #stack.bg-band {
     background-color: var(--p-surface);
     background-image: radial-gradient(64% 100% at 0% 0%, rgba(255, 255, 255, 0.72), transparent 70%);
   }
@@ -538,22 +520,17 @@ html[data-ground] {
   #proof .mo-cr__strip span { height: 1.15em; line-height: 1.15; }
   #proof .mo-cr__ch { display: inline; vertical-align: text-top; }
 
-  /* Tabs & Overview pipeline spacing across tablet/phone */
+  /* Tabs spacing across tablet/phone */
   .tabs.m-has-ind .m-tab-ind, .m-tab-ind { background: var(--action); }
   .tabs .tab[aria-selected="true"] { color: var(--action-ink); background: var(--action); border-color: var(--action); }
   .tabs.m-has-ind .tab[aria-selected="true"] { color: var(--action-ink); background: transparent; border-color: transparent; }
-  @media (max-width: 1023px) {
-    #overview .ui-pipe__steps { gap: 10px; padding: 12px; }
-    #overview .ui-pipe__step { padding: 0 8px; }
-    #overview .ui-pipe__name { font-size: 12px; gap: 6px; }
-  }
 
   /* Split frame sizing & mobile spacing */
   #api-everything .frame--split { --ratio: 78%; }
   #pipeline .frame--split { --ratio: 102%; }
   #experience .frame--split { --ratio: 72%; }
   #experience .section-head { margin-bottom: 0; }
-  #stack .section-head--split { margin-bottom: var(--s-5); }
+  #systems .section-head--split, #stack .section-head--split { margin-bottom: var(--s-5); }
   @media (min-width: 1024px) and (max-width: 1279px) {
     #api-everything .frame--split { --ratio: 74%; }
     #pipeline .frame--split { --ratio: 76%; }
@@ -717,13 +694,13 @@ html[data-ground] {
     <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Abhinay<span class="nav__surname"> Kalkhanday</span></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item">
-        <a class="nav__link" href="#overview">Systems <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="nav__link" href="#systems">Systems <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">Services</p>
-              <a href="#overview">Production systems<span>Backend services in production</span></a>
-              <a href="#systems">System architecture<span>Caching, queues, 429 shedding</span></a>
+              <a href="#proof">Production scale<span>0.3s TTFB and 244 verified APIs</span></a>
+              <a href="#systems">Caching &amp; queues<span>Matrix 3-layer &amp; SQLite FSM</span></a>
               <a href="#api-everything">Api-everything<span>244 REST endpoints over HTTP</span></a>
             </div>
             <div class="menu-col span-3">
@@ -842,161 +819,44 @@ html[data-ground] {
     </div>
   </section>
 
-  <section class="section" id="overview" aria-labelledby="overview-h">
+  <section class="section bg-halo" id="systems" aria-labelledby="systems-h">
     <div class="wrap">
       <div class="section-head--split">
         <div>
-          <h2 id="overview-h">Production systems built for recovery</h2>
-          <p>Bounded queues, deterministic retries, and strict schema validation isolate failing scrapes and slow origins.</p>
+          <h2 id="systems-h">Scale, caching, and worker recovery</h2>
+          <p>Edge invalidation boundaries and lease-based SQLite recovery for production workloads.</p>
         </div>
-        <div class="exp-links">
-          <a class="link" href="#systems">See benchmarks</a>
-          <a class="link" href="https://github.com/Abhinay-kal?tab=repositories" target="_blank" rel="noopener">All repositories</a>
-        </div>
+        <a class="link" href="https://github.com/Abhinay-kal?tab=repositories" target="_blank" rel="noopener">All repositories</a>
       </div>
-      <div class="ui app fill" data-visual role="img" aria-label="Index of Abhinay's backend repositories alongside the Matrix CI and QA pipeline board" data-ui-pause-host>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="Queued" data-work="Running" data-done="Shipped">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb">Repositories <i>/</i> <b>Production</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Systems<em>10</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Pipelines<em>4</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Shipped<em>10</em></span>
-                <span class="ui-win__label">Runtime</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Python</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>TypeScript</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Project</span><span>Layer</span><span>State</span><span>Metric</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">MX</span><span class="ui-win__who">Matrix</span><span class="ui-win__sub">3-layer cache</span><span class="ui-win__st is-done" data-st>Shipped</span><span class="ui-win__age">0.3s</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">AE</span><span class="ui-win__who">Api-everything</span><span class="ui-win__sub">248 recipes</span><span class="ui-win__st is-done" data-st>Shipped</span><span class="ui-win__age">244</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">JD</span><span class="ui-win__who">Judicial</span><span class="ui-win__sub">9-service stack</span><span class="ui-win__st is-done" data-st>Shipped</span><span class="ui-win__age">1,000</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">QR</span><span class="ui-win__who">Quora+Reddit</span><span class="ui-win__sub">GraphQL proxy</span><span class="ui-win__st is-done" data-st>Shipped</span><span class="ui-win__age">78</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">CO</span><span class="ui-win__who">Content Ops</span><span class="ui-win__sub">SQLite FSM</span><span class="ui-win__st is-done" data-st>Shipped</span><span class="ui-win__age">v2</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">AN</span><span class="ui-win__who">News Monitor</span><span class="ui-win__sub">BullMQ · Redis</span><span class="ui-win__st is-done" data-st>Shipped</span><span class="ui-win__age">514</span></li>
-                </ul>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3><a class="card-link" href="https://matrixedu.in" target="_blank" rel="nofollow noopener noreferrer">Matrix 3-layer caching across 14 sites &#8599;</a></h3>
+          <p>Uncached origin queries and a 1 req/s leak drove 4.0s TTFB; origin, Cloudflare, and browser invalidation boundaries cut it to 0.3s without stale reads.</p>
+          <div class="panel">
+            <div class="dg" data-dg-still data-diagram='{"layout":"lanes","curve":"curve","ground":"none","alt":"Requests flow from Browser through Cloudflare Edge into 0.3s TTFB origin cache, 5.6s full load, and RPC/leak hardening across 14 sites.","input":{"label":"Browser","icon":"ui:file-text","kind":"pill"},"core":{"label":"Cloudflare","icon":"cloudflare-workers","kind":"core-pill"},"lanes":[{"label":"0.3s TTFB","icon":"redis","kind":"pill","done":true},{"label":"5.6s Load","icon":"ui:file-text","kind":"pill","done":true},{"label":"RPC + Leak","icon":"github-actions","kind":"pill","done":true}]}'></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3><a class="card-link" href="#proof">Content Ops backend queue with backoff retries &#8593;</a></h3>
+          <p>SQLite FSM leases expire and re-queue crashed Playwright workers without operating a separate Redis or RabbitMQ cluster.</p>
+          <div class="panel">
+            <div class="stage">
+              <div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:36px;--ay-sm:20px">
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">SQLite FSM recovered<time>retry 2</time></span><span class="ui-note__body">Re-leased Playwright worker</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">FastAPI check passed<time>REST v2</time></span><span class="ui-note__body">0 LLM tokens · draft stored</span></span></li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-        <div class="app__pane app__pane--open" data-ui-loop>
-          <div class="ui ui-panel ui-pipe is-passed" data-ui="pipeline-board">
-            <div class="ui-pipe__head">
-              <svg class="ui-icon ui-pipe__branch" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="3.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><circle cx="11.5" cy="5" r="1.5"/><path d="M4.5 5v6M11.5 6.5c0 2.6-2.2 3.6-5.6 4.6"/></svg>
-              <span class="ui-pipe__repo">matrix/qa-ci</span><i class="ui-pipe__slash">/</i><code class="ui-pipe__ref">main</code>
-              <span class="ui-pipe__run">#412</span>
-              <span class="ui-spacer"></span>
-              <span class="ui-pipe__total"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8.5" r="5.5"/><path d="M8 5.5v3l2 1.25M6.5 1.75h3"/></svg><span data-pipe-total>1m 48s</span></span>
-              <span class="ui-chip ui-chip--ink ui-pipe__chip" data-pipe-chip data-done="Passed">Running</span>
-            </div>
-            <div class="ui-pipe__commit">
-              <span class="ui-avatar" data-tone="4">AK</span>
-              <span class="ui-pipe__msg">0-LLM-token checks across 12 sites</span>
-              <code class="ui-pipe__sha">c5fd5e0</code>
-              <button class="ui-btn ui-btn--ghost ui-btn--sm ui-pipe__btn" type="button" tabindex="-1" data-pipe-btn data-done="Re-run">Cancel</button>
-            </div>
-            <ol class="ui-pipe__steps">
-              <li class="ui-pipe__step is-done" data-step="checkout"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="github-actions" src="assets/icons/github-actions.svg" width="16" height="16" loading="lazy" decoding="async" alt=""></span><span class="ui-pipe__nm">CI</span></span><code class="ui-pipe__cmd">gh run</code><span class="ui-pipe__time" data-time>6s</span><span class="ui-pipe__bar"><i></i></span></li>
-              <li class="ui-pipe__step is-done" data-step="unit"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="vitest" src="assets/icons/vitest.svg" width="16" height="16" loading="lazy" decoding="async" alt=""></span><span class="ui-pipe__nm">Unit</span></span><code class="ui-pipe__cmd">vitest</code><span class="ui-pipe__time" data-time>18s</span><span class="ui-pipe__bar"><i></i></span></li>
-              <li class="ui-pipe__step is-done" data-step="e2e"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="playwright" src="assets/icons/playwright.svg" width="16" height="16" loading="lazy" decoding="async" alt=""></span><span class="ui-pipe__nm">Tests</span></span><code class="ui-pipe__cmd">playwright</code><span class="ui-pipe__time" data-time>52s</span><span class="ui-pipe__bar"><i></i></span></li>
-              <li class="ui-pipe__step is-done" data-step="api"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="si:pytest" src="assets/icons/pytest.svg" width="16" height="16" loading="lazy" decoding="async" alt=""></span><span class="ui-pipe__nm">Pytest</span></span><code class="ui-pipe__cmd">pytest</code><span class="ui-pipe__time" data-time>19s</span><span class="ui-pipe__bar"><i></i></span></li>
-              <li class="ui-pipe__step is-done" data-step="triage"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="jira" src="assets/icons/jira.svg" width="16" height="16" loading="lazy" decoding="async" alt=""></span><span class="ui-pipe__nm">Jira</span></span><code class="ui-pipe__cmd">rest/v3</code><span class="ui-pipe__time" data-time>13s</span><span class="ui-pipe__bar"><i></i></span></li>
-            </ol>
-            <div class="ui-pipe__log" aria-hidden="true">
-              <span class="ui-pipe__line is-on" data-step="checkout"><b>$</b>gh workflow run qa-sweep.yml --ref main</span>
-              <span class="ui-pipe__line is-on" data-step="unit"><b>$</b>vitest run --reporter=dot</span>
-              <span class="ui-pipe__line is-on" data-step="e2e"><b>$</b>npx playwright test --workers=4 · TTFB 0.3s</span>
-              <span class="ui-pipe__line is-on" data-step="api"><b>$</b>pytest -q tests/test_batch_scoring.py</span>
-              <span class="ui-pipe__line is-on" data-step="triage"><b>$</b>Jira Cloud REST v3: 0 regressions opened</span>
-            </div>
-          </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section g2 bg-halo" id="systems" aria-labelledby="systems-h">
-    <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="systems-h">Four backend systems tested in production</h2>
-        </div>
-        <div class="grid">
-          <article class="card card--row card--open span-6">
-            <h3><a class="card-link" href="https://matrixedu.in" target="_blank" rel="nofollow noopener noreferrer">Matrix 3-layer caching across 14 sites &#8599;</a></h3>
-            <p>Uncached origin queries and a 1 req/s leak drove 4.0s TTFB; origin, Cloudflare, and browser invalidation boundaries cut it to 0.3s without stale reads.</p>
-            <div class="panel">
-              <div class="dg" data-dg-still data-diagram='{"layout":"lanes","curve":"curve","ground":"none","alt":"Requests flow from Browser through Cloudflare Edge into 0.3s TTFB origin cache, 5.6s full load, and RPC/leak hardening across 14 sites.","input":{"label":"Browser","icon":"ui:file-text","kind":"pill"},"core":{"label":"Cloudflare","icon":"cloudflare-workers","kind":"core-pill"},"lanes":[{"label":"0.3s TTFB","icon":"redis","kind":"pill","done":true},{"label":"5.6s Load","icon":"ui:file-text","kind":"pill","done":true},{"label":"RPC + Leak","icon":"github-actions","kind":"pill","done":true}]}'></div>
-            </div>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3><a class="card-link" href="#overview">Content Ops backend queue with backoff retries &#8595;</a></h3>
-            <p>SQLite FSM leases expire and re-queue crashed Playwright workers without operating a separate Redis or RabbitMQ cluster.</p>
-            <div class="panel">
-              <div class="stage">
-                <div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:36px;--ay-sm:20px">
-                  <div class="ui ui-notify" data-ui="notify">
-                    <ul class="ui-notify__list" data-notify-list>
-                      <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">SQLite FSM recovered<time>retry 2</time></span><span class="ui-note__body">Re-leased Playwright worker</span></span></li>
-                      <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">FastAPI check passed<time>REST v2</time></span><span class="ui-note__body">0 LLM tokens · draft stored</span></span></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-      <div class="group">
-        <div class="grid">
-          <article class="card card--row card--open span-6">
-            <h3><a class="card-link" href="https://github.com/Abhinay-kal/Api-everything" target="_blank" rel="noopener">Api-everything pool with 429 shedding &#8599;</a></h3>
-            <p>Pre-warmed isolated browsers run 2.3–4.6s warm vs. 6.7–14.8s under 100 concurrent callers.</p>
-            <div class="panel">
-              <div class="stage">
-                <div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:32px;--ay-sm:10px">
-                  <div class="ui ui-panel ui-term" data-ui="terminal-run">
-                    <div class="ui-term__head">
-                      <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                      <span class="ui-term__title">Api-everything</span>
-                      <span class="ui-meta">pytest</span>
-                      <span class="ui-spacer"></span>
-                      <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>main</span>
-                    </div>
-                    <div class="ui-term__screen" data-term-screen>
-                      <div class="ui-term__track" data-term-track>
-                        <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/Api</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>pytest -q</span></div>
-                        <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">test_gcra.py</span><span class="ui-term__n">2.3-4.6s</span><span class="ui-term__t">OK</span></div>
-                        <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">test_429.py</span><span class="ui-term__n">100 callers</span><span class="ui-term__t">OK</span></div>
-                        <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">test_dns.py</span><span class="ui-term__n">Bearer</span><span class="ui-term__t">OK</span></div>
-                        <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>244 verified</b><span class="ui-term__dim">248 recipes</span></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3><a class="card-link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform" target="_blank" rel="noopener">Judicial Delay platform in nine Docker services &#8599;</a></h3>
-            <p>Local nine-service stack isolates eCourts and NJDG scrapers, six Celery queues, and three-tier cache.</p>
-            <div class="panel">
-              <div class="dg" data-dg-still data-diagram='{"layout":"lanes","curve":"curve","ground":"none","alt":"eCourts and NJDG ingestion routes through FastAPI into PostgreSQL and Redis caching, Celery queues, and Grafana monitoring.","input":{"label":"eCourts","icon":"ui:file-text","kind":"pill"},"core":{"label":"FastAPI","icon":"fastapi","kind":"core-pill"},"lanes":[{"label":"PG16 + Redis","icon":"postgres","kind":"pill","done":true},{"label":"Celery","icon":"si:celery","kind":"pill","done":true},{"label":"Grafana","icon":"grafana","kind":"pill","done":true}]}'></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="api-everything" aria-labelledby="api-h">
+  <section class="section bg-band" id="api-everything" aria-labelledby="api-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-4">
@@ -1310,8 +1170,8 @@ html[data-ground] {
         <div class="span-2 footer__col">
           <h3>Systems</h3>
           <ul>
-            <li><a href="#overview">Production systems</a></li>
-            <li><a href="#systems">System architecture</a></li>
+            <li><a href="#proof">Production scale</a></li>
+            <li><a href="#systems">Caching &amp; queues</a></li>
             <li><a href="#api-everything">Api-everything</a></li>
           </ul>
         </div>
