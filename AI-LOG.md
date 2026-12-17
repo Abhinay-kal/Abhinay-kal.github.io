@@ -1,3 +1,11 @@
+## 2026-12-18 01:18 | Antigravity | Fold #stack into compact Stack & Tooling ribbon inside #experience (#E2EAF2)
+- Changed: index.html
+- Why: Replace standalone 100vh #stack section with a horizontal Stack & Tooling ribbon (id=stack) inside #experience on #E2EAF2
+- Verify: copy-lint (0 FAIL, 653 words); Chrome verify_beat4.mjs (ribbonChips=6, expBg=#E2EAF2, 1440/375/320 0 overflow, 0 errors)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Local headless Chromium verified; real mobile/Safari scroll untested
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
 ## 2026-12-18 01:12 | Antigravity | Deduplicate #overview and #systems into 3 distinct Beat 3 acts
 - Changed: index.html
 - Why: Eliminate repetitive project cards so Matrix/Content Ops (#systems), Api-everything (#api-everything bg-band), and Judicial Delay (#pipeline) each own one visual act

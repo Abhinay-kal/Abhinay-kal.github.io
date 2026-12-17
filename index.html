@@ -627,17 +627,55 @@ html[data-ground] {
   /* Stack diagram panel aligned inside 100svh and still at rest without IO color transitions */
   #systems .card-link { color: inherit; text-decoration: none; display: inline-block; transition: color 0.18s ease; }
   #systems .card-link:hover, #systems .card-link:focus-visible { color: var(--color-tech); text-decoration: underline; text-underline-offset: 4px; }
-  #systems .dg.is-still .dg-node, #stack .dg.is-still .dg-node { transition: none; }
-  #stack .panel--dg { padding: var(--s-5); min-height: 430px; max-height: 500px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; }
-  #stack .dg { width: 100%; height: 100%; min-height: 370px; }
-  @media (max-width: 1023px) {
-    #stack .panel--dg { padding: var(--s-4); min-height: 340px; max-height: 380px; margin-top: var(--s-4); }
-    #stack .dg { min-height: 300px; }
+  #systems .dg.is-still .dg-node { transition: none; }
+  #experience {
+    background-color: #E2EAF2;
+    background-image: radial-gradient(70% 60% at 15% 0%, rgba(255, 255, 255, 0.65), transparent 70%);
+    --bg: #E2EAF2;
+    --surface: #EDF2F7;
+    height: auto;
+    min-height: calc(var(--h, 1) * 100vh);
+    min-height: calc(var(--h, 1) * 100svh);
   }
-  @media (max-width: 639px) {
-    #stack .panel--dg { padding: var(--s-2); min-height: 132px; max-height: 142px; margin-top: var(--s-2); }
-    #stack .dg { min-height: 124px; }
+  .stack-ribbon {
+    margin-top: var(--s-6);
+    padding-top: var(--s-5);
+    border-top: 1px solid rgba(15, 23, 42, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
   }
+  .stack-ribbon__label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #475569;
+    white-space: nowrap;
+  }
+  .stack-ribbon__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .stack-ribbon__list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: #0F172A;
+    line-height: 1.2;
+  }
+  .stack-ribbon__list img { width: 16px; height: 16px; flex: 0 0 auto; }
 
   /* Experience OSS links + FAQ & Footer compact mobile/tablet layout */
   .exp-links { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
@@ -1022,43 +1060,7 @@ html[data-ground] {
     </div>
   </section>
 
-  <section class="section bg-band" id="stack" aria-labelledby="stack-h">
-    <div class="wrap">
-      <div class="section-head--split">
-        <div>
-          <h2 id="stack-h">Backend stack: queues and storage</h2>
-          <p>Ingestion pipelines linking FastAPI, Express 5, PostgreSQL, Redis, MongoDB, and Cloudflare Workers.</p>
-        </div>
-        <a class="link" href="https://github.com/Abhinay-kal/news-dashboard" target="_blank" rel="noopener">See AI News Monitor</a>
-      </div>
-      <div class="grid grid--top">
-        <div class="span-5">
-          <ul class="rows">
-            <li>
-              <span class="rows__name">Quora &amp; Reddit Dashboard</span>
-              <span class="rows__value">78 accounts</span>
-              <p>Company-internal GraphQL parity proxy, 150+ to 1 Sheets cache, KV pool.</p>
-            </li>
-            <li>
-              <span class="rows__name">AI News &amp; Portal Monitor</span>
-              <span class="rows__value">514 feeds</span>
-              <p>BullMQ/Redis, MongoDB, Naive Bayes triage, 70 portals.</p>
-            </li>
-            <li>
-              <span class="rows__name">Core production stack</span>
-              <span class="rows__value">Backend + Infra</span>
-              <p>Python, TypeScript, FastAPI, Node.js/Express 5, PostgreSQL, Redis, Celery, BullMQ, Docker, GitHub Actions.</p>
-            </li>
-          </ul>
-        </div>
-        <div class="panel panel--dg span-6 start-7">
-          <div class="dg" data-dg-still data-diagram='{"layout":"fanin","ground":"none","alt":"Data flows from Python, TypeScript, Playwright, PostgreSQL, MongoDB, and Cloudflare Workers through Redis and SQLite into Prometheus.","sources":[{"label":"Python","icon":"python"},{"label":"TypeScript","icon":"typescript"},{"label":"Playwright","icon":"playwright"},{"label":"PostgreSQL","icon":"postgres"},{"label":"MongoDB","icon":"mongodb"},{"label":"Cloudflare","icon":"cloudflare-workers"}],"target":{"label":"Redis + SQLite","icon":"redis","meta":"Queues + FSM"},"then":{"label":"Prometheus","icon":"prometheus","meta":"Grafana + CI"}}'></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section ground-surface" id="experience" data-moment="line-carries-colour" data-moment-opts='{"from":"base","start":0.8}' aria-labelledby="exp-h">
+  <section class="section ground-surface" id="experience" aria-labelledby="exp-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-4">
@@ -1088,6 +1090,7 @@ html[data-ground] {
             <a class="link" href="https://github.com/Abhinay-kal/Electra-Core-Intelligent-Voter-Roll-Extraction-Platform" target="_blank" rel="noopener">Electra-Core</a>
             <a class="link" href="https://github.com/Abhinay-kal/ai-context-engine" target="_blank" rel="noopener">WP AI Context</a>
             <a class="link" href="https://github.com/Abhinay-kal/weekly-wayback-archiver" target="_blank" rel="noopener">Wayback Archiver</a>
+            <a class="link" href="https://github.com/Abhinay-kal/news-dashboard" target="_blank" rel="noopener">AI News Monitor</a>
           </div>
         </div>
         <div class="frame frame--split frame--lit span-6 start-7" role="img" aria-label="Open-source repositories terminal checks: Electra-Core, WP AI Context, Weekly Wayback Archiver, and AI News Monitor">
@@ -1109,6 +1112,17 @@ html[data-ground] {
             </div>
           </div>
         </div>
+      </div>
+      <div class="stack-ribbon" id="stack" aria-label="Stack and tooling">
+        <span class="stack-ribbon__label">Stack &amp; Tooling</span>
+        <ul class="stack-ribbon__list">
+          <li><img src="assets/icons/python.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">Python · FastAPI</li>
+          <li><img src="assets/icons/typescript.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">TypeScript · Express 5</li>
+          <li><img src="assets/icons/postgres.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">PostgreSQL · SQLite</li>
+          <li><img src="assets/icons/redis.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">Redis · Celery · BullMQ</li>
+          <li><img src="assets/icons/cloudflare-workers.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">Cloudflare · Docker</li>
+          <li><img src="assets/icons/playwright.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">Playwright · Pytest · Prometheus</li>
+        </ul>
       </div>
     </div>
   </section>
