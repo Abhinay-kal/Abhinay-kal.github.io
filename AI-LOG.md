@@ -1,3 +1,11 @@
+## 2026-12-18 01:12 | Antigravity | Deduplicate #overview and #systems into 3 distinct Beat 3 acts
+- Changed: index.html
+- Why: Eliminate repetitive project cards so Matrix/Content Ops (#systems), Api-everything (#api-everything bg-band), and Judicial Delay (#pipeline) each own one visual act
+- Verify: copy-lint (0 FAIL); Chrome verify_beat3.mjs (0 dead #overview links, 2 #systems cards, #EBF0F5 #api-everything, 4-tab switch OK, 1440/375/320 0 overflow)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Local headless Chromium verified; real browser scroll/tabs untested
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
 ## 2026-12-18 00:55 | Antigravity | Move #proof right under #hero as #0F172A dark telemetry band (Beat 2)
 - Changed: index.html
 - Why: Break uniform light-page pacing with a Light Hero -> #0F172A Proof -> Light Deep Dives contrast cut
