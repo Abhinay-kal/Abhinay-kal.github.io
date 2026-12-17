@@ -1437,10 +1437,6 @@ async function fetchModelBuffer(url) {
   return out.buffer;
 }
 
-function isLeafCandidate(x, y, z) {
-  return x > 0.13 && y > 0.6 && (x - 0.02) ** 2 + (z + 0.06) ** 2 > 0.035;
-}
-
 function buildVisorDots(candidatesPos, candidatesNorm, count) {
   const CELL = 0.01;
   const cols = Math.ceil(0.64 / CELL) + 1;
@@ -1594,17 +1590,12 @@ function buildDotCloud(scene) {
   const visorFlat = buildVisorDots(candPos, candNorm, CANDIDATE_COUNT);
   const visorCount = visorFlat.length / 7;
 
-  const leafIndices = [];
   const voxelMap = new Map();
   const VOX = 0.022;
   for (let i = 0; i < CANDIDATE_COUNT; i++) {
     const x = candPos[i * 3];
     const y = candPos[i * 3 + 1];
     const z = candPos[i * 3 + 2];
-    if (isLeafCandidate(x, y, z)) {
-      leafIndices.push(i);
-      continue;
-    }
     const kx = Math.floor(x / VOX);
     const ky = Math.floor(y / VOX);
     const kz = Math.floor(z / VOX);
@@ -1617,8 +1608,7 @@ function buildDotCloud(scene) {
     list.push(i);
   }
 
-  const keptLeafCount = Math.floor(leafIndices.length * 0.6);
-  const neededBust = TOTAL_DOTS - visorCount - keptLeafCount;
+  const neededBust = TOTAL_DOTS - visorCount;
   const targetPool = Math.ceil(neededBust * 1.8);
 
   const voxelLists = Array.from(voxelMap.values());
@@ -1671,10 +1661,6 @@ function buildDotCloud(scene) {
   for (let i = 0; i < visorCount && cursor < TOTAL_DOTS; i++) {
     const o = i * 7;
     writeDot(visorFlat[o], visorFlat[o + 1], visorFlat[o + 2], visorFlat[o + 3], visorFlat[o + 4], visorFlat[o + 5], visorFlat[o + 6]);
-  }
-  for (let i = 0; i < keptLeafCount && cursor < TOTAL_DOTS; i++) {
-    const idx = leafIndices[i];
-    writeDot(candPos[idx * 3], candPos[idx * 3 + 1], candPos[idx * 3 + 2], candNorm[idx * 3], candNorm[idx * 3 + 1], candNorm[idx * 3 + 2], 2);
   }
   for (let i = 0; i < bustPool.length && cursor < TOTAL_DOTS; i++) {
     const idx = bustPool[i];
@@ -1878,7 +1864,6 @@ function initWebGL(cloud) {
         b *= ridge > 0.0 ? (1.0 + ridge * 0.7) : (1.0 + ridge * 0.5);
         b += thin * (0.26 + key * 0.3);
 
-        if (aPart > 1.5 && aPart < 2.5) b *= 0.9;
         if (aPart > 2.5) b *= 0.78;
         if (aPart > 3.5) b *= 0.7;
         b *= (0.7 + r2 * 0.5);

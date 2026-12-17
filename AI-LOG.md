@@ -1,3 +1,11 @@
+## 2026-12-18 00:15 | Antigravity | Replace botanical bust with leafless engineer hero-bust.glb
+- Changed: assets/hero-bust.glb, index.html, share.jpg
+- Why: Remove Noa Ellsworth leaf/bun silhouette from Beat 1 and scope 66k dots + glint strictly to engineer bust + visor
+- Verify: copy-lint (0 FAIL); Chrome verify_bust.mjs (66,000 dots, phase ready, 1440/375/320 0 overflow, 0 errors)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Procedural engineer bust GLB; real GPU/Safari untested
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
 ## 2026-12-17 23:36 | Antigravity | Fix 4 ui-ux-pro-max audit findings (focus offset, reduced-motion, touch targets, SVG aria-hidden)
 - Changed: index.html
 - Why: Address WCAG 2.2 scroll-padding-top, reactive prefers-reduced-motion, 44px mobile touch targets, contrast, and SVG aria-hidden
