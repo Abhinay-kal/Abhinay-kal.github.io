@@ -1,3 +1,11 @@
+## 2026-12-18 01:30 | Antigravity | Compact #faq into 2x2 strip and add #contact multi-CTA row (Beat 5)
+- Changed: index.html
+- Why: Shrink #faq from 100vh to auto-height 2x2 strip and surface Copy email, Open résumé, GitHub, and LinkedIn in #contact
+- Verify: copy-lint (0 FAIL, 669 words); Chrome verify_beat5.mjs (faqHeight=576, faqCols=2, 1440/375/320 0 overflow, 0 errors)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Local headless Chromium verified; real browser click/copy untested
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
 ## 2026-12-18 01:18 | Antigravity | Fold #stack into compact Stack & Tooling ribbon inside #experience (#E2EAF2)
 - Changed: index.html
 - Why: Replace standalone 100vh #stack section with a horizontal Stack & Tooling ribbon (id=stack) inside #experience on #E2EAF2
