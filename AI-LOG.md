@@ -1,3 +1,11 @@
+## 2026-12-17 23:36 | Antigravity | Fix 4 ui-ux-pro-max audit findings (focus offset, reduced-motion, touch targets, SVG aria-hidden)
+- Changed: index.html
+- Why: Address WCAG 2.2 scroll-padding-top, reactive prefers-reduced-motion, 44px mobile touch targets, contrast, and SVG aria-hidden
+- Verify: copy-lint (0 FAIL); Chrome verify_audit_fixes.mjs (72px scrollPaddingTop, 0 unlabeled SVGs, 44px quick links, 0 errors)
+- Undo: git revert HEAD (feature/tasteskill-redesign)
+- Risks/unknown: Local headless Chromium verified; real iOS/Android tap feel untested
+- Git: branch feature/tasteskill-redesign (local only; awaiting push/merge)
+
 ## 2026-12-17 00:25 | Antigravity | Link #systems card headings and #overview repositories
 - Changed: index.html
 - Why: Make #systems cards clickable to Matrix, Api-everything, and Judicial Delay repos without breaking role=img
