@@ -11,43 +11,21 @@
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#F5F7FA">
+<meta name="theme-color" content="#F6F8FA">
 <link rel="canonical" href="https://abhinay-kal.github.io/">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
   }
 }
 </script>
-<style>
-@font-face {
-  font-family: "Geist";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Geist Mono";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Instrument Serif";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2") format("woff2");
-}
-</style>
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -55,56 +33,61 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --color-night: #F5F7FA;
+  --color-night: #F6F8FA;
   --color-paper: #0F172A;
-  --color-dots: #0F172A;
-  --color-tech: #0369A1;
+  --color-dots: #1E293B;
+  --color-tech: #0284C7;
   --color-muted: #475569;
   --color-surface: #0F172A;
   --color-ink: #FFFFFF;
-  --color-line: #0F172A1a;
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-line: rgba(15, 23, 42, 0.14);
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-text: var(--font-sans);
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --p-bg: #F5F7FA;
+  --p-bg: #F6F8FA;
   --p-surface: #EBF0F5;
   --p-ink: #0F172A;
   --p-muted: #475569;
-  --p-accent: #0369A1;
+  --p-accent: #0284C7;
   --p-accent-ink: #FFFFFF;
-  --p-action: #0369A1;
+  --p-action: #0284C7;
   --p-action-ink: #FFFFFF;
-  --p-inv-bg: #0F172A;
-  --p-inv-surface: #1E293B;
-  --p-inv-ink: #F8FAFC;
+  --p-inv-bg: #0B111A;
+  --p-inv-surface: #111A27;
+  --p-inv-ink: #F1F5F9;
   --p-inv-muted: #94A3B8;
   --p-inv-accent: #38BDF8;
-  --p-inv-accent-ink: #0F172A;
+  --p-inv-accent-ink: #0B111A;
   --p-inv-action: #38BDF8;
-  --p-inv-action-ink: #0F172A;
+  --p-inv-action-ink: #0B111A;
   --ground-bg: #E2EAF2;
   --ground-surface: #EDF2F7;
   --ground-ink: #0F172A;
   --ground-muted: #475569;
-  --ground-accent: #0369A1;
+  --ground-accent: #0284C7;
   --card: #FFFFFF;
   --surface: #EBF0F5;
-  --line: rgba(15, 23, 42, 0.11);
-  --line-strong: rgba(15, 23, 42, 0.22);
-  --font-display: var(--font-sans);
-  --font-text: var(--font-sans);
-  --display-weight: 500;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
+  --line: #CBD5E1;
+  --line-strong: #94A3B8;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 8px;
+  --r-btn: 6px;
+  --display-weight: 600;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.03em;
 }
 html[data-ground] {
   --ground-bg: #E2EAF2;
   --ground-surface: #EDF2F7;
   --ground-ink: #0F172A;
   --ground-muted: #475569;
-  --ground-accent: #0369A1;
+  --ground-accent: #0284C7;
 }
+html[data-radius] .card { --c-r: 8px; }
+html[data-radius] .panel { --p-r: 8px; }
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/window/fragment.css">
@@ -155,7 +138,7 @@ html[data-ground] {
   .nav__actions .copy-email--nav { min-height: 0; text-decoration: none; }
   @media (max-width: 479px) { .nav__resume { display: none; } }
 
-  /* Noa-inspired 66,000-dot WebGL hero stage */
+  /* Procedural 66,000-dot 3D Latency Terrain hero stage */
   .hero-stage {
     position: relative;
     width: 100%;
@@ -168,73 +151,10 @@ html[data-ground] {
     cursor: crosshair;
     touch-action: pan-y;
   }
-  .hero-stage[data-phase="ready"] { cursor: none; }
-  .hero-stage::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 6;
-    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -0.6'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-    opacity: 0.032;
-  }
+  .hero-stage[data-phase="ready"] { cursor: default; }
   .hero-stage .stage { position: absolute; inset: 0; z-index: 1; }
   .hero-stage .stage canvas { width: 100%; height: 100%; display: block; }
-
-  .hero-loader {
-    position: absolute;
-    inset: 0;
-    z-index: 4;
-    display: grid;
-    place-items: center;
-    pointer-events: none;
-    transition: opacity 0.5s ease 0.15s;
-  }
-  .hero-stage[data-phase="ready"] .hero-loader { opacity: 0; }
-  .hero-loader svg {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 220px;
-    height: 220px;
-    transform: translate(-50%, -50%);
-    overflow: visible;
-  }
-  .hero-loader circle {
-    fill: color-mix(in srgb, var(--color-paper) 18%, transparent);
-    r: 1.6px;
-    transition: fill 0.25s ease, r 0.25s ease;
-  }
-  .hero-loader circle[data-on] {
-    fill: var(--color-paper);
-    r: 2.2px;
-  }
-  .hero-counter {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -60%);
-    font-family: var(--font-mono);
-    font-size: 34px;
-    line-height: 1;
-    letter-spacing: 0.02em;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-paper);
-    white-space: nowrap;
-  }
-  .hero-loader__label {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, 26px);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    opacity: 0.65;
-    color: var(--color-paper);
-    white-space: nowrap;
-  }
+  .hero-loader { display: none; }
 
   .hero-logo,
   .hero-quick,
@@ -248,17 +168,28 @@ html[data-ground] {
     transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .hero-logo {
-    top: 20px;
+    top: 22px;
     left: clamp(20px, 4vw, 64px);
-    font-family: var(--font-serif);
-    font-size: 26px;
-    font-weight: 400;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
     line-height: 1;
     color: inherit;
     text-decoration: none;
-    cursor: auto;
+    cursor: pointer;
   }
-  .hero-stage[data-phase="ready"] .hero-logo { opacity: 0.9; }
+  .hero-logo__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-tech);
+    flex: 0 0 auto;
+  }
+  .hero-stage[data-phase="ready"] .hero-logo { opacity: 0.96; }
   .hero-logo:hover,
   .hero-logo:focus-visible { opacity: 1 !important; text-decoration: underline; text-underline-offset: 4px; }
 
@@ -292,21 +223,27 @@ html[data-ground] {
 
   .hero-stage h1,
   .hero-tagline {
-    font-family: var(--font-sans);
-    font-weight: 400;
-    font-size: clamp(17px, 1.6vw, 24px);
-    line-height: 1.25;
-    letter-spacing: -0.01em;
     top: 50%;
     translate: 0 calc(10px - 50%);
-    text-shadow: 0 2px 14px rgba(245, 247, 250, 0.96);
+    text-shadow: 0 1px 18px rgba(246, 248, 250, 0.96);
     pointer-events: none;
   }
   .hero-stage h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 1.35rem + 2.2vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
     left: clamp(20px, 4vw, 64px);
+    max-width: 12ch;
     color: var(--color-paper);
   }
   .hero-tagline {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: clamp(12.5px, 0.95vw, 14px);
+    line-height: 1.65;
+    letter-spacing: 0.01em;
     right: clamp(20px, 4vw, 64px);
     color: var(--color-muted);
     text-align: right;
@@ -347,12 +284,12 @@ html[data-ground] {
     font-family: var(--font-mono);
     font-size: 12px;
     letter-spacing: 0.04em;
-    padding: 8px 12px;
+    padding: 8px 14px;
     border-radius: 6px;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: 0 0 0 1px var(--color-line), 0 10px 24px -12px rgba(15, 23, 42, 0.35);
-    animation: heroPillIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 4s both;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    animation: heroPillIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
   }
   .hero-pill:hover,
   .hero-pill:focus-visible { background: var(--color-tech); }
@@ -366,14 +303,15 @@ html[data-ground] {
       letter-spacing: 0.06em;
     }
     .hero-stage h1 {
-      font-size: 16px;
-      top: 64px;
+      font-size: clamp(1.5rem, 6vw, 2rem);
+      max-width: none;
+      top: 66px;
       left: clamp(20px, 4vw, 64px);
       translate: 0 10px;
     }
     .hero-tagline {
-      font-size: 13px;
-      top: 88px;
+      font-size: 12px;
+      top: 108px;
       left: clamp(20px, 4vw, 64px);
       right: auto;
       text-align: left;
@@ -461,38 +399,80 @@ html[data-ground] {
   }
   #systems.bg-halo {
     background-color: var(--p-bg);
-    background-image: radial-gradient(70% 55% at 50% 0%, rgba(3, 105, 161, 0.05), transparent 72%);
+    background-image: none;
   }
   #systems .panel {
     background-color: #FFFFFF;
-    background-image: radial-gradient(60% 80% at 50% 0%, rgba(14, 165, 233, 0.08), transparent 72%);
-    border: 1px solid rgba(15, 23, 42, 0.10);
+    background-image: none;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
   }
   #api-everything.bg-band, #stack.bg-band {
     background-color: var(--p-surface);
-    background-image: radial-gradient(64% 100% at 0% 0%, rgba(255, 255, 255, 0.72), transparent 70%);
+    background-image: none;
   }
 
-  /* Mineral Paper daylight UI panels & high-contrast slate ink (>= 7.2:1 on #FFFFFF) */
+  /* Telemetry Monograph UI panels: zero ghost shadows, zero macOS traffic-light dots */
+  .ui-dots { display: none !important; }
   .ui, .ui-win, .ui-notify, .ui-pipe, .ui-term, .ui-toggles, .ui-diff {
     --u-bg: #FFFFFF;
     --u-surface: #F8FAFC;
     --u-ink: #0F172A;
     --u-muted: #475569;
     --u-soft: #475569;
-    --u-border: rgba(15, 23, 42, 0.11);
-    --u-line: rgba(15, 23, 42, 0.08);
-    --u-accent: #0369A1;
-    --u-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.14);
+    --u-border: #CBD5E1;
+    --u-line: #E2E8F0;
+    --u-accent: #0284C7;
+    --u-shadow: none;
+    box-shadow: none !important;
   }
+  /* Dark telemetry surface for #pipeline interactive specimens */
+  #pipeline .frame--lit {
+    background: #0B111A;
+    border: 1px solid #1E293B;
+    border-radius: 8px;
+  }
+  #pipeline .ui,
+  #pipeline .ui-term,
+  #pipeline .ui-toggles,
+  #pipeline .ui-pipe,
+  #pipeline .ui-diff {
+    --u-bg: #111A27;
+    --u-surface: #0B111A;
+    --u-ink: #F1F5F9;
+    --u-muted: #94A3B8;
+    --u-soft: #94A3B8;
+    --u-border: #1E293B;
+    --u-line: #1E293B;
+    --u-accent: #38BDF8;
+    --u-shadow: none;
+    color: #F1F5F9;
+    background: #111A27;
+    border-color: #1E293B;
+    box-shadow: none !important;
+  }
+  #pipeline .ui-term__head,
+  #pipeline .ui-head,
+  #pipeline .ui-pipe__head,
+  #pipeline .ui-diff__head {
+    background: #0B111A;
+    border-bottom: 1px solid #1E293B;
+    color: #CBD5E1;
+  }
+  #pipeline .ui-diff__ln.is-add { background: rgba(52, 211, 153, 0.12); color: #A7F3D0; }
+  #pipeline .ui-diff__ln.is-del { background: rgba(248, 113, 113, 0.12); color: #FECACA; }
+  #pipeline .ui-diff__hunk { background: #0E1726; color: #94A3B8; border-color: #1E293B; }
+  #pipeline .ui-diff__thread { background: #0B111A; border-color: #1E293B; }
+  #pipeline .ui-meta, #pipeline .ui-pipe__slash, #pipeline .ui-pipe__cmd, #pipeline .ui-tg__sub { color: #94A3B8; }
+  #pipeline .ui-term__path, #pipeline .ui-tg__label, #pipeline .ui-pipe__nm { color: #F1F5F9; }
   .ui-win__st.is-done, .ui-note__title time, .ui-pipe__slash, .ui-pipe__run, .ui-pipe__sha, .ui-pipe__cmd, .ui-meta { color: #475569; }
   .ui-win__cols, .ui-win__age, .ui-win__sub { color: #475569; }
   .ui-avatar { color: #0F172A; }
-  .btn--secondary { border-color: rgba(15, 23, 42, 0.22); color: #0F172A; background: transparent; }
-  .btn--secondary:hover { background: rgba(3, 105, 161, 0.06); }
-  .dg { --dg-bg: #FFFFFF; --dg-ink: #0F172A; --dg-muted: #475569; --dg-line: rgba(15, 23, 42, 0.16); --dg-accent: #0369A1; }
-  .dg-node { background: #F8FAFC; border-color: rgba(15, 23, 42, 0.12); color: #0F172A; }
-  .dg-node--core { border-color: rgba(3, 105, 161, 0.45); }
+  .btn--secondary { border-color: #CBD5E1; color: #0F172A; background: transparent; }
+  .btn--secondary:hover { background: rgba(2, 132, 199, 0.06); border-color: #0284C7; }
+  .dg { --dg-bg: #FFFFFF; --dg-ink: #0F172A; --dg-muted: #475569; --dg-line: #CBD5E1; --dg-accent: #0284C7; }
+  .dg-node { background: #F8FAFC; border-color: #CBD5E1; color: #0F172A; }
+  .dg-node--core { border-color: #0284C7; }
 
   /* Card panel sizing across systems groups (stretch on tablet 640-1023px so Group 2 has no bottom gap) */
   #systems .panel { --p-h: 312px; }
@@ -527,7 +507,7 @@ html[data-ground] {
 
   /* Split frame sizing & mobile spacing */
   #api-everything .frame--split { --ratio: 78%; }
-  #pipeline .frame--split { --ratio: 102%; }
+  #pipeline .frame--split { --ratio: 78%; }
   #experience .frame--split { --ratio: 72%; }
   #experience .section-head { margin-bottom: 0; }
   #systems .section-head--split, #stack .section-head--split { margin-bottom: var(--s-5); }
@@ -588,24 +568,24 @@ html[data-ground] {
   .proof-bar__track { height: 6px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
   .proof-bar__fill { display: block; height: 100%; background: var(--action); border-radius: 999px; }
   #proof {
-    background-color: #0F172A;
-    background-image: radial-gradient(75% 60% at 80% 0%, rgba(56, 189, 248, 0.11), transparent 72%);
-    color: #EDF2F7;
-    --bg: #0F172A;
-    --ink: #EDF2F7;
+    background-color: #0B111A;
+    background-image: radial-gradient(75% 60% at 80% 0%, rgba(56, 189, 248, 0.09), transparent 72%);
+    color: #F1F5F9;
+    --bg: #0B111A;
+    --ink: #F1F5F9;
     --muted: #94A3B8;
     --action: #38BDF8;
-    --line: rgba(237, 242, 247, 0.16);
+    --line: #1E293B;
   }
   #proof .t-lead { color: #CBD5E1; }
   #proof p, #proof .t-small { color: #94A3B8; }
-  #proof .t-stat { color: #EDF2F7; }
+  #proof .t-stat { color: #F1F5F9; }
   #proof .proof-bars {
-    --u-bg: #121722;
-    --u-border: rgba(56, 189, 248, 0.22);
-    --u-ink: #EDF2F7;
+    --u-bg: #111A27;
+    --u-border: #1E293B;
+    --u-ink: #F1F5F9;
     --u-muted: #94A3B8;
-    box-shadow: 0 20px 44px -24px rgba(0, 0, 0, 0.75);
+    box-shadow: none !important;
   }
   #proof .proof-bar__vals { color: #94A3B8; }
   #proof .proof-bar__vals b { color: #38BDF8; }
@@ -770,7 +750,6 @@ html[data-ground] {
                   <div class="at-corner fit" style="--fit-max:360px;--ax:24px;--ay:24px">
                     <div class="ui ui-panel ui-term" data-ui="terminal-run">
                       <div class="ui-term__head">
-                        <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                         <span class="ui-term__title">Api-everything</span>
                         <span class="ui-meta">pytest</span>
                       </div>
@@ -809,14 +788,9 @@ html[data-ground] {
 </header>
 
 <main id="top">
-  <section class="hero-stage" id="hero" data-phase="loading" aria-labelledby="hero-h">
+  <section class="hero-stage" id="hero" data-phase="ready" aria-labelledby="hero-h">
     <div class="stage" aria-hidden="true"></div>
-    <div class="hero-loader" role="progressbar" aria-label="Loading the dots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <svg viewBox="-110 -110 220 220" aria-hidden="true"></svg>
-      <span class="hero-counter">000</span>
-      <span class="hero-loader__label">66,000 dots</span>
-    </div>
-    <a class="hero-logo" href="./">Abhinay.</a>
+    <a class="hero-logo" href="./"><span class="hero-logo__dot" aria-hidden="true"></span>Abhinay.</a>
     <nav class="hero-quick" aria-label="Quick links">
       <a href="https://github.com/Abhinay-kal" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/abhinay-kalkhanday" target="_blank" rel="noopener">LinkedIn</a>
@@ -980,7 +954,6 @@ html[data-ground] {
             <div class="at-rise fit" style="--fit-max:480px;--ax:max(24px, 50% - 240px);--ay:44px;--ay-sm:24px">
               <div class="ui ui-panel ui-term" data-ui="terminal-run">
                 <div class="ui-term__head">
-                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span class="ui-term__title">judiciary/scrapers</span>
                   <span class="ui-meta">pytest</span>
                 </div>
@@ -1285,783 +1258,205 @@ html[data-ground] {
 </script>
 <script type="module">
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js';
 
-const HERO_MODEL_URL = 'assets/hero-bust.glb';
-const TOTAL_DOTS = 66000;
-const CANDIDATE_COUNT = TOTAL_DOTS * 5;
-const RING_DOTS = 96;
-const DUST_COUNT = 900;
+const COLS = 264;
+const ROWS = 250;
+const TOTAL_DOTS = COLS * ROWS; // 66,000
 
 const hero = document.getElementById('hero');
 const stageEl = hero.querySelector('.stage');
-const loaderEl = hero.querySelector('.hero-loader');
-const ringSvg = loaderEl.querySelector('svg');
-const counterEl = loaderEl.querySelector('.hero-counter');
-const labelEl = loaderEl.querySelector('.hero-loader__label');
 const reduceMotionMq = matchMedia('(prefers-reduced-motion: reduce)');
 let reduceMotion = reduceMotionMq.matches;
 reduceMotionMq.addEventListener('change', (e) => { reduceMotion = e.matches; });
 
-const circles = [];
-const svgNS = 'http://www.w3.org/2000/svg';
-for (let i = 0; i < RING_DOTS; i++) {
-  const a = (i / RING_DOTS) * Math.PI * 2 - Math.PI / 2;
-  const c = document.createElementNS(svgNS, 'circle');
-  c.setAttribute('cx', (92 * Math.cos(a)).toFixed(2));
-  c.setAttribute('cy', (92 * Math.sin(a)).toFixed(2));
-  c.setAttribute('r', '1.6');
-  ringSvg.appendChild(c);
-  circles.push(c);
-}
+const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+const dpr = Math.min(window.devicePixelRatio || 1, 2);
+renderer.setPixelRatio(dpr);
+renderer.setClearColor(0xf6f8fa, 1);
+stageEl.appendChild(renderer.domElement);
 
-function setProgress(p) {
-  const clamped = Math.max(0, Math.min(1, p));
-  const pct = Math.round(clamped * 100);
-  counterEl.textContent = String(pct).padStart(3, '0');
-  loaderEl.setAttribute('aria-valuenow', String(pct));
-  for (let i = 0; i < RING_DOTS; i++) {
-    if (i / RING_DOTS < clamped) circles[i].setAttribute('data-on', '');
-    else circles[i].removeAttribute('data-on');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+const target = new THREE.Vector3(0, 0.15, 0);
+
+const positions = new Float32Array(TOTAL_DOTS * 3);
+const seeds = new Float32Array(TOTAL_DOTS);
+const spanX = 11.2;
+const spanZ = 9.0;
+
+let k = 0;
+for (let r = 0; r < ROWS; r++) {
+  const rz = r / (ROWS - 1) - 0.5;
+  const z = rz * spanZ;
+  for (let c = 0; c < COLS; c++) {
+    const rx = c / (COLS - 1) - 0.5;
+    const x = rx * spanX;
+    positions[k * 3] = x;
+    positions[k * 3 + 1] = 0;
+    positions[k * 3 + 2] = z;
+    seeds[k] = (c * 0.037 + r * 0.053) % 1;
+    k++;
   }
 }
 
-async function fetchModelBuffer(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  const totalHeader = Number(res.headers.get('content-length')) || 0;
-  if (!res.body) {
-    const buf = await res.arrayBuffer();
-    setProgress(1);
-    return buf;
-  }
-  const reader = res.body.getReader();
-  const chunks = [];
-  let received = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    chunks.push(value);
-    received += value.byteLength;
-    const p = totalHeader > 0 ? received / totalHeader : Math.min(0.95, received / 1500000);
-    setProgress(p);
-  }
-  const out = new Uint8Array(received);
-  let offset = 0;
-  for (const chunk of chunks) {
-    out.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-  return out.buffer;
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+geo.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 1));
+
+const uniforms = {
+  uTime: { value: 0 },
+  uSize: { value: 18.0 * dpr },
+  uCursor: { value: new THREE.Vector3(0, 0, 0) },
+  uCursorOn: { value: 0 },
+  uInk: { value: new THREE.Color('#0F172A') },
+  uMuted: { value: new THREE.Color('#64748B') },
+  uAccent: { value: new THREE.Color('#0284C7') }
+};
+
+const mat = new THREE.ShaderMaterial({
+  uniforms,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.NormalBlending,
+  vertexShader: `
+    attribute float aSeed;
+    uniform float uTime;
+    uniform float uSize;
+    uniform vec3 uCursor;
+    uniform float uCursorOn;
+    varying float vHeight;
+    varying float vPulse;
+    varying float vEdge;
+
+    void main() {
+      vec3 p = position;
+
+      // Multi-ridge latency terrain topography
+      float d1 = length(p.xz - vec2(-1.6, -0.4));
+      float d2 = length(p.xz - vec2(1.9, 0.7));
+      float d3 = length(p.xz - vec2(0.1, -1.8));
+      float ridgeA = exp(-d1 * d1 * 0.24) * 1.15;
+      float ridgeB = exp(-d2 * d2 * 0.28) * 0.92;
+      float ridgeC = exp(-d3 * d3 * 0.35) * 0.65;
+      float wave = sin(p.x * 0.85 + uTime * 0.55) * cos(p.z * 0.92 - uTime * 0.38) * 0.22;
+      float micro = sin(p.x * 2.1 - p.z * 1.7 + uTime * 0.9) * 0.055;
+
+      // Interactive cursor elevation
+      float cd = length(p.xz - uCursor.xz);
+      float cursorLift = exp(-cd * cd * 0.42) * 0.68 * uCursorOn;
+
+      p.y = ridgeA + ridgeB + ridgeC + wave + micro + cursorLift - 0.32;
+
+      // Traveling packet-sweep pulse across X axis
+      float sweepPos = mod(uTime * 2.2, 16.0) - 8.0;
+      float sweep = exp(-pow(p.x - sweepPos, 2.0) * 0.65);
+      float cursorGlow = exp(-cd * cd * 0.55) * uCursorOn;
+
+      vHeight = clamp((p.y + 0.4) / 1.8, 0.0, 1.0);
+      vPulse = max(sweep * 0.85, cursorGlow);
+
+      // Soft vignette falloff at terrain perimeter
+      float ex = smoothstep(5.6, 3.3, abs(p.x));
+      float ez = smoothstep(4.5, 2.5, abs(p.z));
+      vEdge = ex * ez;
+
+      vec4 mvPos = modelViewMatrix * vec4(p, 1.0);
+      float depth = max(0.8, -mvPos.z);
+      gl_PointSize = uSize * (0.65 + vHeight * 0.65 + vPulse * 0.45) / depth;
+      gl_Position = projectionMatrix * mvPos;
+    }
+  `,
+  fragmentShader: `
+    uniform vec3 uInk;
+    uniform vec3 uMuted;
+    uniform vec3 uAccent;
+    varying float vHeight;
+    varying float vPulse;
+    varying float vEdge;
+
+    void main() {
+      vec2 c = gl_PointCoord - 0.5;
+      float r = length(c);
+      if (r > 0.5) discard;
+      float dotAlpha = exp(-14.0 * r * r);
+      vec3 baseCol = mix(uMuted, uInk, smoothstep(0.18, 0.82, vHeight));
+      vec3 col = mix(baseCol, uAccent, clamp(vPulse * 0.92, 0.0, 1.0));
+      float alpha = dotAlpha * vEdge * (0.16 + vHeight * 0.48 + vPulse * 0.38);
+      gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.92));
+    }
+  `
+});
+
+const points = new THREE.Points(geo, mat);
+points.frustumCulled = false;
+scene.add(points);
+
+function resize() {
+  const w = hero.clientWidth || window.innerWidth;
+  const h = hero.clientHeight || window.innerHeight;
+  camera.aspect = w / Math.max(1, h);
+  const narrow = w < 700;
+  camera.position.set(0, narrow ? 4.4 : 3.55, narrow ? 8.6 : 7.1);
+  camera.lookAt(target);
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false);
+}
+resize();
+window.addEventListener('resize', resize);
+
+const pointerNdc = new THREE.Vector2(0, 0);
+const raycaster = new THREE.Raycaster();
+const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.1);
+const hitPoint = new THREE.Vector3();
+const cursorTarget = new THREE.Vector3(0, 0, 0);
+let pointerActive = false;
+
+const updatePointer = (e) => {
+  const rect = hero.getBoundingClientRect();
+  pointerNdc.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+  pointerNdc.y = -((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 + 1;
+  pointerActive = true;
+};
+hero.addEventListener('pointermove', updatePointer, { passive: true });
+hero.addEventListener('pointerdown', updatePointer, { passive: true });
+hero.addEventListener('pointerleave', () => { pointerActive = false; }, { passive: true });
+
+window.__HERO_DOTS = { count: TOTAL_DOTS, getPhase: () => hero.dataset.phase };
+
+let startTime = performance.now();
+let lastTime = startTime;
+let heroVisible = true;
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; }, { threshold: 0.02 }).observe(hero);
 }
 
-function buildVisorDots(candidatesPos, candidatesNorm, count) {
-  const CELL = 0.01;
-  const cols = Math.ceil(0.64 / CELL) + 1;
-  const rows = Math.ceil(0.25 / CELL) + 1;
-  const grid = new Float32Array(cols * rows).fill(-Infinity);
-
-  for (let i = 0; i < count; i++) {
-    const nz = candidatesNorm[i * 3 + 2];
-    if (nz < 0.2) continue;
-    const x = candidatesPos[i * 3];
-    const y = candidatesPos[i * 3 + 1];
-    if (x < -0.32 || x > 0.32 || y < 0.2 || y > 0.45) continue;
-    const cx = Math.floor((x + 0.32) / CELL);
-    const cy = Math.floor((y - 0.2) / CELL);
-    const idx = cy * cols + cx;
-    const z = candidatesPos[i * 3 + 2];
-    if (z > grid[idx]) grid[idx] = z;
-  }
-
-  function faceHeight(x, y) {
-    const cx = Math.floor((x + 0.32) / CELL);
-    const cy = Math.floor((y - 0.2) / CELL);
-    let best = -Infinity;
-    for (let dy = -1; dy <= 1; dy++) {
-      const yy = cy + dy;
-      if (yy < 0 || yy >= rows) continue;
-      for (let dx = -1; dx <= 1; dx++) {
-        const xx = cx + dx;
-        if (xx < 0 || xx >= cols) continue;
-        const v = grid[yy * cols + xx];
-        if (v > best) best = v;
-      }
+function renderOnce(t, dt) {
+  uniforms.uTime.value = t;
+  const targetOn = pointerActive ? 1.0 : 0.0;
+  uniforms.uCursorOn.value += (targetOn - uniforms.uCursorOn.value) * (1 - Math.exp(-dt * 4));
+  if (pointerActive) {
+    raycaster.setFromCamera(pointerNdc, camera);
+    if (raycaster.ray.intersectPlane(groundPlane, hitPoint)) {
+      cursorTarget.copy(hitPoint);
     }
-    return best;
+    uniforms.uCursor.value.lerp(cursorTarget, 1 - Math.exp(-dt * 6));
   }
-
-  const W = 0.215;
-  const clearance = 0.028;
-  const topEdge = (x) => 0.378 - 0.022 * (x / W) ** 2;
-  const lowerEdge = (x) => 0.282 + 0.032 * Math.exp(-((x / 0.034) ** 2)) + 0.026 * (x / W) ** 4;
-
-  let frontMax = -Infinity;
-  for (let x = -0.06; x <= 0.06; x += 0.01) {
-    for (let y = 0.30; y <= 0.36; y += 0.01) {
-      const h = faceHeight(x, y);
-      if (h > frontMax) frontMax = h;
-    }
-  }
-  const front = (frontMax > -Infinity ? frontMax : 0.22) + clearance;
-
-  let wrap = Infinity;
-  for (let x = -W; x <= W + 1e-6; x += 0.01) {
-    if (Math.abs(x) < 0.05) continue;
-    const y0 = lowerEdge(x);
-    const y1 = topEdge(x);
-    let need = -Infinity;
-    for (let y = y0; y <= y1; y += 0.008) {
-      const h = faceHeight(x, y);
-      if (h > need) need = h;
-    }
-    if (need > -Infinity) {
-      const candidateWrap = (front - need - 0.7 * clearance) / (x * x);
-      if (candidateWrap < wrap) wrap = candidateWrap;
-    }
-  }
-  if (!Number.isFinite(wrap) || wrap <= 0) wrap = 2.4;
-
-  const visor = [];
-  const pushVisor = (x, y, z, nx, ny, nz, part) => {
-    const len = Math.hypot(nx, ny, nz) || 1;
-    visor.push(x, y, z, nx / len, ny / len, nz / len, part);
-  };
-  const zCurve = (x) => front - wrap * x * x;
-
-  for (let i = 0; i < 950; i++) {
-    const x = (Math.random() * 2 - 1) * W;
-    const y = topEdge(x) - (Math.random() ** 2) * 0.016 + (Math.random() - 0.5) * 0.0012;
-    const z = zCurve(x) + 0.004 + (Math.random() - 0.5) * 0.0015;
-    pushVisor(x, y, z, 2 * wrap * x, 0, 1, 3);
-  }
-  for (let i = 0; i < 380; i++) {
-    const x = (Math.random() * 2 - 1) * W;
-    const y = lowerEdge(x) + (Math.random() - 0.5) * 0.002;
-    const z = zCurve(x) + 0.002 + (Math.random() - 0.5) * 0.0015;
-    pushVisor(x, y, z, 2 * wrap * x, 0, 1, 3);
-  }
-  for (const side of [-1, 1]) {
-    const xBase = side * W;
-    const y0 = lowerEdge(xBase);
-    const y1 = topEdge(xBase);
-    for (let i = 0; i < 70; i++) {
-      const t = Math.random();
-      const x = xBase + (Math.random() - 0.5) * 0.002;
-      const y = y0 + t * (y1 - y0);
-      const z = zCurve(x) + 0.002 + (Math.random() - 0.5) * 0.0015;
-      pushVisor(x, y, z, 2 * wrap * x, 0, 1, 3);
-    }
-  }
-  for (let i = 0; i < 1500; i++) {
-    const x = (Math.random() * 2 - 1) * (W - 0.003);
-    const y0 = lowerEdge(x) + 0.002;
-    const y1 = topEdge(x) - 0.003;
-    const y = y0 + Math.random() * Math.max(0.002, y1 - y0);
-    const z = zCurve(x) + (Math.random() - 0.5) * 0.0015;
-    pushVisor(x, y, z, 2 * wrap * x, 0, 1, 4);
-  }
-  for (const side of [-1, 1]) {
-    const xStart = side * W;
-    const zStart = zCurve(xStart);
-    const yStart = topEdge(xStart) - 0.008;
-    for (let i = 0; i < 70; i++) {
-      const t = Math.random();
-      const x = xStart + side * 0.03 * t + (Math.random() - 0.5) * 0.0015;
-      const y = yStart + (Math.random() - 0.5) * 0.0025;
-      const z = zStart - 0.15 * t + (Math.random() - 0.5) * 0.0015;
-      pushVisor(x, y, z, side, 0, 0.2, 3);
-    }
-  }
-  return visor;
+  renderer.render(scene, camera);
 }
 
-function buildDotCloud(scene) {
-  let targetMesh = null;
-  scene.traverse((obj) => {
-    if (!targetMesh && obj.isMesh) targetMesh = obj;
-  });
-  if (!targetMesh) throw new Error('No mesh in GLB');
-
-  targetMesh.updateWorldMatrix(true, false);
-  const geom = targetMesh.geometry.clone();
-  geom.applyMatrix4(targetMesh.matrixWorld);
-  if (!geom.attributes.normal) geom.computeVertexNormals();
-
-  const tempMesh = new THREE.Mesh(geom);
-  const sampler = new MeshSurfaceSampler(tempMesh).build();
-
-  const candPos = new Float32Array(CANDIDATE_COUNT * 3);
-  const candNorm = new Float32Array(CANDIDATE_COUNT * 3);
-  const pVec = new THREE.Vector3();
-  const nVec = new THREE.Vector3();
-  for (let i = 0; i < CANDIDATE_COUNT; i++) {
-    sampler.sample(pVec, nVec);
-    candPos[i * 3] = pVec.x;
-    candPos[i * 3 + 1] = pVec.y;
-    candPos[i * 3 + 2] = pVec.z;
-    candNorm[i * 3] = nVec.x;
-    candNorm[i * 3 + 1] = nVec.y;
-    candNorm[i * 3 + 2] = nVec.z;
-  }
-
-  const visorFlat = buildVisorDots(candPos, candNorm, CANDIDATE_COUNT);
-  const visorCount = visorFlat.length / 7;
-
-  const voxelMap = new Map();
-  const VOX = 0.022;
-  for (let i = 0; i < CANDIDATE_COUNT; i++) {
-    const x = candPos[i * 3];
-    const y = candPos[i * 3 + 1];
-    const z = candPos[i * 3 + 2];
-    const kx = Math.floor(x / VOX);
-    const ky = Math.floor(y / VOX);
-    const kz = Math.floor(z / VOX);
-    const key = `${kx},${ky},${kz}`;
-    let list = voxelMap.get(key);
-    if (!list) {
-      list = [];
-      voxelMap.set(key, list);
-    }
-    list.push(i);
-  }
-
-  const neededBust = TOTAL_DOTS - visorCount;
-  const targetPool = Math.ceil(neededBust * 1.8);
-
-  const voxelLists = Array.from(voxelMap.values());
-  let cap = 1;
-  for (;;) {
-    let total = 0;
-    for (let v = 0; v < voxelLists.length; v++) {
-      total += Math.min(voxelLists[v].length, cap);
-    }
-    if (total >= targetPool || cap > 500) break;
-    cap++;
-  }
-
-  const bustPool = [];
-  for (let v = 0; v < voxelLists.length; v++) {
-    const list = voxelLists[v];
-    const take = Math.min(list.length, cap);
-    for (let j = 0; j < take; j++) bustPool.push(list[j]);
-  }
-  for (let i = bustPool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const tmp = bustPool[i];
-    bustPool[i] = bustPool[j];
-    bustPool[j] = tmp;
-  }
-
-  const modelPos = new Float32Array(TOTAL_DOTS * 3);
-  const worldPos = new Float32Array(TOTAL_DOTS * 3);
-  const norms = new Float32Array(TOTAL_DOTS * 3);
-  const parts = new Float32Array(TOTAL_DOTS);
-  const rands = new Float32Array(TOTAL_DOTS);
-
-  let cursor = 0;
-  const writeDot = (x, y, z, nx, ny, nz, part) => {
-    const k = cursor;
-    modelPos[k * 3] = x;
-    modelPos[k * 3 + 1] = y;
-    modelPos[k * 3 + 2] = z;
-    worldPos[k * 3] = x * 2.8;
-    worldPos[k * 3 + 1] = y * 2.8 - 0.68;
-    worldPos[k * 3 + 2] = z * 2.8;
-    norms[k * 3] = nx;
-    norms[k * 3 + 1] = ny;
-    norms[k * 3 + 2] = nz;
-    parts[k] = part;
-    rands[k] = Math.random();
-    cursor++;
-  };
-
-  for (let i = 0; i < visorCount && cursor < TOTAL_DOTS; i++) {
-    const o = i * 7;
-    writeDot(visorFlat[o], visorFlat[o + 1], visorFlat[o + 2], visorFlat[o + 3], visorFlat[o + 4], visorFlat[o + 5], visorFlat[o + 6]);
-  }
-  for (let i = 0; i < bustPool.length && cursor < TOTAL_DOTS; i++) {
-    const idx = bustPool[i];
-    writeDot(candPos[idx * 3], candPos[idx * 3 + 1], candPos[idx * 3 + 2], candNorm[idx * 3], candNorm[idx * 3 + 1], candNorm[idx * 3 + 2], 1);
-  }
-  while (cursor < TOTAL_DOTS) {
-    const idx = Math.floor(Math.random() * CANDIDATE_COUNT);
-    writeDot(candPos[idx * 3], candPos[idx * 3 + 1], candPos[idx * 3 + 2], candNorm[idx * 3], candNorm[idx * 3 + 1], candNorm[idx * 3 + 2], 1);
-  }
-
-  const R = 0.03;
-  const halfCand = Math.floor(CANDIDATE_COUNT / 2);
-  const hashGrid = new Map();
-  for (let i = 0; i < halfCand; i++) {
-    const gx = Math.floor(candPos[i * 3] / R);
-    const gy = Math.floor(candPos[i * 3 + 1] / R);
-    const gz = Math.floor(candPos[i * 3 + 2] / R);
-    const key = `${gx},${gy},${gz}`;
-    let bucket = hashGrid.get(key);
-    if (!bucket) {
-      bucket = [];
-      hashGrid.set(key, bucket);
-    }
-    bucket.push(i);
-  }
-
-  const rawRidge = new Float32Array(TOTAL_DOTS);
-  const rawCounts = new Int32Array(TOTAL_DOTS);
-  const absRidge = new Float32Array(TOTAL_DOTS);
-  const R2 = R * R;
-
-  for (let i = 0; i < TOTAL_DOTS; i++) {
-    const px = modelPos[i * 3];
-    const py = modelPos[i * 3 + 1];
-    const pz = modelPos[i * 3 + 2];
-    const nx = norms[i * 3];
-    const ny = norms[i * 3 + 1];
-    const nz = norms[i * 3 + 2];
-    const gx = Math.floor(px / R);
-    const gy = Math.floor(py / R);
-    const gz = Math.floor(pz / R);
-
-    let sumDx = 0;
-    let sumDy = 0;
-    let sumDz = 0;
-    let cnt = 0;
-    for (let dz = -1; dz <= 1; dz++) {
-      for (let dy = -1; dy <= 1; dy++) {
-        for (let dx = -1; dx <= 1; dx++) {
-          const bucket = hashGrid.get(`${gx + dx},${gy + dy},${gz + dz}`);
-          if (!bucket) continue;
-          for (let b = 0; b < bucket.length; b++) {
-            const ci = bucket[b];
-            const ox = candPos[ci * 3] - px;
-            const oy = candPos[ci * 3 + 1] - py;
-            const oz = candPos[ci * 3 + 2] - pz;
-            if (ox * ox + oy * oy + oz * oz <= R2) {
-              sumDx += ox;
-              sumDy += oy;
-              sumDz += oz;
-              cnt++;
-            }
-          }
-        }
-      }
-    }
-    rawCounts[i] = cnt;
-    const ridgeVal = cnt > 0 ? -((sumDx / cnt) * nx + (sumDy / cnt) * ny + (sumDz / cnt) * nz) / R : 0;
-    rawRidge[i] = ridgeVal;
-    absRidge[i] = Math.abs(ridgeVal);
-  }
-
-  const sortedAbsRidge = Array.from(absRidge).sort((a, b) => a - b);
-  const p90Ridge = sortedAbsRidge[Math.floor(sortedAbsRidge.length * 0.9)] || 1;
-  const sortedCounts = Array.from(rawCounts).sort((a, b) => a - b);
-  const medianCount = sortedCounts[Math.floor(sortedCounts.length * 0.5)] || 1;
-
-  const shades = new Float32Array(TOTAL_DOTS * 2);
-  let glintMinX = Infinity;
-  let glintMaxX = -Infinity;
-
-  for (let i = 0; i < TOTAL_DOTS; i++) {
-    const rNorm = Math.max(-1, Math.min(1, rawRidge[i] / p90Ridge));
-    const tNorm = Math.max(0, Math.min(1, 1 - rawCounts[i] / (0.55 * medianCount)));
-    shades[i * 2] = rNorm;
-    shades[i * 2 + 1] = tNorm;
-    if (parts[i] >= 2) {
-      const wx = worldPos[i * 3];
-      if (wx < glintMinX) glintMinX = wx;
-      if (wx > glintMaxX) glintMaxX = wx;
-    }
-  }
-  if (!Number.isFinite(glintMinX)) { glintMinX = -0.6; glintMaxX = 0.6; }
-
-  geom.dispose();
-  return { worldPos, norms, shades, parts, rands, glintMinX, glintMaxX };
-}
-
-function initWebGL(cloud) {
-  const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  renderer.setPixelRatio(dpr);
-  renderer.setClearColor(0xf5f7fa, 1);
-  stageEl.appendChild(renderer.domElement);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-  const target = new THREE.Vector3(0, -0.15, 0);
-
-  const bustGeo = new THREE.BufferGeometry();
-  bustGeo.setAttribute('position', new THREE.BufferAttribute(cloud.worldPos, 3));
-  bustGeo.setAttribute('aNorm', new THREE.BufferAttribute(cloud.norms, 3));
-  bustGeo.setAttribute('aShade', new THREE.BufferAttribute(cloud.shades, 2));
-  bustGeo.setAttribute('aPart', new THREE.BufferAttribute(cloud.parts, 1));
-  bustGeo.setAttribute('aRand', new THREE.BufferAttribute(cloud.rands, 1));
-
-  const uniforms = {
-    uTime: { value: 0 },
-    uAssemble: { value: reduceMotion ? 1 : 0 },
-    uSize: { value: 26 * dpr },
-    uGlint: { value: -9 },
-    uShine: { value: 99 },
-    uHead: { value: new THREE.Vector2(0, 0) },
-    uLight: { value: new THREE.Vector3(-1.4, 1.2, 1.6) },
-    uRingCenter: { value: new THREE.Vector3(0, -0.15, 0) },
-    uRingRadius: { value: 0.7 },
-    uInk: { value: new THREE.Color('#0F172A') },
-    uBlue: { value: new THREE.Color('#0284C7') },
-    uCream: { value: new THREE.Color('#0EA5E9') }
-  };
-
-  const bustMat = new THREE.ShaderMaterial({
-    uniforms,
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.NormalBlending,
-    vertexShader: `
-      attribute vec3 aNorm;
-      attribute vec2 aShade;
-      attribute float aPart;
-      attribute float aRand;
-      uniform float uTime;
-      uniform float uAssemble;
-      uniform float uSize;
-      uniform float uGlint;
-      uniform float uShine;
-      uniform vec2 uHead;
-      uniform vec3 uLight;
-      uniform vec3 uRingCenter;
-      uniform float uRingRadius;
-      varying float vBright;
-      varying float vAlpha;
-      varying float vGlint;
-      varying float vShine;
-      varying float vPart;
-
-      mat3 rotY(float a) {
-        float c = cos(a), s = sin(a);
-        return mat3(c, 0.0, s, 0.0, 1.0, 0.0, -s, 0.0, c);
-      }
-      mat3 rotX(float a) {
-        float c = cos(a), s = sin(a);
-        return mat3(1.0, 0.0, 0.0, 0.0, c, -s, 0.0, s, c);
-      }
-
-      void main() {
-        float headW = smoothstep(-1.3, -0.6, position.y);
-        mat3 rot = rotY(uHead.x * (0.25 + 0.75 * headW)) * rotX(uHead.y * headW);
-        vec3 pivot = vec3(0.0, -1.0, 0.0);
-        vec3 turnedHome = rot * (position - pivot) + pivot;
-        vec3 n = normalize(rot * aNorm);
-
-        vec3 home = turnedHome + n * (sin(uTime * 1.4 + aRand * 60.0) * 0.006);
-
-        float r2 = fract(sin(aRand * 91.7) * 43758.5453);
-        float t = clamp((uAssemble - aRand * 0.45) / 0.55, 0.0, 1.0);
-        float e = t < 0.5 ? 4.0 * t * t * t : 1.0 - pow(-2.0 * t + 2.0, 3.0) * 0.5;
-
-        float ang = aRand * 6.28318530718;
-        float rad = uRingRadius * (1.0 + (r2 - 0.5) * 0.06);
-        vec3 startPos = uRingCenter + vec3(cos(ang) * rad, sin(ang) * rad, 0.0);
-
-        vec3 arc = vec3(sin(aRand * 40.0 + uTime * 0.3), cos(aRand * 31.0), 0.9 + r2 * 1.4) * sin(e * 3.14159265) * 0.45;
-        vec3 pos = mix(startPos, home, e) + arc;
-
-        vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
-        vec3 viewNorm = normalize(normalMatrix * n);
-
-        vec3 toLight = uLight - pos;
-        float dist2 = dot(toLight, toLight);
-        float lit = max(dot(n, normalize(toLight)), 0.0) / (1.0 + dist2 * 0.32);
-        float key = max(dot(n, normalize(vec3(-0.5, 0.6, 0.7))), 0.0);
-        float facing = viewNorm.z;
-        float rim = pow(1.0 - abs(facing), 3.0);
-
-        float b = 0.3 + key * 0.22 + lit * 1.5 + rim * 0.14;
-        b *= mix(0.55, 1.0, smoothstep(-0.3, 0.25, facing));
-
-        float ridge = aShade.x;
-        float thin = aShade.y;
-        b *= ridge > 0.0 ? (1.0 + ridge * 0.7) : (1.0 + ridge * 0.5);
-        b += thin * (0.26 + key * 0.3);
-
-        if (aPart > 2.5) b *= 0.78;
-        if (aPart > 3.5) b *= 0.7;
-        b *= (0.7 + r2 * 0.5);
-
-        float glint = aPart > 1.5 ? smoothstep(0.09, 0.0, abs(position.x - uGlint)) : 0.0;
-        b += glint * 1.2;
-
-        float band = turnedHome.y - turnedHome.x * 0.5 - uShine;
-        float shine = exp(-band * band * 4.0);
-        b += shine * 1.3;
-
-        vBright = b;
-        vAlpha = mix(0.75, 1.0, e);
-        vGlint = glint;
-        vShine = shine;
-        vPart = aPart;
-
-        float depth = max(0.2, -mvPos.z);
-        gl_PointSize = uSize * (0.45 + r2 * r2 * 1.3) * (1.0 + shine * 0.6) / depth;
-        gl_Position = projectionMatrix * mvPos;
-      }
-    `,
-    fragmentShader: `
-      uniform vec3 uInk;
-      uniform vec3 uBlue;
-      uniform vec3 uCream;
-      varying float vBright;
-      varying float vAlpha;
-      varying float vGlint;
-      varying float vShine;
-      varying float vPart;
-
-      void main() {
-        vec2 c = gl_PointCoord - 0.5;
-        float r = length(c);
-        if (r > 0.5) discard;
-        float gauss = exp(-16.0 * r * r) * vAlpha;
-        vec3 col = mix(uInk, uCream, clamp(vShine * 0.85, 0.0, 1.0));
-        if (vPart > 3.5) col = mix(col, uBlue, 0.82);
-        col = mix(col, uBlue, clamp(vGlint * 0.9, 0.0, 1.0));
-        float inkDensity = clamp(0.18 + vBright * 0.36, 0.14, 0.94);
-        gl_FragColor = vec4(col, gauss * inkDensity);
-      }
-    `
-  });
-
-  const bustPoints = new THREE.Points(bustGeo, bustMat);
-  bustPoints.frustumCulled = false;
-  scene.add(bustPoints);
-
-  const lightGeo = new THREE.BufferGeometry();
-  lightGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 0, 0]), 3));
-  const lightUniforms = {
-    uPos: { value: uniforms.uLight.value },
-    uSize: { value: 240 * dpr },
-    uOn: { value: reduceMotion ? 1 : 0 }
-  };
-  const lightMat = new THREE.ShaderMaterial({
-    uniforms: lightUniforms,
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.NormalBlending,
-    vertexShader: `
-      uniform vec3 uPos;
-      uniform float uSize;
-      uniform float uOn;
-      varying float vOn;
-      void main() {
-        vOn = uOn;
-        vec4 mvPos = modelViewMatrix * vec4(uPos, 1.0);
-        gl_PointSize = uSize * uOn / max(0.2, -mvPos.z);
-        gl_Position = projectionMatrix * mvPos;
-      }
-    `,
-    fragmentShader: `
-      varying float vOn;
-      void main() {
-        float r = length(gl_PointCoord - 0.5) * 2.0;
-        if (r > 1.0) discard;
-        float core = smoothstep(0.14, 0.08, r);
-        float glow = exp(-4.0 * r) * 0.25 + exp(-12.0 * r) * 0.45;
-        vec3 col = mix(vec3(0.055, 0.647, 0.914), vec3(0.012, 0.412, 0.631), smoothstep(0.18, 0.06, r));
-        float a = (core * 0.85 + glow * 0.4) * vOn;
-        gl_FragColor = vec4(col, clamp(a, 0.0, 1.0));
-      }
-    `
-  });
-  const lightPoint = new THREE.Points(lightGeo, lightMat);
-  lightPoint.frustumCulled = false;
-  scene.add(lightPoint);
-
-  const dustPos = new Float32Array(DUST_COUNT * 3);
-  const dustRand = new Float32Array(DUST_COUNT);
-  for (let i = 0; i < DUST_COUNT; i++) {
-    dustPos[i * 3] = (Math.random() * 2 - 1) * 9;
-    dustPos[i * 3 + 1] = (Math.random() * 2 - 1) * 6;
-    dustPos[i * 3 + 2] = -6 + Math.random() * 8;
-    dustRand[i] = Math.random();
-  }
-  const dustGeo = new THREE.BufferGeometry();
-  dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
-  dustGeo.setAttribute('aRand', new THREE.BufferAttribute(dustRand, 1));
-  const dustUniforms = {
-    uTime: { value: 0 },
-    uSize: { value: 22 * dpr },
-    uOn: { value: reduceMotion ? 1 : 0 },
-    uInk: { value: new THREE.Color('#64748B') }
-  };
-  const dustMat = new THREE.ShaderMaterial({
-    uniforms: dustUniforms,
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.NormalBlending,
-    vertexShader: `
-      attribute float aRand;
-      uniform float uTime;
-      uniform float uSize;
-      uniform float uOn;
-      varying float vBright;
-      void main() {
-        vec3 p = position;
-        p.y = mod(p.y + uTime * (0.03 + aRand * 0.05) + 6.0, 12.0) - 6.0;
-        p.x += sin(uTime * 0.2 + aRand * 40.0) * 0.15;
-        vec4 mvPos = modelViewMatrix * vec4(p, 1.0);
-        vBright = (0.1 + aRand * 0.18) * uOn;
-        gl_PointSize = uSize * (0.5 + aRand) / max(0.2, -mvPos.z);
-        gl_Position = projectionMatrix * mvPos;
-      }
-    `,
-    fragmentShader: `
-      uniform vec3 uInk;
-      varying float vBright;
-      void main() {
-        vec2 c = gl_PointCoord - 0.5;
-        float r = length(c);
-        if (r > 0.5) discard;
-        float a = exp(-16.0 * r * r) * vBright;
-        gl_FragColor = vec4(uInk, a);
-      }
-    `
-  });
-  const dustPoints = new THREE.Points(dustGeo, dustMat);
-  dustPoints.frustumCulled = false;
-  scene.add(dustPoints);
-
-  function resize() {
-    const w = hero.clientWidth || window.innerWidth;
-    const h = hero.clientHeight || window.innerHeight;
-    const aspect = w / Math.max(1, h);
-    const tan15 = Math.tan((15 * Math.PI) / 180);
-    const dist = Math.max(2.35 / tan15, 1.7 / (tan15 * aspect));
-    camera.aspect = aspect;
-    camera.position.set(0, -0.15, dist);
-    camera.lookAt(target);
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
-    const pxWorld = (2 * dist * tan15) / Math.max(1, h);
-    uniforms.uRingRadius.value = 92 * pxWorld;
-    uniforms.uRingCenter.value.set(0, -0.15, 0);
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  const pointerNdc = new THREE.Vector2(0, 0);
-  const raycaster = new THREE.Raycaster();
-  const hitPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -2.6);
-  const planeHit = new THREE.Vector3();
-  const lightTarget = new THREE.Vector3(-1.4, 1.2, 1.6);
-  const headState = new THREE.Vector2(0, 0);
-  const headTarget = new THREE.Vector2(0, 0);
-  let pointerActive = false;
-  let lastTouchTime = -Infinity;
-
-  const updatePointer = (e) => {
-    const rect = hero.getBoundingClientRect();
-    pointerNdc.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
-    pointerNdc.y = -((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 + 1;
-    pointerActive = true;
-    if (e.pointerType === 'touch') lastTouchTime = performance.now();
-  };
-  hero.addEventListener('pointermove', updatePointer);
-  hero.addEventListener('pointerdown', updatePointer);
-  hero.addEventListener('pointerleave', () => { pointerActive = false; });
-
-  window.__HERO_DOTS = { count: bustGeo.attributes.position.count, getPhase: () => hero.dataset.phase };
-
-  let startTime = performance.now();
-  let lastTime = startTime;
-  let readySet = false;
-  let heroVisible = true;
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; }, { threshold: 0.02 }).observe(hero);
-  }
-
+if (reduceMotion) {
+  renderOnce(1.2, 1.0);
+} else {
   function frame(now) {
     requestAnimationFrame(frame);
-    if (!heroVisible && readySet) return;
+    if (!heroVisible) return;
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
     lastTime = now;
-    const t = reduceMotion ? 0 : (now - startTime) / 1000;
-
-    uniforms.uTime.value = t;
-    dustUniforms.uTime.value = t;
-
-    const assemble = reduceMotion ? 1 : Math.min(1, t / 2.6);
-    uniforms.uAssemble.value = assemble;
-
-    if (!readySet && (reduceMotion || assemble > 0.55)) {
-      hero.dataset.phase = 'ready';
-      readySet = true;
-    }
-
-    if (!reduceMotion) {
-      const targetLightOn = Math.min(1, 1.6 * assemble);
-      lightUniforms.uOn.value += (targetLightOn - lightUniforms.uOn.value) * (1 - Math.exp(-dt * 4));
-      dustUniforms.uOn.value += (1 - dustUniforms.uOn.value) * (1 - Math.exp(-dt * 0.8));
-
-      if (t >= 2.34 && t <= 4.54) {
-        const s = (t - 2.34) / 2.2;
-        uniforms.uShine.value = 2.8 - (1 - (1 - s) ** 2) * 7.4;
-      } else {
-        uniforms.uShine.value = 99;
-      }
-
-      if (t >= 4.6) {
-        const cycle = (t - 4.6) % 4.2;
-        if (cycle <= 0.9) {
-          const g = cycle / 0.9;
-          const x0 = cloud.glintMinX - 0.15;
-          const x1 = cloud.glintMaxX + 0.15;
-          uniforms.uGlint.value = x0 + (x1 - x0) * g;
-        } else {
-          uniforms.uGlint.value = -9;
-        }
-      }
-    }
-
-    const touchTimedOut = now - lastTouchTime > 1500 && lastTouchTime > 0;
-    const usePointer = pointerActive && !touchTimedOut;
-    if (reduceMotion) {
-      if (usePointer) {
-        raycaster.setFromCamera(pointerNdc, camera);
-        if (raycaster.ray.intersectPlane(hitPlane, planeHit)) uniforms.uLight.value.copy(planeHit);
-      }
-    } else if (usePointer) {
-      raycaster.setFromCamera(pointerNdc, camera);
-      if (raycaster.ray.intersectPlane(hitPlane, planeHit)) lightTarget.copy(planeHit);
-      headTarget.set(0.5 * pointerNdc.x, 0.18 * pointerNdc.y);
-      uniforms.uLight.value.lerp(lightTarget, 1 - Math.exp(-dt * 5));
-      headState.lerp(headTarget, 1 - Math.exp(-dt * 3));
-    } else {
-      lightTarget.set(1.9 * Math.sin(0.45 * t), 0.5 + 0.8 * Math.cos(0.33 * t), 2.6);
-      headTarget.set(0.35 * Math.sin(0.45 * t), 0.12 * Math.cos(0.33 * t));
-      uniforms.uLight.value.lerp(lightTarget, 1 - Math.exp(-dt * 5));
-      headState.lerp(headTarget, 1 - Math.exp(-dt * 1.5));
-    }
-    uniforms.uHead.value.set(headState.x, -headState.y);
-
-    renderer.render(scene, camera);
+    const t = (now - startTime) / 1000;
+    renderOnce(t, dt);
   }
   requestAnimationFrame(frame);
 }
-
-(async () => {
-  try {
-    const buffer = await fetchModelBuffer(HERO_MODEL_URL);
-    const loader = new GLTFLoader();
-    const gltf = await loader.parseAsync(buffer, '');
-    const cloud = buildDotCloud(gltf.scene);
-    setProgress(1);
-    if (!reduceMotion) await new Promise((r) => setTimeout(r, 380));
-    initWebGL(cloud);
-  } catch (err) {
-    console.error('Hero 3D model load error:', err);
-    counterEl.textContent = 'Could not load';
-    counterEl.style.fontSize = '18px';
-    labelEl.textContent = 'Refresh to try again';
-  }
-})();
 </script>
 </body>
 </html>
