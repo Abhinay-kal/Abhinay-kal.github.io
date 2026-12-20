@@ -717,6 +717,300 @@ html[data-radius] .panel { --p-r: 8px; }
   @media (min-width: 1280px) {
     footer.closing { padding-top: 82px; }
   }
+
+  /* Matrix Before/After Request Waterfall Trace */
+  .wf-trace {
+    height: 100%;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    background: #FFFFFF;
+    color: #0F172A;
+    font-family: var(--font-mono);
+  }
+  .wf-trace__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .wf-trace__title {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #475569;
+  }
+  .wf-tabs {
+    display: inline-flex;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #F6F8FA;
+  }
+  .wf-tab {
+    border: 0;
+    background: transparent;
+    padding: 5px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #475569;
+    cursor: pointer;
+    transition: background 180ms ease, color 180ms ease;
+    font-variant-numeric: tabular-nums;
+  }
+  .wf-tab[aria-selected="true"] {
+    background: #0B111A;
+    color: #F1F5F9;
+  }
+  .wf-rows {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .wf-rows[hidden] { display: none; }
+  .wf-row {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr) 68px;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .wf-row__label { color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wf-row__track {
+    position: relative;
+    height: 10px;
+    background: #F1F5F9;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .wf-row__bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--x, 0%);
+    width: var(--w, 0%);
+    border-radius: 4px;
+    background: #64748B;
+    transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), left 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .wf-row__bar--slow { background: #DC2626; }
+  .wf-row__bar--warn { background: #D97706; }
+  .wf-row__bar--hit { background: #0284C7; }
+  .wf-row__val {
+    text-align: right;
+    color: #475569;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .wf-row__val--hit { color: #0284C7; font-weight: 500; }
+  .wf-row__val--slow { color: #B91C1C; font-weight: 500; }
+  .wf-trace__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #E2E8F0;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  .wf-badge {
+    color: #15803D;
+    font-weight: 500;
+  }
+  .wf-badge--slow { color: #B91C1C; }
+  @media (max-width: 639px) {
+    .wf-trace { padding: 12px 14px; gap: 10px; }
+    .wf-row { grid-template-columns: 104px minmax(0, 1fr) 56px; font-size: 11px; gap: 8px; }
+    #systems .panel:has(.wf-trace) { --p-h: auto; min-height: 224px; }
+  }
+
+  /* Live Recruiter AI Q&A Drawer (Cloudflare Worker) */
+  .ai-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 9999px;
+    border: 1px solid #1E293B;
+    background: #0B111A;
+    color: #F1F5F9;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: border-color 180ms ease, transform 180ms ease;
+  }
+  .ai-fab:hover, .ai-fab:focus-visible { border-color: #38BDF8; transform: translateY(-1px); }
+  .ai-fab__dot { width: 7px; height: 7px; border-radius: 50%; background: #38BDF8; flex: 0 0 auto; }
+  @media (max-width: 600px) {
+    .hero-hint { bottom: 104px; font-size: 10px; }
+    .ai-fab { right: 12px; bottom: 56px; padding: 8px 12px; font-size: 11.5px; }
+  }
+  .ai-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 59;
+    background: rgba(11, 17, 26, 0.48);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+  .ai-backdrop.is-open { opacity: 1; pointer-events: auto; }
+  .ai-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    width: min(420px, 100vw);
+    display: flex;
+    flex-direction: column;
+    background: #0B111A;
+    color: #F1F5F9;
+    border-left: 1px solid #1E293B;
+    transform: translateX(100%);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ai-drawer.is-open { transform: translateX(0); }
+  .ai-drawer__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px;
+    border-bottom: 1px solid #1E293B;
+  }
+  .ai-drawer__title { margin: 0; font-family: var(--font-display); font-size: 16px; font-weight: 600; color: #F1F5F9; }
+  .ai-drawer__sub { margin: 3px 0 0; font-family: var(--font-mono); font-size: 11px; color: #94A3B8; }
+  .ai-close {
+    border: 1px solid #1E293B;
+    background: #111A27;
+    color: #CBD5E1;
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .ai-close:hover, .ai-close:focus-visible { border-color: #38BDF8; color: #F1F5F9; }
+  .ai-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 20px;
+    border-bottom: 1px solid #1E293B;
+  }
+  .ai-chip {
+    border: 1px solid #1E293B;
+    background: #111A27;
+    color: #CBD5E1;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 160ms ease, color 160ms ease;
+  }
+  .ai-chip:hover, .ai-chip:focus-visible { border-color: #38BDF8; color: #F1F5F9; }
+  .ai-log {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ai-msg {
+    max-width: 92%;
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .ai-msg--user {
+    align-self: flex-end;
+    background: #0284C7;
+    color: #FFFFFF;
+  }
+  .ai-msg--bot {
+    align-self: flex-start;
+    background: #111A27;
+    border: 1px solid #1E293B;
+    color: #E2E8F0;
+  }
+  .ai-msg--err {
+    border-color: #7F1D1D;
+    color: #FECACA;
+  }
+  .ai-form {
+    padding: 14px 20px 18px;
+    border-top: 1px solid #1E293B;
+    display: grid;
+    gap: 8px;
+  }
+  .ai-form__row { display: flex; gap: 8px; }
+  .ai-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #1E293B;
+    background: #111A27;
+    color: #F1F5F9;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+  }
+  .ai-input:focus { outline: none; border-color: #38BDF8; }
+  .ai-send {
+    padding: 0 14px;
+    border-radius: 6px;
+    border: 1px solid #38BDF8;
+    background: #38BDF8;
+    color: #0B111A;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ai-send:disabled { opacity: 0.55; cursor: not-allowed; }
+  .ai-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: #64748B;
+  }
+  .faq-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .faq-ask-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: #0284C7;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -862,7 +1156,31 @@ html[data-radius] .panel { --p-r: 8px; }
           <h3><a class="card-link" href="https://matrixedu.in" target="_blank" rel="nofollow noopener noreferrer">Matrix 3-layer caching across 14 sites &#8599;</a></h3>
           <p>Uncached origin queries and a 1 req/s leak drove 4.0s TTFB; origin, Cloudflare, and browser invalidation boundaries cut it to 0.3s without stale reads.</p>
           <div class="panel">
-            <div class="dg" data-dg-still data-diagram='{"layout":"lanes","curve":"curve","ground":"none","alt":"Requests flow from Browser through Cloudflare Edge into 0.3s TTFB origin cache, 5.6s full load, and RPC/leak hardening across 14 sites.","input":{"label":"Browser","icon":"ui:file-text","kind":"pill"},"core":{"label":"Cloudflare","icon":"cloudflare-workers","kind":"core-pill"},"lanes":[{"label":"0.3s TTFB","icon":"redis","kind":"pill","done":true},{"label":"5.6s Load","icon":"ui:file-text","kind":"pill","done":true},{"label":"RPC + Leak","icon":"github-actions","kind":"pill","done":true}]}'></div>
+            <div class="wf-trace" data-wf-trace aria-label="Matrix TTFB request waterfall comparison">
+              <div class="wf-trace__head">
+                <span class="wf-trace__title">Request waterfall · 4.0s scale</span>
+                <div class="wf-tabs" role="tablist" aria-label="Matrix caching state">
+                  <button class="wf-tab" type="button" role="tab" aria-selected="false" aria-controls="wf-before" data-wf-tab="before">Before 4.0s</button>
+                  <button class="wf-tab" type="button" role="tab" aria-selected="true" aria-controls="wf-after" data-wf-tab="after">After 0.3s</button>
+                </div>
+              </div>
+              <ul class="wf-rows" id="wf-before" role="tabpanel" hidden>
+                <li class="wf-row"><span class="wf-row__label">DNS + TLS</span><span class="wf-row__track"><span class="wf-row__bar" style="--x:0%;--w:2%"></span></span><span class="wf-row__val">80 ms</span></li>
+                <li class="wf-row"><span class="wf-row__label">Cloudflare MISS</span><span class="wf-row__track"><span class="wf-row__bar wf-row__bar--warn" style="--x:2%;--w:1.5%"></span></span><span class="wf-row__val">40 ms</span></li>
+                <li class="wf-row"><span class="wf-row__label">Origin PHP + DB</span><span class="wf-row__track"><span class="wf-row__bar wf-row__bar--slow" style="--x:3.5%;--w:85%"></span></span><span class="wf-row__val wf-row__val--slow">3,420 ms</span></li>
+                <li class="wf-row"><span class="wf-row__label">Leak / RPC wait</span><span class="wf-row__track"><span class="wf-row__bar wf-row__bar--warn" style="--x:88.5%;--w:11.5%"></span></span><span class="wf-row__val">460 ms</span></li>
+              </ul>
+              <ul class="wf-rows" id="wf-after" role="tabpanel">
+                <li class="wf-row"><span class="wf-row__label">DNS + TLS</span><span class="wf-row__track"><span class="wf-row__bar" style="--x:0%;--w:2%"></span></span><span class="wf-row__val">80 ms</span></li>
+                <li class="wf-row"><span class="wf-row__label">Cloudflare HIT</span><span class="wf-row__track"><span class="wf-row__bar wf-row__bar--hit" style="--x:2%;--w:5.5%"></span></span><span class="wf-row__val wf-row__val--hit">220 ms</span></li>
+                <li class="wf-row"><span class="wf-row__label">Origin DB</span><span class="wf-row__track"><span class="wf-row__bar" style="--x:0%;--w:0%"></span></span><span class="wf-row__val">bypassed</span></li>
+                <li class="wf-row"><span class="wf-row__label">Leak / RPC</span><span class="wf-row__track"><span class="wf-row__bar" style="--x:0%;--w:0%"></span></span><span class="wf-row__val">fixed</span></li>
+              </ul>
+              <div class="wf-trace__foot">
+                <span data-wf-summary>TTFB: 300 ms · edge served</span>
+                <span class="wf-badge" data-wf-badge>-92.5% TTFB</span>
+              </div>
+            </div>
           </div>
         </article>
         <article class="card card--row card--open span-6">
@@ -1124,7 +1442,10 @@ html[data-radius] .panel { --p-r: 8px; }
           <h2 id="faq-h">Hiring quick answers</h2>
           <p>2026 availability, relocation, core stack, and code links.</p>
         </div>
-        <a class="link ide-link" href="ide.html">Open IDE view</a>
+        <div class="faq-links">
+          <button class="faq-ask-btn" type="button" data-ai-open>Ask AI assistant</button>
+          <a class="link ide-link" href="ide.html">Open IDE view</a>
+        </div>
       </div>
       <div class="faq faq--2col">
         <div class="faq__item">
@@ -1457,6 +1778,150 @@ if (reduceMotion) {
   }
   requestAnimationFrame(frame);
 }
+</script>
+
+<button class="ai-fab" type="button" data-ai-open aria-haspopup="dialog" aria-controls="ai-drawer" aria-expanded="false">
+  <span class="ai-fab__dot" aria-hidden="true"></span>
+  <span>Ask AI</span>
+</button>
+<div class="ai-backdrop" data-ai-close hidden></div>
+<aside class="ai-drawer" id="ai-drawer" role="dialog" aria-modal="true" aria-labelledby="ai-drawer-title" hidden>
+  <div class="ai-drawer__head">
+    <div>
+      <h2 class="ai-drawer__title" id="ai-drawer-title">Ask about Abhinay’s systems</h2>
+      <p class="ai-drawer__sub">Cloudflare Worker · Groq Llama 3.3 fallback</p>
+    </div>
+    <button class="ai-close" type="button" data-ai-close aria-label="Close AI assistant">&times;</button>
+  </div>
+  <div class="ai-chips" aria-label="Suggested questions">
+    <button class="ai-chip" type="button" data-ai-prompt="How did you cut TTFB from 4.0s to 0.3s on Matrix?">TTFB 4.0s → 0.3s?</button>
+    <button class="ai-chip" type="button" data-ai-prompt="Why did you choose GCRA rate limiting over a fixed window in Api-everything?">GCRA vs fixed window</button>
+    <button class="ai-chip" type="button" data-ai-prompt="What was the BatchScoreResponse silent bug in Judicial Delay?">Judicial Delay bug fix</button>
+  </div>
+  <div class="ai-log" id="ai-log" aria-live="polite">
+    <div class="ai-msg ai-msg--bot">Ask me anything about Abhinay’s caching architecture, Api-everything, Judicial Delay, or 2026 availability.</div>
+  </div>
+  <form class="ai-form" id="ai-form">
+    <div class="ai-form__row">
+      <input class="ai-input" id="ai-input" type="text" maxlength="500" placeholder="Ask a recruiter or engineering question…" autocomplete="off" required>
+      <button class="ai-send" id="ai-send" type="submit">Send</button>
+    </div>
+    <div class="ai-meta">
+      <span id="ai-status">Ready · 20 msgs/day limit</span>
+      <span>max 500 chars</span>
+    </div>
+  </form>
+</aside>
+
+<script>
+(() => {
+  // Matrix Before/After waterfall toggle
+  const wf = document.querySelector('[data-wf-trace]');
+  if (wf) {
+    const tabs = [...wf.querySelectorAll('[data-wf-tab]')];
+    const beforeEl = document.getElementById('wf-before');
+    const afterEl = document.getElementById('wf-after');
+    const summaryEl = wf.querySelector('[data-wf-summary]');
+    const badgeEl = wf.querySelector('[data-wf-badge]');
+    const setMode = (mode) => {
+      const isBefore = mode === 'before';
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.wfTab === mode)));
+      beforeEl.hidden = !isBefore;
+      afterEl.hidden = isBefore;
+      summaryEl.textContent = isBefore ? 'TTFB: 4,000 ms · origin bound' : 'TTFB: 300 ms · edge served';
+      badgeEl.textContent = isBefore ? 'Uncached baseline' : '-92.5% TTFB';
+      badgeEl.classList.toggle('wf-badge--slow', isBefore);
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => setMode(t.dataset.wfTab)));
+  }
+
+  // Live Recruiter AI Q&A drawer wired to existing Cloudflare Worker
+  const COPILOT_API = 'https://abhinay-copilot.abhinay-kal.workers.dev';
+  const drawer = document.getElementById('ai-drawer');
+  const backdrop = document.querySelector('.ai-backdrop');
+  const openers = [...document.querySelectorAll('[data-ai-open]')];
+  const closers = [...document.querySelectorAll('[data-ai-close]')];
+  const log = document.getElementById('ai-log');
+  const form = document.getElementById('ai-form');
+  const input = document.getElementById('ai-input');
+  const sendBtn = document.getElementById('ai-send');
+  const statusEl = document.getElementById('ai-status');
+  const history = [];
+  let busy = false;
+
+  const setOpen = (open) => {
+    drawer.hidden = !open;
+    backdrop.hidden = !open;
+    requestAnimationFrame(() => {
+      drawer.classList.toggle('is-open', open);
+      backdrop.classList.toggle('is-open', open);
+    });
+    openers.forEach((el) => el.setAttribute('aria-expanded', String(open)));
+    if (open) setTimeout(() => input.focus(), 120);
+  };
+  openers.forEach((el) => el.addEventListener('click', () => setOpen(true)));
+  closers.forEach((el) => el.addEventListener('click', () => setOpen(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) setOpen(false); });
+
+  const appendMsg = (text, kind) => {
+    const el = document.createElement('div');
+    el.className = 'ai-msg ' + kind;
+    el.textContent = text;
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  };
+
+  const ask = async (text) => {
+    const q = (text || '').trim().slice(0, 500);
+    if (!q || busy) return;
+    busy = true;
+    sendBtn.disabled = true;
+    input.value = '';
+    statusEl.textContent = 'Querying Worker…';
+    appendMsg(q, 'ai-msg--user');
+    history.push({ role: 'user', content: q });
+    const pending = appendMsg('Thinking…', 'ai-msg--bot');
+    try {
+      const res = await fetch(COPILOT_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history.slice(-6) })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.reply) {
+        pending.textContent = data.reply;
+        history.push({ role: 'assistant', content: data.reply });
+        statusEl.textContent = typeof data.remaining === 'number'
+          ? data.remaining + ' left today'
+          : 'Live · Cloudflare Worker';
+      } else if (res.status === 429 && data.reply) {
+        pending.textContent = data.reply;
+        statusEl.textContent = 'Daily limit reached';
+      } else {
+        throw new Error(data.error || ('HTTP ' + res.status));
+      }
+    } catch {
+      pending.classList.add('ai-msg--err');
+      pending.textContent = 'Assistant is unavailable from this origin right now. On https://abhinay-kal.github.io it runs live, or email abhinay2003kalkhanday@gmail.com.';
+      statusEl.textContent = 'Unavailable here';
+    } finally {
+      busy = false;
+      sendBtn.disabled = false;
+    }
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    ask(input.value);
+  });
+  document.querySelectorAll('[data-ai-prompt]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      if (drawer.hidden) setOpen(true);
+      ask(chip.dataset.aiPrompt);
+    });
+  });
+})();
 </script>
 </body>
 </html>
