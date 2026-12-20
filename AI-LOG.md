@@ -1,3 +1,11 @@
+## 2026-12-20 10:57 | Antigravity | Add Matrix waterfall toggle and live Recruiter AI Q&A drawer
+- Changed: index.html
+- Why: Surface two repo assets directly on the main page (Before/After 4.0s→0.3s waterfall and Cloudflare Worker AI assistant)
+- Verify: Browser audit on 1440x900 & 375x812 (0 console errors, 0 failed local assets, 0 overflow, waterfall toggle + drawer open/close PASS); fixed minor mobile .hero-hint overlap (not re-screenshotted)
+- Undo: git checkout -- index.html
+- Risks/unknown: Live Worker CORS only allows https://abhinay-kal.github.io & http://localhost:8000 (live chat not exercised from 127.0.0.1:8792)
+- Git: branch feature/tasteskill-redesign (uncommitted local edits; waiting for user approval)
+
 ## 2026-12-19 23:08 | Antigravity | Implement Telemetry Monograph (Direction A) via /webdesign
 - Changed: DESIGN.md, index.html
 - Why: Replace Noa-style bust/serif/kit chrome with cohesive Plus Jakarta Sans + IBM Plex Sans/Mono, 66k-dot 3D Latency Terrain mesh, and #0B111A telemetry panels
