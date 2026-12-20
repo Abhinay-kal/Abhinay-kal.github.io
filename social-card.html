@@ -5,42 +5,183 @@
 <meta name="robots" content="noindex">
 <title>Social preview card — Abhinay Kalkhanday</title>
 <!--
-  Design source for social-card.png (1200×630, the image shown when the site is shared).
-  Light colours only, on purpose. To regenerate after editing, run from the repo root:
+  Design source for share.jpg / social-card.png (1200×630 Open Graph preview).
+  Matches Direction A — Telemetry Monograph (#F6F8FA daylight + #0B111A telemetry + #0284C7/#38BDF8 accent).
+  Regenerate from repo root:
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
     --user-data-dir="$(mktemp -d)" --force-device-scale-factor=1 --hide-scrollbars --window-size=1200,630 \
     --virtual-time-budget=5000 --screenshot=social-card.png social-card.html
+  sips -s format jpeg -s formatOptions 90 social-card.png --out share.jpg
 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap">
 <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-        width: 1200px; height: 630px; overflow: hidden; padding: 56px 72px 48px;
-        display: flex; flex-direction: column; justify-content: space-between;
-        background: #f7f8fa; color: #10172a; border-top: 10px solid #3436e0;
-        font-family: Archivo, system-ui, sans-serif;
-    }
-    .who { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; font-size: 30px; font-weight: 700; }
-    .who span { font: 500 22px/1 "IBM Plex Mono", ui-monospace, monospace; color: #59627a; }
-    h1 { font-size: 76px; line-height: 1.02; letter-spacing: -.02em; font-weight: 750; font-stretch: 112%; max-width: 1000px; text-wrap: balance; }
-    .proof { background: #fff; border: 1px solid #dde1ea; border-radius: 16px; padding: 26px 32px 30px; }
-    .label { display: flex; justify-content: space-between; margin-bottom: 18px; font-size: 24px; font-weight: 700; }
-    .label span { font-weight: 500; color: #59627a; }
-    .bar { display: flex; align-items: center; gap: 18px; font: 500 28px/1 "IBM Plex Mono", ui-monospace, monospace; color: #59627a; white-space: nowrap; }
-    .bar + .bar { margin-top: 14px; color: #3436e0; }
-    /* Both bars share one scale: width = seconds / 45. */
-    .bar i { display: block; flex: none; height: 30px; border-radius: 4px; background: #c3c8d6; width: 780px; }
-    .bar + .bar i { background: #3436e0; width: calc(780px * 5.6 / 45); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    position: relative;
+    padding: 52px 68px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #F6F8FA;
+    background-image: radial-gradient(rgba(15, 23, 42, 0.14) 1.1px, transparent 1.1px);
+    background-size: 22px 22px;
+    color: #0F172A;
+    border-top: 6px solid #0284C7;
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wave {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(640px 260px at 82% 28%, rgba(2, 132, 199, 0.12), transparent 70%),
+      linear-gradient(180deg, rgba(246, 248, 250, 0.85) 0%, rgba(246, 248, 250, 0.35) 55%, #F6F8FA 100%);
+    pointer-events: none;
+  }
+  .top, .hero, .telemetry { position: relative; z-index: 1; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #0F172A;
+  }
+  .brand__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #0284C7;
+  }
+  .url {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 18px;
+    color: #475569;
+    letter-spacing: 0.01em;
+  }
+  .hero {
+    margin: 6px 0 8px;
+    display: grid;
+    gap: 16px;
+  }
+  h1 {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+    font-size: 76px;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: #0F172A;
+  }
+  .sub {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 22px;
+    line-height: 1.4;
+    color: #475569;
+  }
+  .sub b {
+    color: #0284C7;
+    font-weight: 500;
+  }
+  .telemetry {
+    background: #0B111A;
+    color: #F1F5F9;
+    border: 1px solid #1E293B;
+    border-radius: 10px;
+    padding: 26px 32px;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .bars { display: grid; gap: 16px; }
+  .bar-item { display: grid; gap: 8px; }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 16px;
+    color: #94A3B8;
+  }
+  .bar-head b { color: #38BDF8; font-weight: 500; }
+  .track {
+    height: 10px;
+    background: #1E293B;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: #38BDF8;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    border-left: 1px solid #1E293B;
+    padding-left: 28px;
+  }
+  .stat { display: grid; gap: 4px; }
+  .stat strong {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #F1F5F9;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat span {
+    font-size: 15px;
+    color: #94A3B8;
+    line-height: 1.3;
+  }
 </style>
 </head>
 <body>
-    <p class="who">Abhinay Kalkhanday <span>Backend Developer</span></p>
-    <h1>I build systems that stay up when things break.</h1>
-    <div class="proof">
-        <p class="label">Page load across 14 production sites <span>8× faster</span></p>
-        <div class="bar"><i></i>45s before</div>
-        <div class="bar"><i></i>5.6s after</div>
+  <div class="wave" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand"><span class="brand__dot" aria-hidden="true"></span>Abhinay.</div>
+    <div class="url">abhinay-kal.github.io</div>
+  </header>
+  <section class="hero">
+    <h1>Abhinay Kalkhanday</h1>
+    <p class="sub">Backend engineer · <b>Python · TypeScript · Redis</b> · Immediate ’26</p>
+  </section>
+  <section class="telemetry">
+    <div class="bars">
+      <div class="bar-item">
+        <div class="bar-head"><span>Matrix TTFB (14 sites)</span><span>4.0s → <b>0.3s</b></span></div>
+        <div class="track"><span class="fill" style="width:8%"></span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span>Matrix page load</span><span>45s → <b>5.6s</b></span></div>
+        <div class="track"><span class="fill" style="width:12.4%"></span></div>
+      </div>
     </div>
+    <div class="stats">
+      <div class="stat">
+        <strong>244</strong>
+        <span>REST endpoints<br>HTTP + MCP</span>
+      </div>
+      <div class="stat">
+        <strong>514</strong>
+        <span>Live feeds via<br>BullMQ + Redis</span>
+      </div>
+    </div>
+  </section>
 </body>
 </html>

@@ -1,3 +1,11 @@
+## 2026-12-20 11:49 | Antigravity | Refresh social-card.html, social-card.png, and share.jpg for Telemetry Monograph
+- Changed: social-card.html, social-card.png, share.jpg
+- Why: Align LinkedIn/X Open Graph preview image (1200x630) with light #F6F8FA + #0284C7 + #0B111A Telemetry Monograph design
+- Verify: Headless Chrome screenshot -> sips JPEG (110 KB each); visually inspected share.jpg (crisp typography, bars, contrast, zero clipping)
+- Undo: git checkout -- social-card.html social-card.png share.jpg
+- Risks/unknown: LinkedIn/X cache old OG images until re-scraped via Post Inspector / Card Validator after merge
+- Git: branch feature/tasteskill-redesign (uncommitted local edits; waiting for user approval)
+
 ## 2026-12-20 10:57 | Antigravity | Add Matrix waterfall toggle and live Recruiter AI Q&A drawer
 - Changed: index.html
 - Why: Surface two repo assets directly on the main page (Before/After 4.0s→0.3s waterfall and Cloudflare Worker AI assistant)
