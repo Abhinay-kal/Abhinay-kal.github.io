@@ -152,7 +152,7 @@ html[data-radius] .panel { --p-r: 8px; }
     touch-action: pan-y;
   }
   .hero-stage[data-phase="ready"] { cursor: default; }
-  .hero-stage .stage { position: absolute; inset: 0; z-index: 1; }
+  .hero-stage .stage { position: absolute; inset: 0; z-index: 1; opacity: 0.32; filter: saturate(0.72) contrast(0.86); transition: opacity 0.6s ease, filter 0.6s ease; }
   .hero-stage .stage canvas { width: 100%; height: 100%; display: block; }
   .hero-loader { display: none; }
 
@@ -221,36 +221,91 @@ html[data-radius] .panel { --p-r: 8px; }
   .hero-quick a:focus-visible { opacity: 1; color: var(--color-tech); text-decoration: underline; text-underline-offset: 4px; }
   .hero-stage[data-phase="ready"] .hero-quick { opacity: 1; translate: 0 0; transition-delay: 0.18s; }
 
-  .hero-stage h1,
-  .hero-tagline {
+  .hero-copy {
+    position: absolute;
+    z-index: 5;
     top: 50%;
+    left: clamp(20px, 4vw, 64px);
+    max-width: min(760px, calc(100% - 40px));
+    opacity: 0;
     translate: 0 calc(10px - 50%);
+    transition: opacity 0.9s ease, translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hero-copy h1,
+  .hero-copy .hero-tagline { opacity: 1; transition: none; }
+  .hero-eyebrow {
+    margin: 0 0 18px;
+    color: var(--color-tech);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .hero-stage h1 {
+    position: static;
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.5rem, 1.7rem + 2.5vw, 4.15rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    max-width: 16ch;
+    color: var(--color-paper);
     text-shadow: 0 1px 18px rgba(246, 248, 250, 0.96);
     pointer-events: none;
   }
-  .hero-stage h1 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(2rem, 1.35rem + 2.2vw, 3.25rem);
-    line-height: 1.05;
-    letter-spacing: -0.025em;
-    left: clamp(20px, 4vw, 64px);
-    max-width: 12ch;
-    color: var(--color-paper);
-  }
   .hero-tagline {
+    position: static;
+    margin: 20px 0 0;
     font-family: var(--font-mono);
     font-weight: 400;
-    font-size: clamp(12.5px, 0.95vw, 14px);
-    line-height: 1.65;
+    font-size: clamp(13px, 1.05vw, 15px);
+    line-height: 1.55;
     letter-spacing: 0.01em;
-    right: clamp(20px, 4vw, 64px);
+    max-width: 48ch;
     color: var(--color-muted);
-    text-align: right;
-    transition-delay: 0.12s;
+    text-align: left;
   }
-  .hero-stage[data-phase="ready"] h1,
-  .hero-stage[data-phase="ready"] .hero-tagline {
+  .hero-proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 24px 0 0;
+    color: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.03em;
+  }
+  .hero-proof span { white-space: nowrap; }
+  .hero-proof span + span::before { content: "·"; color: var(--color-tech); margin-right: 18px; }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .hero-cta {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 16px;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .hero-cta:hover,
+  .hero-cta:focus-visible { transform: translateY(-1px); }
+  .hero-cta--primary { background: var(--color-surface); color: var(--color-ink); }
+  .hero-cta--primary:hover,
+  .hero-cta--primary:focus-visible { background: var(--color-tech); border-color: var(--color-tech); }
+  .hero-cta--secondary { background: rgba(255, 255, 255, 0.78); color: var(--color-paper); }
+  .hero-cta--secondary:hover,
+  .hero-cta--secondary:focus-visible { background: #FFFFFF; border-color: var(--color-tech); color: var(--color-tech); }
+  .hero-stage[data-phase="ready"] .hero-copy {
     opacity: 1;
     translate: 0 -50%;
   }
@@ -270,83 +325,36 @@ html[data-radius] .panel { --p-r: 8px; }
   }
   .hero-stage[data-phase="ready"] .hero-hint { opacity: 0.75; translate: -50% 0; }
 
-  @keyframes heroPillIn {
-    0% { opacity: 0; transform: translateY(8px); }
-    100% { opacity: 1; transform: translateY(0); }
-  }
-  .hero-pill {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    z-index: 7;
-    background: var(--color-surface);
-    color: var(--color-ink);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    padding: 8px 14px;
-    border-radius: 6px;
-    text-decoration: none;
-    cursor: pointer;
-    border: 1px solid rgba(15, 23, 42, 0.18);
-    animation: heroPillIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
-  }
-  .hero-pill:hover,
-  .hero-pill:focus-visible { background: var(--color-tech); }
-  .hero-pill--ghost { display: none; }
-
   @media (max-width: 700px) {
+    .hero-stage .stage { opacity: 0.24; }
     .hero-quick {
       top: 25px;
       gap: 12px;
       font-size: 10.5px;
       letter-spacing: 0.06em;
     }
+    .hero-copy {
+      top: 54%;
+      max-width: calc(100% - 40px);
+    }
     .hero-stage h1 {
-      font-size: clamp(1.5rem, 6vw, 2rem);
-      max-width: none;
-      top: 66px;
-      left: clamp(20px, 4vw, 64px);
-      translate: 0 10px;
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      max-width: 15ch;
     }
     .hero-tagline {
       font-size: 12px;
-      top: 108px;
-      left: clamp(20px, 4vw, 64px);
-      right: auto;
-      text-align: left;
-      translate: 0 10px;
-    }
-    .hero-stage[data-phase="ready"] h1,
-    .hero-stage[data-phase="ready"] .hero-tagline {
-      translate: 0 0;
     }
     .hero-hint { bottom: 60px; }
   }
   @media (max-width: 600px) {
-    .hero-pill {
-      padding: 6px 9px;
-      font-size: 11px;
-      bottom: 12px;
-      left: auto;
-      right: 12px;
-    }
-    .hero-pill::after { content: ""; position: absolute; inset: -7px -2px; }
-    .hero-pill--ghost {
-      display: inline-flex;
-      left: 12px;
-      right: auto;
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--color-paper);
-      border: 1px solid rgba(15, 23, 42, 0.18);
-      box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.2);
-    }
-    .hero-pill--ghost:hover,
-    .hero-pill--ghost:focus-visible {
-      background: #FFFFFF;
-      color: var(--color-tech);
-      border-color: var(--color-tech);
-    }
+    .proof-projects a { align-items: flex-start; flex-direction: column; gap: 4px; }
+    .proof-projects__result { white-space: normal; }
+    .hero-copy { top: 52%; }
+    .hero-eyebrow { margin-bottom: 12px; font-size: 10px; }
+    .hero-proof { margin-top: 18px; gap: 6px 12px; font-size: 10.5px; }
+    .hero-proof span + span::before { margin-right: 12px; }
+    .hero-actions { margin-top: 22px; }
+    .hero-cta { flex: 1 1 auto; justify-content: center; padding-inline: 12px; font-size: 11px; }
   }
   @media (max-width: 639px) {
     .ui-switch { position: relative; }
@@ -363,10 +371,9 @@ html[data-radius] .panel { --p-r: 8px; }
     .hero-loader,
     .hero-logo,
     .hero-quick,
-    .hero-stage h1,
-    .hero-tagline,
-    .hero-hint { transition: none !important; }
-    .hero-pill { animation: none; opacity: 1; }
+    .hero-copy,
+    .hero-hint,
+    .hero-stage .stage { transition: none !important; }
   }
 
   /* Restore system.css section rhythm geometry over backgrounds.css section rules (specificity beats .section:is(...):not(...)) */
@@ -525,8 +532,10 @@ html[data-radius] .panel { --p-r: 8px; }
   }
   @media (min-width: 1280px) {
     #experience .span-5.stack-4 { gap: var(--s-6); }
-    #experience .rows > li { padding-block: 30px; }
-    #experience .frame--split { --ratio: 84%; }
+    #experience .rows > li { padding-block: var(--s-3); }
+    /* The project panel contains a compact UI card; keep the frame close to its content
+       so the strengths card follows it instead of being pushed down by an empty stage. */
+    #experience .frame--split { --ratio: 48%; }
   }
   @media (max-width: 1023px) {
     #api-everything .frame--split, #pipeline .frame--split { margin-top: var(--s-4); }
@@ -560,6 +569,11 @@ html[data-radius] .panel { --p-r: 8px; }
     #stack .section-head--split { margin-bottom: var(--s-2); gap: var(--s-2); }
   }
   .proof-bars { padding: 14px 16px; display: grid; gap: 10px; background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); }
+  .proof-projects { display: grid; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .proof-projects a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); color: var(--color-paper); text-decoration: none; }
+  .proof-projects a:hover, .proof-projects a:focus-visible { color: var(--color-tech); }
+  .proof-projects__name { font-weight: 600; }
+  .proof-projects__result { color: var(--color-muted); font-family: var(--font-mono); font-size: 11px; white-space: nowrap; }
   .proof-bar { display: grid; gap: 5px; }
   .proof-bar__top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; line-height: 1.3; }
   .proof-bar__label { font-weight: 500; color: var(--ink); }
@@ -603,6 +617,33 @@ html[data-radius] .panel { --p-r: 8px; }
   /* Keep line-carries-colour stage clear of section boundary and snap reveals cleanly */
   #experience > .mo-lc__stage { inset: 36px; }
   #experience :is(.span-5, .section-head, .section-head *, .exp-links, .exp-links *, .rows > li, .rows > li *, .frame--split) { transition: none !important; transition-duration: 0s !important; }
+  #experience .grid--top { align-items: start; }
+  #experience .section-head { max-width: 38rem; }
+  #experience .experience-timeline { position: relative; margin-top: var(--s-4); }
+  #experience .experience-timeline::before {
+    content: "";
+    position: absolute;
+    left: -19px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--line-strong);
+  }
+  #experience .experience-timeline > li { position: relative; }
+  #experience .experience-timeline > li::before {
+    content: "";
+    position: absolute;
+    left: -23px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--ground-bg);
+    border-radius: 50%;
+    background: var(--line-strong);
+    box-shadow: 0 0 0 1px var(--line-strong);
+  }
+  #experience .experience-timeline > li:first-child::before { background: var(--action); box-shadow: 0 0 0 1px var(--action); }
+  #experience .experience-side { gap: var(--s-4); }
 
   /* Stack diagram panel aligned inside 100svh and still at rest without IO color transitions */
   #systems .card-link { color: inherit; text-decoration: none; display: inline-block; transition: color 0.18s ease; }
@@ -656,6 +697,42 @@ html[data-radius] .panel { --p-r: 8px; }
     line-height: 1.2;
   }
   .stack-ribbon__list img { width: 16px; height: 16px; flex: 0 0 auto; }
+
+  .experience-side { display: grid; gap: var(--s-5); align-content: start; }
+  .experience-side .stack-ribbon { margin-top: 0; padding-top: var(--s-4); }
+  .experience-strengths {
+    padding: 18px 20px;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+  }
+  .experience-strengths__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .experience-strengths__meta {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .experience-strengths ul { list-style: none; margin: 0; padding: 0; }
+  .experience-strengths li {
+    display: grid;
+    gap: 4px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .experience-strengths li:last-child { padding-bottom: 0; border-bottom: 0; }
+  .experience-strengths strong { color: var(--color-paper); font-size: 14px; }
+  .experience-strengths li span { color: var(--color-muted); font-size: 13px; line-height: 1.4; }
+  @media (max-width: 1279px) {
+    .experience-side { gap: var(--s-4); }
+  }
 
   /* Experience OSS links + FAQ & Footer compact mobile/tablet layout */
   .exp-links { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
@@ -978,7 +1055,7 @@ html[data-radius] .panel { --p-r: 8px; }
     font-family: var(--font-sans);
     font-size: 13.5px;
   }
-  .ai-input:focus { outline: none; border-color: #38BDF8; }
+  .ai-input:focus { outline: 2px solid #38BDF8; outline-offset: 2px; border-color: #38BDF8; }
   .ai-send {
     padding: 0 14px;
     border-radius: 6px;
@@ -1090,22 +1167,37 @@ html[data-radius] .panel { --p-r: 8px; }
       <a href="https://www.linkedin.com/in/abhinay-kalkhanday" target="_blank" rel="noopener">LinkedIn</a>
       <a href="Abhinay_Kalkhanday_Resume.pdf" target="_blank" rel="noopener">Open résumé</a>
     </nav>
-    <h1 id="hero-h">Abhinay Kalkhanday</h1>
-    <p class="hero-tagline">Backend engineer · 4.0s → 0.3s TTFB<br>Python · TypeScript · Redis · Immediate ’26</p>
+    <div class="hero-copy">
+      <p class="hero-eyebrow">Abhinay Kalkhanday · Backend engineer</p>
+      <h1 id="hero-h">Backend engineer building faster, safer production systems</h1>
+      <p class="hero-tagline">I work across Python, TypeScript, caching, queues, and browser automation.</p>
+      <div class="hero-proof" aria-label="Selected results">
+        <span>0.3s TTFB</span>
+        <span>14 production sites</span>
+        <span>244 API endpoints</span>
+      </div>
+      <div class="hero-actions">
+        <a class="hero-cta hero-cta--primary" href="#proof">View selected work</a>
+        <a class="hero-cta hero-cta--secondary" href="Abhinay_Kalkhanday_Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+      </div>
+    </div>
     <p class="hero-hint">Move the light · Scroll to explore</p>
-    <a class="hero-pill hero-pill--ghost" href="Abhinay_Kalkhanday_Resume.pdf" target="_blank" rel="noopener">Open résumé ↗</a>
-    <a class="hero-pill" href="#proof">Explore systems ↓</a>
   </section>
 
   <section class="section" id="proof" aria-labelledby="proof-h">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-5">
-          <h2 id="proof-h">Production backend scale</h2>
-          <p class="t-lead">Verified figures across Matrix Education and open-source repositories.</p>
+          <h2 id="proof-h">Selected work</h2>
+          <p class="t-lead">Production systems I have improved across Matrix Education and open-source repositories.</p>
           <p>Three-layer caching serves 14 production websites, while BullMQ queues and Playwright pools enforce explicit limits.</p>
           <a class="link" href="#pipeline">See pipeline</a>
-          <div class="ui ui-panel proof-bars" data-ui="stat" role="img" aria-label="Before and after latency reductions: Matrix TTFB 4.0s to 0.3s, Matrix Load 45s to 5.6s, Api-everything warm 6.7-14.8s to 2.3-4.6s">
+          <ul class="proof-projects" aria-label="Selected projects">
+            <li><a href="#systems"><span class="proof-projects__name">Matrix caching</span><span class="proof-projects__result">0.3s TTFB · 14 sites</span></a></li>
+            <li><a href="#api-everything"><span class="proof-projects__name">Api-everything</span><span class="proof-projects__result">244 live endpoints</span></a></li>
+            <li><a href="#pipeline"><span class="proof-projects__name">Judicial Delay</span><span class="proof-projects__result">Batch scoring pipeline</span></a></li>
+          </ul>
+          <div class="ui ui-panel proof-bars" role="img" aria-label="Before and after latency reductions: Matrix TTFB 4.0s to 0.3s, Matrix Load 45s to 5.6s, Api-everything warm 6.7-14.8s to 2.3-4.6s">
             <div class="proof-bar">
               <div class="proof-bar__top"><span class="proof-bar__label">Matrix TTFB (14 sites)</span><span class="proof-bar__vals">4.0s &rarr; <b>0.3s</b></span></div>
               <div class="proof-bar__track"><span class="proof-bar__fill" style="width:8%"></span></div>
@@ -1238,36 +1330,36 @@ html[data-radius] .panel { --p-r: 8px; }
             <p>Select a stage to inspect parser guards, provenance, survival scoring, and the Pydantic bug fix.</p>
           </div>
           <div class="tabs" role="tablist" aria-label="Judicial Delay pipeline stages">
-            <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="tab-1 scr-1">Collect</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-2 scr-2">Validate</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-3 scr-3">Score</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-4 scr-4">Fix bug</button>
+            <button id="pipeline-tab-collect" class="tab" type="button" role="tab" aria-selected="true" aria-controls="tab-1">Collect</button>
+            <button id="pipeline-tab-validate" class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-2">Validate</button>
+            <button id="pipeline-tab-score" class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-3">Score</button>
+            <button id="pipeline-tab-fix" class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-4">Fix bug</button>
           </div>
-          <div class="stack-4" role="tabpanel" id="tab-1">
+          <div class="stack-4" role="tabpanel" id="tab-1" aria-labelledby="pipeline-tab-collect">
             <p>Scrapers pull court histories, hearings, and PDF orders from eCourts and NJDG via BeautifulSoup and PyMuPDF. Saved fixtures fail early when portal layouts drift.</p>
             <div class="exp-links">
               <a class="link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform" target="_blank" rel="noopener">See Judicial Delay</a>
               <a class="link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform#system-architecture--insights-generated-via-graphify" target="_blank" rel="noopener">Architecture</a>
             </div>
           </div>
-          <div class="stack-4" role="tabpanel" id="tab-2" hidden>
+          <div class="stack-4" role="tabpanel" id="tab-2" aria-labelledby="pipeline-tab-validate" hidden>
             <p>Pydantic schemas and pg_trgm indexes write SQLAlchemy 2 and PostgreSQL 16 rows with field-level provenance, quarantining malformed records into audit logs.</p>
             <a class="link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform" target="_blank" rel="noopener">See Judicial Delay</a>
           </div>
-          <div class="stack-4" role="tabpanel" id="tab-3" hidden>
+          <div class="stack-4" role="tabpanel" id="tab-3" aria-labelledby="pipeline-tab-score" hidden>
             <p>Six Celery queues isolate scikit-learn Kaplan-Meier models and multi-phase delay checks before single-case and 1,000-case batch APIs feed Next.js 15 and Grafana.</p>
             <div class="exp-links">
               <a class="link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform" target="_blank" rel="noopener">See Judicial Delay</a>
               <a class="link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform#api-endpoints" target="_blank" rel="noopener">API endpoints</a>
             </div>
           </div>
-          <div class="stack-4" role="tabpanel" id="tab-4" hidden>
+          <div class="stack-4" role="tabpanel" id="tab-4" aria-labelledby="pipeline-tab-fix" hidden>
             <p>Returning a plain dict skipped FastAPI validation and yielded 200 OK with empty rows. Returning BatchScoreResponse plus mixed-batch tests fixed it.</p>
             <a class="link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform" target="_blank" rel="noopener">See Judicial Delay</a>
           </div>
         </div>
 
-        <div class="frame frame--split frame--lit span-6 start-7" role="img" aria-label="Judicial Delay pipeline stages: parser fixtures, Pydantic ingestion guards, scoring pipeline, and FastAPI batch bug fix">
+        <div class="frame frame--split frame--lit span-6 start-7" role="group" aria-label="Judicial Delay pipeline stages: parser fixtures, Pydantic ingestion guards, scoring pipeline, and FastAPI batch bug fix">
           <div class="stage stage--fade-br" id="scr-1">
             <div class="at-rise fit" style="--fit-max:480px;--ax:max(24px, 50% - 240px);--ay:44px;--ay-sm:24px">
               <div class="ui ui-panel ui-term" data-ui="terminal-run">
@@ -1373,64 +1465,76 @@ html[data-radius] .panel { --p-r: 8px; }
       <div class="grid grid--top">
         <div class="span-5 stack-4">
           <div class="section-head">
-            <h2 id="exp-h">Matrix &amp; GitHub experience</h2>
-            <p>Backend engineering internships and open-source tools.</p>
+            <h2 id="exp-h">Experience &amp; open source</h2>
+            <p>Production ownership at Matrix Education, systems work at Jaipur Metro Rail, and public backend tools.</p>
           </div>
-          <ul class="rows">
+          <ul class="rows experience-timeline">
             <li>
               <span class="rows__name">Matrix Education · Backend Intern</span>
               <span class="rows__value">Jan – Jun 2026</span>
-              <p>Owned 0.3s TTFB caching across 14 internal sites, BullMQ queues, and 0-LLM Jira QA.</p>
+              <p>Owned caching and queue systems across 14 sites; cut TTFB from 4.0s to 0.3s.</p>
             </li>
             <li>
-              <span class="rows__name">Jaipur Metro Rail · Intern, ATS &amp; SCADA</span>
+              <span class="rows__name">Jaipur Metro Rail · Systems Intern</span>
               <span class="rows__value">May – Jun 2024</span>
-              <p>Documented ATS and SCADA systems for onboarding.</p>
+              <p>Documented ATS and SCADA systems and turned complex control diagrams into onboarding material.</p>
             </li>
             <li>
               <span class="rows__name">Manipal University Jaipur · B.Tech CSE</span>
               <span class="rows__value">Class of 2026</span>
-              <p>DSA · System Design · Production: DBMS, OS, Networks, OOP.</p>
+              <p>Computer Science with IoT &amp; Intelligent Systems; systems design, DBMS, OS, networks, and OOP.</p>
             </li>
           </ul>
           <div class="exp-links">
             <a class="link" href="https://matrixedu.in" target="_blank" rel="nofollow noopener noreferrer">Matrix Education</a>
+            <a class="link" href="https://github.com/Abhinay-kal" target="_blank" rel="noopener">Browse GitHub</a>
             <a class="link" href="https://github.com/Abhinay-kal/Electra-Core-Intelligent-Voter-Roll-Extraction-Platform" target="_blank" rel="noopener">Electra-Core</a>
             <a class="link" href="https://github.com/Abhinay-kal/ai-context-engine" target="_blank" rel="noopener">WP AI Context</a>
-            <a class="link" href="https://github.com/Abhinay-kal/weekly-wayback-archiver" target="_blank" rel="noopener">Wayback Archiver</a>
-            <a class="link" href="https://github.com/Abhinay-kal/news-dashboard" target="_blank" rel="noopener">AI News Monitor</a>
           </div>
         </div>
-        <div class="frame frame--split frame--lit span-6 start-7" role="img" aria-label="Open-source repositories terminal checks: Electra-Core, WP AI Context, Weekly Wayback Archiver, and AI News Monitor">
-          <div class="stage">
-            <div class="at-rise fit" style="--fit-max:460px;--ax:max(24px, 50% - 230px);--ay:36px;--ay-sm:14px">
-              <div class="ui ui-panel ui-toggles" data-ui="toggles">
-                <div class="ui-head">
-                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
-                  <div class="ui-title">Open-source modules</div>
-                  <span class="ui-spacer"></span>
-                  <div class="ui-meta" data-tg-count>3 of 3 public</div>
+        <div class="experience-side span-6 start-7">
+          <div class="frame frame--split frame--lit" role="group" aria-label="Open-source projects: Electra-Core, WP AI Context, and Wayback Archiver">
+            <div class="stage">
+              <div class="at-rise fit" style="--fit-max:460px;--ax:max(24px, 50% - 230px);--ay:14px;--ay-sm:14px">
+                <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                  <div class="ui-head">
+                    <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                    <div class="ui-title">Open-source projects</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-tg-count>3 public projects</div>
+                  </div>
+                  <ul class="ui-toggles__list">
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Electra-Core</span><span class="ui-tg__sub">3 CV OCR passes + review queue</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Electra-Core"><i></i></button></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">WP AI Context</span><span class="ui-tg__sub">Collectors + key redaction</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="WP AI Context"><i></i></button></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Wayback Archiver</span><span class="ui-tg__sub">SPN2 crawler · dry-run default</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Wayback Archiver"><i></i></button></li>
+                  </ul>
                 </div>
-                <ul class="ui-toggles__list">
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Electra-Core</span><span class="ui-tg__sub">3 CV OCR passes + review queue</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Electra-Core"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">WP AI Context</span><span class="ui-tg__sub">Collectors + key redaction</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="WP AI Context"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Wayback Archiver</span><span class="ui-tg__sub">SPN2 crawler · dry-run default</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Wayback Archiver"><i></i></button></li>
-                </ul>
               </div>
             </div>
           </div>
+          <div class="experience-strengths" aria-label="Engineering strengths">
+            <div class="experience-strengths__head">
+              <span class="t-label">How I contribute</span>
+              <span class="experience-strengths__meta">Backend focus</span>
+            </div>
+            <ul>
+              <li><strong>Performance</strong><span>Cache boundaries, latency budgets, and measured wins</span></li>
+              <li><strong>Reliability</strong><span>Queues, retries, validation, and safe recovery paths</span></li>
+              <li><strong>Automation</strong><span>Browser pools, data pipelines, and repeatable checks</span></li>
+            </ul>
+          </div>
+          <div class="stack-ribbon" id="stack" aria-label="Stack and tooling">
+            <span class="stack-ribbon__label">Stack &amp; Tooling</span>
+            <ul class="stack-ribbon__list">
+              <li><img src="assets/icons/python.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">Python · FastAPI</li>
+              <li><img src="assets/icons/typescript.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">TypeScript · Express 5</li>
+              <li><img src="assets/icons/postgres.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">PostgreSQL · SQLite</li>
+              <li><img src="assets/icons/redis.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">Redis · Celery · BullMQ</li>
+              <li><img src="assets/icons/cloudflare-workers.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">Cloudflare · Docker</li>
+              <li><img src="assets/icons/playwright.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">Playwright · Pytest · Prometheus</li>
+            </ul>
+          </div>
         </div>
-      </div>
-      <div class="stack-ribbon" id="stack" aria-label="Stack and tooling">
-        <span class="stack-ribbon__label">Stack &amp; Tooling</span>
-        <ul class="stack-ribbon__list">
-          <li><img src="assets/icons/python.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">Python · FastAPI</li>
-          <li><img src="assets/icons/typescript.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">TypeScript · Express 5</li>
-          <li><img src="assets/icons/postgres.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">PostgreSQL · SQLite</li>
-          <li><img src="assets/icons/redis.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">Redis · Celery · BullMQ</li>
-          <li><img src="assets/icons/cloudflare-workers.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">Cloudflare · Docker</li>
-          <li><img src="assets/icons/playwright.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">Playwright · Pytest · Prometheus</li>
-        </ul>
       </div>
     </div>
   </section>
@@ -1440,18 +1544,17 @@ html[data-radius] .panel { --p-r: 8px; }
       <div class="section-head--split">
         <div>
           <h2 id="faq-h">Hiring quick answers</h2>
-          <p>2026 availability, relocation, core stack, and code links.</p>
+          <p>Backend role availability, relocation, core stack, and code links.</p>
         </div>
         <div class="faq-links">
-          <button class="faq-ask-btn" type="button" data-ai-open>Ask AI assistant</button>
           <a class="link ide-link" href="ide.html">Open IDE view</a>
         </div>
       </div>
       <div class="faq faq--2col">
         <div class="faq__item">
           <span class="faq__k">Availability</span>
-          <h3>Immediate 2026 start</h3>
-          <p>B.Tech CSE ’26 at Manipal University Jaipur; currently interning at Matrix Education with no notice delay.</p>
+          <h3>Available for backend roles</h3>
+          <p>B.Tech CSE at Manipal University Jaipur; currently building production systems at Matrix Education.</p>
         </div>
         <div class="faq__item">
           <span class="faq__k">Relocation</span>
@@ -1478,7 +1581,7 @@ html[data-radius] .panel { --p-r: 8px; }
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">Hire a backend developer for production systems</h2>
-        <p>Based in Jaipur, open to 2026 backend roles. I reply within a day, or <a class="link" href="mailto:abhinay2003kalkhanday@gmail.com">email directly</a>.</p>
+        <p>Based in Jaipur, open to backend roles. I reply within a day, or <a class="link" href="mailto:abhinay2003kalkhanday@gmail.com">email directly</a>.</p>
       </div>
       <div class="closing__actions">
         <button class="btn btn--primary btn--lg copy-email" type="button" data-email="abhinay2003kalkhanday@gmail.com" data-copied="Copied abhinay2003kalkhanday@gmail.com">Copy email</button>
@@ -1782,7 +1885,7 @@ if (reduceMotion) {
 
 <button class="ai-fab" type="button" data-ai-open aria-haspopup="dialog" aria-controls="ai-drawer" aria-expanded="false">
   <span class="ai-fab__dot" aria-hidden="true"></span>
-  <span>Ask AI</span>
+  <span>Ask about a project</span>
 </button>
 <div class="ai-backdrop" data-ai-close hidden></div>
 <aside class="ai-drawer" id="ai-drawer" role="dialog" aria-modal="true" aria-labelledby="ai-drawer-title" hidden>
@@ -1799,11 +1902,12 @@ if (reduceMotion) {
     <button class="ai-chip" type="button" data-ai-prompt="What was the BatchScoreResponse silent bug in Judicial Delay?">Judicial Delay bug fix</button>
   </div>
   <div class="ai-log" id="ai-log" aria-live="polite">
-    <div class="ai-msg ai-msg--bot">Ask me anything about Abhinay’s caching architecture, Api-everything, Judicial Delay, or 2026 availability.</div>
+    <div class="ai-msg ai-msg--bot">Ask me anything about Abhinay’s caching architecture, Api-everything, Judicial Delay, or role availability.</div>
   </div>
   <form class="ai-form" id="ai-form">
     <div class="ai-form__row">
-      <input class="ai-input" id="ai-input" type="text" maxlength="500" placeholder="Ask a recruiter or engineering question…" autocomplete="off" required>
+      <label class="sr-only" for="ai-input">Ask about a project</label>
+      <input class="ai-input" id="ai-input" type="text" maxlength="500" placeholder="Ask about a project…" autocomplete="off" required>
       <button class="ai-send" id="ai-send" type="submit">Send</button>
     </div>
     <div class="ai-meta">
@@ -1848,8 +1952,18 @@ if (reduceMotion) {
   const statusEl = document.getElementById('ai-status');
   const history = [];
   let busy = false;
+  let returnFocus = null;
+  let inertNodes = [];
 
-  const setOpen = (open) => {
+  const focusableInDrawer = () => [...drawer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+    .filter((el) => !el.hidden && el.getClientRects().length);
+
+  const setOpen = (open, opener = document.activeElement) => {
+    if (open) {
+      returnFocus = opener instanceof HTMLElement ? opener : openers[0];
+      inertNodes = [...document.body.children].filter((el) => el !== drawer && el !== backdrop);
+      inertNodes.forEach((el) => { el.setAttribute('inert', ''); });
+    }
     drawer.hidden = !open;
     backdrop.hidden = !open;
     requestAnimationFrame(() => {
@@ -1857,11 +1971,29 @@ if (reduceMotion) {
       backdrop.classList.toggle('is-open', open);
     });
     openers.forEach((el) => el.setAttribute('aria-expanded', String(open)));
-    if (open) setTimeout(() => input.focus(), 120);
+    if (open) {
+      setTimeout(() => input.focus(), 120);
+    } else {
+      inertNodes.forEach((el) => { el.removeAttribute('inert'); });
+      inertNodes = [];
+      const target = returnFocus;
+      returnFocus = null;
+      if (target && document.contains(target)) setTimeout(() => target.focus(), 0);
+    }
   };
-  openers.forEach((el) => el.addEventListener('click', () => setOpen(true)));
+  openers.forEach((el) => el.addEventListener('click', () => setOpen(true, el)));
   closers.forEach((el) => el.addEventListener('click', () => setOpen(false)));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) setOpen(false); });
+  addEventListener('keydown', (e) => {
+    if (drawer.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
+    if (e.key !== 'Tab') return;
+    const focusable = focusableInDrawer();
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   const appendMsg = (text, kind) => {
     const el = document.createElement('div');
@@ -1917,7 +2049,7 @@ if (reduceMotion) {
   });
   document.querySelectorAll('[data-ai-prompt]').forEach((chip) => {
     chip.addEventListener('click', () => {
-      if (drawer.hidden) setOpen(true);
+      if (drawer.hidden) setOpen(true, chip);
       ask(chip.dataset.aiPrompt);
     });
   });
