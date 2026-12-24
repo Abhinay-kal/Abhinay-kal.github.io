@@ -1,0 +1,79 @@
+{
+  "recorded": "2026-12-25",
+  "api_everything_version": "0.8.1",
+  "note": "Real responses from one local run each. Fields and list items were removed for length; no value was changed.",
+  "runs": [
+    {
+      "recipe": "hackernews.search",
+      "request": "/v1/run/hackernews.search?q=playwright",
+      "response": {
+        "data": {
+          "hits": [
+            {
+              "title": "Tracking supermarket prices with Playwright",
+              "url": "https://www.sakisv.net/2024/08/tracking-supermarket-prices-playwright/",
+              "points": 467,
+              "num_comments": 210
+            },
+            {
+              "title": "Web automation: Don't use Selenium, use Playwright",
+              "url": "https://new.pythonforengineers.com/blog/web-automation-dont-use-selenium-use-playwright/",
+              "points": 408,
+              "num_comments": 171
+            }
+          ]
+        },
+        "meta": {
+          "recipe": "hackernews.search",
+          "status": 200,
+          "duration_ms": 1391
+        }
+      }
+    },
+    {
+      "recipe": "github.explore",
+      "request": "/v1/run/github.explore?topic=fastapi",
+      "response": {
+        "data": {
+          "items": [
+            {
+              "full_name": "fastapi/fastapi",
+              "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+              "stargazers_count": 105607,
+              "language": "Python"
+            },
+            {
+              "full_name": "headroomlabs-ai/headroom",
+              "description": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.",
+              "stargazers_count": 82547,
+              "language": "Python"
+            }
+          ]
+        },
+        "meta": {
+          "recipe": "github.explore",
+          "status": 200,
+          "duration_ms": 1056
+        }
+      }
+    },
+    {
+      "recipe": "wikipedia.summary",
+      "request": "/v1/run/wikipedia.summary?title=PostgreSQL",
+      "response": {
+        "data": {
+          "title": "PostgreSQL",
+          "description": "Free and open-source object relational database management system",
+          "lang": "en",
+          "revision": "1392236419",
+          "timestamp": "2026-12-18T14:23:59Z"
+        },
+        "meta": {
+          "recipe": "wikipedia.summary",
+          "status": 200,
+          "duration_ms": 370
+        }
+      }
+    }
+  ]
+}
