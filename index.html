@@ -1,2059 +1,254 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion>
+<html lang="en" data-type="software">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Abhinay Kalkhanday: Backend developer for resilient systems</title>
-<meta name="description" content="Backend developer building Matrix caching layers, Api-everything browser pools, Judicial Delay pipelines, and Content Ops queues. Cut TTFB from 4.0s to 0.3s across 14 production sites.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Abhinay Kalkhanday: Backend developer for resilient systems">
-<meta property="og:description" content="Caching layers, async browser pools, and durable queues. Cut TTFB from 4.0s to 0.3s across 14 production sites.">
-<meta property="og:image" content="share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#F6F8FA">
+<title>Abhinay Kalkhanday, backend engineer for fast, reliable APIs</title>
+<meta name="description" content="Backend engineer in Jaipur. I built Api-everything, which serves a website's own JSON as a REST API, and cut first response on 14 live sites from 4.0s to 0.3s.">
 <link rel="canonical" href="https://abhinay-kal.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abhinay-kal.github.io/">
+<meta property="og:title" content="Abhinay Kalkhanday, backend engineer">
+<meta property="og:description" content="Backend engineer in Jaipur. I built Api-everything, which serves a website's own JSON as a REST API, and cut first response on 14 live sites from 4.0s to 0.3s.">
+<meta property="og:image" content="https://abhinay-kal.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abhinay Kalkhanday, backend engineer for fast, reliable APIs, above an API request that returned 200 OK">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-  }
-}
-</script>
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --color-night: #F6F8FA;
-  --color-paper: #0F172A;
-  --color-dots: #1E293B;
-  --color-tech: #0284C7;
-  --color-muted: #475569;
-  --color-surface: #0F172A;
-  --color-ink: #FFFFFF;
-  --color-line: rgba(15, 23, 42, 0.14);
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-text: var(--font-sans);
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  --p-bg: #F6F8FA;
-  --p-surface: #EBF0F5;
-  --p-ink: #0F172A;
-  --p-muted: #475569;
-  --p-accent: #0284C7;
-  --p-accent-ink: #FFFFFF;
-  --p-action: #0284C7;
-  --p-action-ink: #FFFFFF;
-  --p-inv-bg: #0B111A;
-  --p-inv-surface: #111A27;
-  --p-inv-ink: #F1F5F9;
-  --p-inv-muted: #94A3B8;
-  --p-inv-accent: #38BDF8;
-  --p-inv-accent-ink: #0B111A;
-  --p-inv-action: #38BDF8;
-  --p-inv-action-ink: #0B111A;
-  --ground-bg: #E2EAF2;
-  --ground-surface: #EDF2F7;
-  --ground-ink: #0F172A;
-  --ground-muted: #475569;
-  --ground-accent: #0284C7;
-  --card: #FFFFFF;
-  --surface: #EBF0F5;
-  --line: #CBD5E1;
-  --line-strong: #94A3B8;
-  --r-sm: 6px;
-  --r-md: 8px;
-  --r-lg: 8px;
-  --r-btn: 6px;
-  --display-weight: 600;
-  --display-tracking: -0.025em;
-  --display-tracking-xl: -0.03em;
-}
-html[data-ground] {
-  --ground-bg: #E2EAF2;
-  --ground-surface: #EDF2F7;
-  --ground-ink: #0F172A;
-  --ground-muted: #475569;
-  --ground-accent: #0284C7;
-}
-html[data-radius] .card { --c-r: 8px; }
-html[data-radius] .panel { --p-r: 8px; }
-</style>
-<link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/ui/notify/fragment.css">
-<link rel="stylesheet" href="assets/ui/pipeline-board/fragment.css">
-<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
-<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
-<link rel="stylesheet" href="assets/ui/diff-review/fragment.css">
-<link rel="stylesheet" href="assets/diagrams/diagram.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
-<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
-<script>if(window.self!==window.top)document.documentElement.classList.add('framed');</script>
-<style>
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-padding-top: var(--nav); }
-  html, body { margin: 0; background: var(--color-night); color: var(--color-paper); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  .framed .ide-link { display: none; }
-  @media (max-width: 639px) { .nav__surname { display: none; } }
-
-  /* Sticky nav: hidden while hero owns the viewport, fades in on scroll */
-  header.nav {
-    z-index: 40;
-    background: rgba(245, 247, 250, 0.88);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(15, 23, 42, 0.09);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(-8px);
-    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.3s;
-  }
-  header.nav.nav--visible {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0);
-    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
-  }
-  .nav__menu { background: #FFFFFF; border-bottom: 1px solid rgba(15, 23, 42, 0.10); }
-  .menu-card { background: #F8FAFC; border: 1px solid rgba(15, 23, 42, 0.08); }
-  .nav__link[aria-current="location"] { color: var(--color-tech); }
-  .nav__actions { display: flex; align-items: center; gap: 10px; }
-  .nav__actions .copy-email--nav { min-height: 0; text-decoration: none; }
-  @media (max-width: 479px) { .nav__resume { display: none; } }
-
-  /* Procedural 66,000-dot 3D Latency Terrain hero stage */
-  .hero-stage {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    height: 100svh;
-    min-height: 540px;
-    overflow: hidden;
-    background: var(--color-night);
-    color: var(--color-paper);
-    cursor: crosshair;
-    touch-action: pan-y;
-  }
-  .hero-stage[data-phase="ready"] { cursor: default; }
-  .hero-stage .stage { position: absolute; inset: 0; z-index: 1; opacity: 0.32; filter: saturate(0.72) contrast(0.86); transition: opacity 0.6s ease, filter 0.6s ease; }
-  .hero-stage .stage canvas { width: 100%; height: 100%; display: block; }
-  .hero-loader { display: none; }
-
-  .hero-logo,
-  .hero-quick,
-  .hero-stage h1,
-  .hero-tagline,
-  .hero-hint {
-    position: absolute;
-    z-index: 5;
-    margin: 0;
-    opacity: 0;
-    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .hero-logo {
-    top: 22px;
-    left: clamp(20px, 4vw, 64px);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-display);
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1;
-    color: inherit;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .hero-logo__dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--color-tech);
-    flex: 0 0 auto;
-  }
-  .hero-stage[data-phase="ready"] .hero-logo { opacity: 0.96; }
-  .hero-logo:hover,
-  .hero-logo:focus-visible { opacity: 1 !important; text-decoration: underline; text-underline-offset: 4px; }
-
-  .hero-quick {
-    top: 26px;
-    right: clamp(20px, 4vw, 64px);
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    translate: 0 6px;
-    cursor: auto;
-  }
-  .hero-quick a {
-    color: var(--color-paper);
-    text-decoration: none;
-    opacity: 0.85;
-    min-height: 44px;
-    padding-block: 12px;
-    margin-block: -12px;
-    display: inline-flex;
-    align-items: center;
-    transition: opacity 0.2s ease, color 0.2s ease;
-  }
-  .hero-quick a:hover,
-  .hero-quick a:focus-visible { opacity: 1; color: var(--color-tech); text-decoration: underline; text-underline-offset: 4px; }
-  .hero-stage[data-phase="ready"] .hero-quick { opacity: 1; translate: 0 0; transition-delay: 0.18s; }
-
-  .hero-copy {
-    position: absolute;
-    z-index: 5;
-    top: 50%;
-    left: clamp(20px, 4vw, 64px);
-    max-width: min(760px, calc(100% - 40px));
-    opacity: 0;
-    translate: 0 calc(10px - 50%);
-    transition: opacity 0.9s ease, translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .hero-copy h1,
-  .hero-copy .hero-tagline { opacity: 1; transition: none; }
-  .hero-eyebrow {
-    margin: 0 0 18px;
-    color: var(--color-tech);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .hero-stage h1 {
-    position: static;
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(2.5rem, 1.7rem + 2.5vw, 4.15rem);
-    line-height: 1.05;
-    letter-spacing: -0.025em;
-    max-width: 16ch;
-    color: var(--color-paper);
-    text-shadow: 0 1px 18px rgba(246, 248, 250, 0.96);
-    pointer-events: none;
-  }
-  .hero-tagline {
-    position: static;
-    margin: 20px 0 0;
-    font-family: var(--font-mono);
-    font-weight: 400;
-    font-size: clamp(13px, 1.05vw, 15px);
-    line-height: 1.55;
-    letter-spacing: 0.01em;
-    max-width: 48ch;
-    color: var(--color-muted);
-    text-align: left;
-  }
-  .hero-proof {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    margin: 24px 0 0;
-    color: var(--color-paper);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.03em;
-  }
-  .hero-proof span { white-space: nowrap; }
-  .hero-proof span + span::before { content: "·"; color: var(--color-tech); margin-right: 18px; }
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 28px;
-  }
-  .hero-cta {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    padding: 11px 16px;
-    border: 1px solid rgba(15, 23, 42, 0.18);
-    border-radius: 6px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.03em;
-    text-decoration: none;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-  }
-  .hero-cta:hover,
-  .hero-cta:focus-visible { transform: translateY(-1px); }
-  .hero-cta--primary { background: var(--color-surface); color: var(--color-ink); }
-  .hero-cta--primary:hover,
-  .hero-cta--primary:focus-visible { background: var(--color-tech); border-color: var(--color-tech); }
-  .hero-cta--secondary { background: rgba(255, 255, 255, 0.78); color: var(--color-paper); }
-  .hero-cta--secondary:hover,
-  .hero-cta--secondary:focus-visible { background: #FFFFFF; border-color: var(--color-tech); color: var(--color-tech); }
-  .hero-stage[data-phase="ready"] .hero-copy {
-    opacity: 1;
-    translate: 0 -50%;
-  }
-
-  .hero-hint {
-    bottom: 22px;
-    left: 50%;
-    translate: -50% 10px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    white-space: nowrap;
-    color: var(--color-paper);
-    pointer-events: none;
-    transition-delay: 0.5s;
-  }
-  .hero-stage[data-phase="ready"] .hero-hint { opacity: 0.75; translate: -50% 0; }
-
-  @media (max-width: 700px) {
-    .hero-stage .stage { opacity: 0.24; }
-    .hero-quick {
-      top: 25px;
-      gap: 12px;
-      font-size: 10.5px;
-      letter-spacing: 0.06em;
-    }
-    .hero-copy {
-      top: 54%;
-      max-width: calc(100% - 40px);
-    }
-    .hero-stage h1 {
-      font-size: clamp(2rem, 8vw, 2.8rem);
-      max-width: 15ch;
-    }
-    .hero-tagline {
-      font-size: 12px;
-    }
-    .hero-hint { bottom: 60px; }
-  }
-  @media (max-width: 600px) {
-    .proof-projects a { align-items: flex-start; flex-direction: column; gap: 4px; }
-    .proof-projects__result { white-space: normal; }
-    .hero-copy { top: 52%; }
-    .hero-eyebrow { margin-bottom: 12px; font-size: 10px; }
-    .hero-proof { margin-top: 18px; gap: 6px 12px; font-size: 10.5px; }
-    .hero-proof span + span::before { margin-right: 12px; }
-    .hero-actions { margin-top: 22px; }
-    .hero-cta { flex: 1 1 auto; justify-content: center; padding-inline: 12px; font-size: 11px; }
-  }
-  @media (max-width: 639px) {
-    .ui-switch { position: relative; }
-    .ui-switch::after { content: ""; position: absolute; inset: -12px -6px; }
-  }
-  @media (max-width: 380px) {
-    .hero-quick {
-      gap: 9px;
-      font-size: 10px;
-      letter-spacing: 0.04em;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-loader,
-    .hero-logo,
-    .hero-quick,
-    .hero-copy,
-    .hero-hint,
-    .hero-stage .stage { transition: none !important; }
-  }
-
-  /* Restore system.css section rhythm geometry over backgrounds.css section rules (specificity beats .section:is(...):not(...)) */
-  html body main > section.section:is(.bg-halo, .bg-band):not(.hero, .section--hero) {
-    display: block;
-    min-height: 0;
-    height: calc(var(--h, 1) * 100vh);
-    height: calc(var(--h, 1) * 100svh);
-    padding: var(--padt) 0 calc(var(--padb) + var(--bar)) !important;
-  }
-  @media (min-width: 640px) and (max-width: 1279px) {
-    html body main > section.section:is(.bg-halo, .bg-band):not(.hero, .section--hero) {
-      display: flex;
-      flex-direction: column;
-      height: auto;
-      min-height: calc(var(--h, 1) * 100vh);
-      min-height: calc(var(--h, 1) * 100svh);
-    }
-  }
-  @media (max-width: 639px) {
-    html body main > section.section:is(.bg-halo, .bg-band):not(.hero, .section--hero) {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: 1fr;
-      grid-auto-rows: auto;
-      height: auto;
-      min-height: calc(var(--hm, var(--h, 1)) * 100vh);
-      min-height: calc(var(--hm, var(--h, 1)) * 100lvh);
-    }
-  }
-  #systems.bg-halo {
-    background-color: var(--p-bg);
-    background-image: none;
-  }
-  #systems .panel {
-    background-color: #FFFFFF;
-    background-image: none;
-    border: 1px solid #CBD5E1;
-    border-radius: 8px;
-  }
-  #api-everything.bg-band, #stack.bg-band {
-    background-color: var(--p-surface);
-    background-image: none;
-  }
-
-  /* Telemetry Monograph UI panels: zero ghost shadows, zero macOS traffic-light dots */
-  .ui-dots { display: none !important; }
-  .ui, .ui-win, .ui-notify, .ui-pipe, .ui-term, .ui-toggles, .ui-diff {
-    --u-bg: #FFFFFF;
-    --u-surface: #F8FAFC;
-    --u-ink: #0F172A;
-    --u-muted: #475569;
-    --u-soft: #475569;
-    --u-border: #CBD5E1;
-    --u-line: #E2E8F0;
-    --u-accent: #0284C7;
-    --u-shadow: none;
-    box-shadow: none !important;
-  }
-  /* Dark telemetry surface for #pipeline interactive specimens */
-  #pipeline .frame--lit {
-    background: #0B111A;
-    border: 1px solid #1E293B;
-    border-radius: 8px;
-  }
-  #pipeline .ui,
-  #pipeline .ui-term,
-  #pipeline .ui-toggles,
-  #pipeline .ui-pipe,
-  #pipeline .ui-diff {
-    --u-bg: #111A27;
-    --u-surface: #0B111A;
-    --u-ink: #F1F5F9;
-    --u-muted: #94A3B8;
-    --u-soft: #94A3B8;
-    --u-border: #1E293B;
-    --u-line: #1E293B;
-    --u-accent: #38BDF8;
-    --u-shadow: none;
-    color: #F1F5F9;
-    background: #111A27;
-    border-color: #1E293B;
-    box-shadow: none !important;
-  }
-  #pipeline .ui-term__head,
-  #pipeline .ui-head,
-  #pipeline .ui-pipe__head,
-  #pipeline .ui-diff__head {
-    background: #0B111A;
-    border-bottom: 1px solid #1E293B;
-    color: #CBD5E1;
-  }
-  #pipeline .ui-diff__ln.is-add { background: rgba(52, 211, 153, 0.12); color: #A7F3D0; }
-  #pipeline .ui-diff__ln.is-del { background: rgba(248, 113, 113, 0.12); color: #FECACA; }
-  #pipeline .ui-diff__hunk { background: #0E1726; color: #94A3B8; border-color: #1E293B; }
-  #pipeline .ui-diff__thread { background: #0B111A; border-color: #1E293B; }
-  #pipeline .ui-meta, #pipeline .ui-pipe__slash, #pipeline .ui-pipe__cmd, #pipeline .ui-tg__sub { color: #94A3B8; }
-  #pipeline .ui-term__path, #pipeline .ui-tg__label, #pipeline .ui-pipe__nm { color: #F1F5F9; }
-  .ui-win__st.is-done, .ui-note__title time, .ui-pipe__slash, .ui-pipe__run, .ui-pipe__sha, .ui-pipe__cmd, .ui-meta { color: #475569; }
-  .ui-win__cols, .ui-win__age, .ui-win__sub { color: #475569; }
-  .ui-avatar { color: #0F172A; }
-  .btn--secondary { border-color: #CBD5E1; color: #0F172A; background: transparent; }
-  .btn--secondary:hover { background: rgba(2, 132, 199, 0.06); border-color: #0284C7; }
-  .dg { --dg-bg: #FFFFFF; --dg-ink: #0F172A; --dg-muted: #475569; --dg-line: #CBD5E1; --dg-accent: #0284C7; }
-  .dg-node { background: #F8FAFC; border-color: #CBD5E1; color: #0F172A; }
-  .dg-node--core { border-color: #0284C7; }
-
-  /* Card panel sizing across systems groups (stretch on tablet 640-1023px so Group 2 has no bottom gap) */
-  #systems .panel { --p-h: 312px; }
-  @media (min-width: 640px) and (max-width: 1023px) {
-    main > section.section.g2 > .wrap > .group > .grid:last-child { align-self: stretch; flex: 1 1 auto; min-height: 0; }
-    #systems .panel { --p-h: 292px; }
-    #systems .stage > .at-rise { --ay: max(20px, 50% - 92px); --ay-sm: max(20px, 50% - 92px); }
-  }
-  @media (max-width: 639px) { #systems .panel { --p-h: 148px; } }
-
-  /* Stats & counter-rolls alignment (ul.stats keeps layout-check column rules clean and .mo-cr block parent) */
-  .stats { display: grid; gap: var(--s-6); align-content: start; list-style: none; padding: 0; margin: 0; }
-  .stat { border-top: 1px solid var(--line); padding-top: var(--s-4); display: grid; gap: var(--s-2); margin: 0; }
-  @media (min-width: 640px) {
-    .stats { grid-template-columns: 1fr 1fr; row-gap: var(--s-8); }
-    .stat { padding-block: var(--s-7) var(--s-7); }
-    #proof .t-stat { margin-bottom: var(--s-2); }
-  }
-  @media (min-width: 1280px) {
-    #proof .stat { padding-block: var(--s-7) var(--s-8); }
-  }
-  #proof .t-stat { font-family: var(--font-mono); letter-spacing: -0.04em; line-height: 1.15; }
-  #proof .mo-cr { display: block; white-space: nowrap; }
-  #proof .mo-cr__col { display: inline-block; height: 1.15em; line-height: 1.15; vertical-align: text-top; }
-  #proof .mo-cr__strip span { height: 1.15em; line-height: 1.15; }
-  #proof .mo-cr__ch { display: inline; vertical-align: text-top; }
-
-  /* Tabs spacing across tablet/phone */
-  .tabs.m-has-ind .m-tab-ind, .m-tab-ind { background: var(--action); }
-  .tabs .tab[aria-selected="true"] { color: var(--action-ink); background: var(--action); border-color: var(--action); }
-  .tabs.m-has-ind .tab[aria-selected="true"] { color: var(--action-ink); background: transparent; border-color: transparent; }
-
-  /* Split frame sizing & mobile spacing */
-  #api-everything .frame--split { --ratio: 78%; }
-  #pipeline .frame--split { --ratio: 78%; }
-  #experience .frame--split { --ratio: 72%; }
-  #experience .section-head { margin-bottom: 0; }
-  #systems .section-head--split, #stack .section-head--split { margin-bottom: var(--s-5); }
-  @media (min-width: 1024px) and (max-width: 1279px) {
-    #api-everything .frame--split { --ratio: 74%; }
-    #pipeline .frame--split { --ratio: 76%; }
-    #experience .frame--split { --ratio: 56%; }
-    #experience .rows > li { padding-block: var(--s-3); }
-  }
-  @media (min-width: 640px) and (max-width: 1023px) {
-    #api-everything .frame--split { --ratio: 50%; }
-    #pipeline .frame--split { --ratio: 62%; }
-    #experience .frame--split { --ratio: 48%; margin-top: var(--s-5); }
-    #experience .rows > li { padding-block: var(--s-3); }
-  }
-  @media (min-width: 1280px) {
-    #experience .span-5.stack-4 { gap: var(--s-6); }
-    #experience .rows > li { padding-block: var(--s-3); }
-    /* The project panel contains a compact UI card; keep the frame close to its content
-       so the strengths card follows it instead of being pushed down by an empty stage. */
-    #experience .frame--split { --ratio: 48%; }
-  }
-  @media (max-width: 1023px) {
-    #api-everything .frame--split, #pipeline .frame--split { margin-top: var(--s-4); }
-  }
-  @media (max-width: 639px) {
-    #api-everything { --padt: 80px; --padb: 36px; }
-    #api-everything .span-5.stack-5 { gap: var(--s-2); }
-    #api-everything .section-head { gap: var(--s-2); }
-    #api-everything .frame--split { --ratio: 58%; margin-top: var(--s-2); }
-    #api-everything .rows--spec { margin-top: var(--s-1); }
-    #api-everything .rows--spec > li { min-height: 28px; padding-block: 3px; }
-    #proof { --padt: 76px; --padb: 36px; }
-    #proof .span-5.stack-5 { gap: var(--s-3); }
-    #proof .stats { gap: var(--s-3); margin-top: var(--s-3); }
-    #proof .stat { padding-top: var(--s-2); gap: 4px; }
-    #pipeline .frame--split { --ratio: 70%; margin-top: var(--s-2); }
-    #pipeline .section-head { margin-bottom: 0; }
-    #experience { --padt: 80px; --padb: 36px; }
-    #experience .span-5.stack-4 { gap: 4px; }
-    #experience .frame--split { --ratio: 56%; margin-top: var(--s-1); }
-    #experience .rows > li { padding-block: 4px; gap: 2px; }
-    #experience .rows > li p { font-size: 12.5px; line-height: 1.28; }
-    #experience .exp-links { gap: 4px var(--s-3); font-size: 13px; }
-    #experience .ui-head { padding: 6px 10px; }
-    #experience .ui-tg { padding: 6px 10px; }
-    #experience .ui-tg__sub { font-size: 11px; }
-    #stack { --padt: 80px; --padb: 36px; }
-    #systems .panel .dg { min-height: 132px; max-height: 142px; height: 100%; }
-    #stack .rows > li { padding-block: 4px; }
-    #stack .rows > li p { font-size: 13px; line-height: 1.32; }
-    #stack .section-head--split { margin-bottom: var(--s-2); gap: var(--s-2); }
-  }
-  .proof-bars { padding: 14px 16px; display: grid; gap: 10px; background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); }
-  .proof-projects { display: grid; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
-  .proof-projects a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); color: var(--color-paper); text-decoration: none; }
-  .proof-projects a:hover, .proof-projects a:focus-visible { color: var(--color-tech); }
-  .proof-projects__name { font-weight: 600; }
-  .proof-projects__result { color: var(--color-muted); font-family: var(--font-mono); font-size: 11px; white-space: nowrap; }
-  .proof-bar { display: grid; gap: 5px; }
-  .proof-bar__top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; line-height: 1.3; }
-  .proof-bar__label { font-weight: 500; color: var(--ink); }
-  .proof-bar__vals { font-family: var(--font-mono); color: #475569; white-space: nowrap; }
-  .proof-bar__vals b { color: var(--color-tech); font-weight: 600; }
-  .proof-bar__track { height: 6px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
-  .proof-bar__fill { display: block; height: 100%; background: var(--action); border-radius: 999px; }
-  #proof {
-    background-color: #0B111A;
-    background-image: radial-gradient(75% 60% at 80% 0%, rgba(56, 189, 248, 0.09), transparent 72%);
-    color: #F1F5F9;
-    --bg: #0B111A;
-    --ink: #F1F5F9;
-    --muted: #94A3B8;
-    --action: #38BDF8;
-    --line: #1E293B;
-  }
-  #proof .t-lead { color: #CBD5E1; }
-  #proof p, #proof .t-small { color: #94A3B8; }
-  #proof .t-stat { color: #F1F5F9; }
-  #proof .proof-bars {
-    --u-bg: #111A27;
-    --u-border: #1E293B;
-    --u-ink: #F1F5F9;
-    --u-muted: #94A3B8;
-    box-shadow: none !important;
-  }
-  #proof .proof-bar__vals { color: #94A3B8; }
-  #proof .proof-bar__vals b { color: #38BDF8; }
-  #proof .proof-bar__track { background: #1E293B; }
-  #proof .proof-bar__fill {
-    background: #38BDF8;
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
-  }
-  @media (max-width: 639px) {
-    .proof-bars { padding: 10px 12px; gap: 7px; }
-    .proof-bar__top { font-size: 12px; }
-  }
-  #api-everything .rows--spec { margin-top: var(--s-2); }
-
-  /* Keep line-carries-colour stage clear of section boundary and snap reveals cleanly */
-  #experience > .mo-lc__stage { inset: 36px; }
-  #experience :is(.span-5, .section-head, .section-head *, .exp-links, .exp-links *, .rows > li, .rows > li *, .frame--split) { transition: none !important; transition-duration: 0s !important; }
-  #experience .grid--top { align-items: start; }
-  #experience .section-head { max-width: 38rem; }
-  #experience .experience-timeline { position: relative; margin-top: var(--s-4); }
-  #experience .experience-timeline::before {
-    content: "";
-    position: absolute;
-    left: -19px;
-    top: 8px;
-    bottom: 8px;
-    width: 1px;
-    background: var(--line-strong);
-  }
-  #experience .experience-timeline > li { position: relative; }
-  #experience .experience-timeline > li::before {
-    content: "";
-    position: absolute;
-    left: -23px;
-    top: 8px;
-    width: 9px;
-    height: 9px;
-    border: 2px solid var(--ground-bg);
-    border-radius: 50%;
-    background: var(--line-strong);
-    box-shadow: 0 0 0 1px var(--line-strong);
-  }
-  #experience .experience-timeline > li:first-child::before { background: var(--action); box-shadow: 0 0 0 1px var(--action); }
-  #experience .experience-side { gap: var(--s-4); }
-
-  /* Stack diagram panel aligned inside 100svh and still at rest without IO color transitions */
-  #systems .card-link { color: inherit; text-decoration: none; display: inline-block; transition: color 0.18s ease; }
-  #systems .card-link:hover, #systems .card-link:focus-visible { color: var(--color-tech); text-decoration: underline; text-underline-offset: 4px; }
-  #systems .dg.is-still .dg-node { transition: none; }
-  #experience {
-    background-color: #E2EAF2;
-    background-image: radial-gradient(70% 60% at 15% 0%, rgba(255, 255, 255, 0.65), transparent 70%);
-    --bg: #E2EAF2;
-    --surface: #EDF2F7;
-    height: auto;
-    min-height: calc(var(--h, 1) * 100vh);
-    min-height: calc(var(--h, 1) * 100svh);
-  }
-  .stack-ribbon {
-    margin-top: var(--s-6);
-    padding-top: var(--s-5);
-    border-top: 1px solid rgba(15, 23, 42, 0.14);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 18px;
-  }
-  .stack-ribbon__label {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #475569;
-    white-space: nowrap;
-  }
-  .stack-ribbon__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .stack-ribbon__list li {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 6px 11px;
-    background: #FFFFFF;
-    border: 1px solid rgba(15, 23, 42, 0.10);
-    border-radius: 6px;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: #0F172A;
-    line-height: 1.2;
-  }
-  .stack-ribbon__list img { width: 16px; height: 16px; flex: 0 0 auto; }
-
-  .experience-side { display: grid; gap: var(--s-5); align-content: start; }
-  .experience-side .stack-ribbon { margin-top: 0; padding-top: var(--s-4); }
-  .experience-strengths {
-    padding: 18px 20px;
-    background: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    border-radius: 8px;
-  }
-  .experience-strengths__head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--line);
-  }
-  .experience-strengths__meta {
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    white-space: nowrap;
-  }
-  .experience-strengths ul { list-style: none; margin: 0; padding: 0; }
-  .experience-strengths li {
-    display: grid;
-    gap: 4px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .experience-strengths li:last-child { padding-bottom: 0; border-bottom: 0; }
-  .experience-strengths strong { color: var(--color-paper); font-size: 14px; }
-  .experience-strengths li span { color: var(--color-muted); font-size: 13px; line-height: 1.4; }
-  @media (max-width: 1279px) {
-    .experience-side { gap: var(--s-4); }
-  }
-
-  /* Experience OSS links + FAQ & Footer compact mobile/tablet layout */
-  .exp-links { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
-  .copy-email:not(.btn) { background: none; border: 0; padding: 0; font: inherit; color: var(--action); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
-  #faq {
-    height: auto;
-    min-height: 0;
-    padding-block: var(--s-8);
-    border-top: 1px solid var(--line);
-  }
-  #faq .section-head--split { margin-bottom: var(--s-5); }
-  #faq .faq--2col {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-4);
-  }
-  #faq .faq__item {
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    border-radius: var(--r-md);
-    padding: var(--s-5);
-    display: grid;
-    gap: var(--s-2);
-    align-content: start;
-  }
-  #faq .faq__k {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-tech);
-  }
-  #faq .faq__item h3 { margin: 0; font-size: var(--t-card); }
-  #faq .faq__item p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--p-muted); }
-  .closing__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  @media (max-width: 639px) {
-    #faq { padding-block: var(--s-6); }
-    #faq .faq--2col { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
-    #faq .faq__item { padding: var(--s-4); }
-    footer.closing { padding-block: var(--s-5) var(--s-4); }
-    footer.closing > .wrap { row-gap: var(--s-3); }
-    footer.closing .closing__cta { gap: var(--s-3); }
-    .closing__links > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-3); }
-    .closing__links > .grid > .span-4 { grid-column: 1 / -1; }
-    .closing__links > .grid > .span-2 { grid-column: auto; }
-    footer.closing .footer__legal { margin-top: var(--s-3); padding-top: var(--s-3); }
-  }
-  @media (min-width: 640px) and (max-width: 1023px) {
-    footer.closing { padding-block: var(--s-6) var(--s-9); }
-    footer.closing > .wrap { grid-template-rows: auto auto; row-gap: var(--s-7); align-content: space-between; }
-    footer.closing .closing__cta { gap: var(--s-7); }
-    footer.closing .closing__cta .section-head { gap: var(--s-4); }
-    footer.closing .closing__cta h2 { font-size: clamp(36px, 5vw, 52px); }
-    footer.closing .closing__links { gap: var(--s-7); }
-    .closing__links > .grid { row-gap: var(--s-6); }
-    .closing__links > .grid > .span-4 { grid-column: 1 / -1; margin-bottom: var(--s-2); }
-    .closing__links > .grid > .span-2 { grid-column: auto / span 3; }
-  }
-  @media (min-width: 1280px) {
-    footer.closing { padding-top: 82px; }
-  }
-
-  /* Matrix Before/After Request Waterfall Trace */
-  .wf-trace {
-    height: 100%;
-    padding: 18px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-    background: #FFFFFF;
-    color: #0F172A;
-    font-family: var(--font-mono);
-  }
-  .wf-trace__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #E2E8F0;
-  }
-  .wf-trace__title {
-    font-size: 11.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #475569;
-  }
-  .wf-tabs {
-    display: inline-flex;
-    border: 1px solid #CBD5E1;
-    border-radius: 6px;
-    overflow: hidden;
-    background: #F6F8FA;
-  }
-  .wf-tab {
-    border: 0;
-    background: transparent;
-    padding: 5px 10px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: #475569;
-    cursor: pointer;
-    transition: background 180ms ease, color 180ms ease;
-    font-variant-numeric: tabular-nums;
-  }
-  .wf-tab[aria-selected="true"] {
-    background: #0B111A;
-    color: #F1F5F9;
-  }
-  .wf-rows {
-    display: grid;
-    gap: 12px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .wf-rows[hidden] { display: none; }
-  .wf-row {
-    display: grid;
-    grid-template-columns: 128px minmax(0, 1fr) 68px;
-    align-items: center;
-    gap: 10px;
-    font-size: 12px;
-  }
-  .wf-row__label { color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .wf-row__track {
-    position: relative;
-    height: 10px;
-    background: #F1F5F9;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .wf-row__bar {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: var(--x, 0%);
-    width: var(--w, 0%);
-    border-radius: 4px;
-    background: #64748B;
-    transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), left 220ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .wf-row__bar--slow { background: #DC2626; }
-  .wf-row__bar--warn { background: #D97706; }
-  .wf-row__bar--hit { background: #0284C7; }
-  .wf-row__val {
-    text-align: right;
-    color: #475569;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .wf-row__val--hit { color: #0284C7; font-weight: 500; }
-  .wf-row__val--slow { color: #B91C1C; font-weight: 500; }
-  .wf-trace__foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-top: 10px;
-    border-top: 1px solid #E2E8F0;
-    font-size: 11.5px;
-    color: #475569;
-  }
-  .wf-badge {
-    color: #15803D;
-    font-weight: 500;
-  }
-  .wf-badge--slow { color: #B91C1C; }
-  @media (max-width: 639px) {
-    .wf-trace { padding: 12px 14px; gap: 10px; }
-    .wf-row { grid-template-columns: 104px minmax(0, 1fr) 56px; font-size: 11px; gap: 8px; }
-    #systems .panel:has(.wf-trace) { --p-h: auto; min-height: 224px; }
-  }
-
-  /* Live Recruiter AI Q&A Drawer (Cloudflare Worker) */
-  .ai-fab {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 45;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    border-radius: 9999px;
-    border: 1px solid #1E293B;
-    background: #0B111A;
-    color: #F1F5F9;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.02em;
-    cursor: pointer;
-    transition: border-color 180ms ease, transform 180ms ease;
-  }
-  .ai-fab:hover, .ai-fab:focus-visible { border-color: #38BDF8; transform: translateY(-1px); }
-  .ai-fab__dot { width: 7px; height: 7px; border-radius: 50%; background: #38BDF8; flex: 0 0 auto; }
-  @media (max-width: 600px) {
-    .hero-hint { bottom: 104px; font-size: 10px; }
-    .ai-fab { right: 12px; bottom: 56px; padding: 8px 12px; font-size: 11.5px; }
-  }
-  .ai-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 59;
-    background: rgba(11, 17, 26, 0.48);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 200ms ease;
-  }
-  .ai-backdrop.is-open { opacity: 1; pointer-events: auto; }
-  .ai-drawer {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 60;
-    width: min(420px, 100vw);
-    display: flex;
-    flex-direction: column;
-    background: #0B111A;
-    color: #F1F5F9;
-    border-left: 1px solid #1E293B;
-    transform: translateX(100%);
-    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .ai-drawer.is-open { transform: translateX(0); }
-  .ai-drawer__head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 18px 20px;
-    border-bottom: 1px solid #1E293B;
-  }
-  .ai-drawer__title { margin: 0; font-family: var(--font-display); font-size: 16px; font-weight: 600; color: #F1F5F9; }
-  .ai-drawer__sub { margin: 3px 0 0; font-family: var(--font-mono); font-size: 11px; color: #94A3B8; }
-  .ai-close {
-    border: 1px solid #1E293B;
-    background: #111A27;
-    color: #CBD5E1;
-    border-radius: 6px;
-    width: 32px;
-    height: 32px;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    font-size: 16px;
-    line-height: 1;
-  }
-  .ai-close:hover, .ai-close:focus-visible { border-color: #38BDF8; color: #F1F5F9; }
-  .ai-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 14px 20px;
-    border-bottom: 1px solid #1E293B;
-  }
-  .ai-chip {
-    border: 1px solid #1E293B;
-    background: #111A27;
-    color: #CBD5E1;
-    border-radius: 6px;
-    padding: 6px 10px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    cursor: pointer;
-    text-align: left;
-    transition: border-color 160ms ease, color 160ms ease;
-  }
-  .ai-chip:hover, .ai-chip:focus-visible { border-color: #38BDF8; color: #F1F5F9; }
-  .ai-log {
-    flex: 1 1 auto;
-    overflow-y: auto;
-    padding: 16px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .ai-msg {
-    max-width: 92%;
-    padding: 10px 13px;
-    border-radius: 8px;
-    font-size: 13.5px;
-    line-height: 1.5;
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-  .ai-msg--user {
-    align-self: flex-end;
-    background: #0284C7;
-    color: #FFFFFF;
-  }
-  .ai-msg--bot {
-    align-self: flex-start;
-    background: #111A27;
-    border: 1px solid #1E293B;
-    color: #E2E8F0;
-  }
-  .ai-msg--err {
-    border-color: #7F1D1D;
-    color: #FECACA;
-  }
-  .ai-form {
-    padding: 14px 20px 18px;
-    border-top: 1px solid #1E293B;
-    display: grid;
-    gap: 8px;
-  }
-  .ai-form__row { display: flex; gap: 8px; }
-  .ai-input {
-    flex: 1 1 auto;
-    min-width: 0;
-    padding: 10px 12px;
-    border-radius: 6px;
-    border: 1px solid #1E293B;
-    background: #111A27;
-    color: #F1F5F9;
-    font-family: var(--font-sans);
-    font-size: 13.5px;
-  }
-  .ai-input:focus { outline: 2px solid #38BDF8; outline-offset: 2px; border-color: #38BDF8; }
-  .ai-send {
-    padding: 0 14px;
-    border-radius: 6px;
-    border: 1px solid #38BDF8;
-    background: #38BDF8;
-    color: #0B111A;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .ai-send:disabled { opacity: 0.55; cursor: not-allowed; }
-  .ai-meta {
-    display: flex;
-    justify-content: space-between;
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    color: #64748B;
-  }
-  .faq-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-  .faq-ask-btn {
-    background: none;
-    border: 0;
-    padding: 0;
-    font: inherit;
-    color: #0284C7;
-    font-weight: 500;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    cursor: pointer;
-  }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..500&family=Mona+Sans:wdth,wght@100..108,400..600&display=swap">
+<link rel="stylesheet" href="assets/home.css">
+<script type="module" src="assets/home.js"></script>
 </head>
 <body>
-<!-- type: software
-     deal: noa-66k-dot-webgl hero, nav nav-mega, footer footer-columns, close close-type, rhythm space, buttons solid, mark stack, ground night, palette noa-moss-paper, type geist-instrument-serif, card dark-glow, backgrounds bg-halo (#systems) bg-band (#stack), moments counter-rolls (#proof) line-carries-colour (#experience) -->
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Abhinay<span class="nav__surname"> Kalkhanday</span></a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#systems">Systems <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Services</p>
-              <a href="#proof">Production scale<span>0.3s TTFB and 244 verified APIs</span></a>
-              <a href="#systems">Caching &amp; queues<span>Matrix 3-layer &amp; SQLite FSM</span></a>
-              <a href="#api-everything">Api-everything<span>244 REST endpoints over HTTP</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Pipelines</p>
-              <a href="#proof">Production deployments<span>Measured latency and feed scale</span></a>
-              <a href="#pipeline">Judicial Delay pipeline<span>6 Celery queues and provenance</span></a>
-              <a href="#stack">Storage and queues<span>78 accounts and 514 live feeds</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="#api-everything">
-              <div class="panel">
-                <div class="stage stage--fade-br">
-                  <div class="at-corner fit" style="--fit-max:360px;--ax:24px;--ay:24px">
-                    <div class="ui ui-panel ui-term" data-ui="terminal-run">
-                      <div class="ui-term__head">
-                        <span class="ui-term__title">Api-everything</span>
-                        <span class="ui-meta">pytest</span>
-                      </div>
-                      <div class="ui-term__screen" data-term-screen>
-                        <div class="ui-term__track" data-term-track>
-                          <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/Api</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>pytest -q</span></div>
-                          <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">gcra_limiter.py</span><span class="ui-term__n">OK</span></div>
-                          <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">shed_429.py</span><span class="ui-term__n">100</span></div>
-                          <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>244 verified</b></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <span class="t-card">Api-everything</span>
-              <span class="t-small muted">248 YAML recipes, HTTP and MCP</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#stack">Stack</a></div>
-      <div class="nav__item"><a class="nav__link" href="#experience">Experience</a></div>
-      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
-      <div class="nav__item"><a class="nav__link" href="https://github.com/Abhinay-kal" target="_blank" rel="noopener">GitHub</a></div>
-      <div class="nav__item"><a class="nav__link" href="https://www.linkedin.com/in/abhinay-kalkhanday" target="_blank" rel="noopener">LinkedIn</a></div>
+<header class="top">
+  <div class="wrap top__row">
+    <a class="top__name" href="./">Abhinay Kalkhanday</a>
+    <nav class="top__nav" aria-label="Main">
+      <a class="link" href="#api-everything">Work</a>
+      <a class="link" href="#experience">Experience</a>
+      <a class="link" href="#contact">Contact</a>
+      <button class="link" type="button" data-chat>Ask the AI</button>
+      <a class="btn btn--main" href="Abhinay_Kalkhanday_Resume.pdf">Open résumé</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--secondary nav__resume" href="Abhinay_Kalkhanday_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-      <button class="btn btn--primary copy-email copy-email--nav" type="button" data-email="abhinay2003kalkhanday@gmail.com" data-copied="Copied!">Copy email</button>
+    <div class="top__small">
+      <button class="btn btn--quiet menu-btn" type="button" popovertarget="menu">Menu</button>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
   </div>
 </header>
+<nav class="menu" id="menu" popover aria-label="Phone menu">
+  <a class="link" href="#api-everything">Work</a>
+  <a class="link" href="#experience">Experience</a>
+  <a class="link" href="#contact">Contact</a>
+  <button class="link" type="button" data-chat>Ask the AI</button>
+  <a class="btn btn--main" href="Abhinay_Kalkhanday_Resume.pdf">Open résumé</a>
+</nav>
 
-<main id="top">
-  <section class="hero-stage" id="hero" data-phase="ready" aria-labelledby="hero-h">
-    <div class="stage" aria-hidden="true"></div>
-    <a class="hero-logo" href="./"><span class="hero-logo__dot" aria-hidden="true"></span>Abhinay.</a>
-    <nav class="hero-quick" aria-label="Quick links">
-      <a href="https://github.com/Abhinay-kal" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/abhinay-kalkhanday" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="Abhinay_Kalkhanday_Resume.pdf" target="_blank" rel="noopener">Open résumé</a>
-    </nav>
-    <div class="hero-copy">
-      <p class="hero-eyebrow">Abhinay Kalkhanday · Backend engineer</p>
-      <h1 id="hero-h">Backend engineer building faster, safer production systems</h1>
-      <p class="hero-tagline">I work across Python, TypeScript, caching, queues, and browser automation.</p>
-      <div class="hero-proof" aria-label="Selected results">
-        <span>0.3s TTFB</span>
-        <span>14 production sites</span>
-        <span>244 API endpoints</span>
-      </div>
-      <div class="hero-actions">
-        <a class="hero-cta hero-cta--primary" href="#proof">View selected work</a>
-        <a class="hero-cta hero-cta--secondary" href="Abhinay_Kalkhanday_Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
-      </div>
-    </div>
-    <p class="hero-hint">Move the light · Scroll to explore</p>
-  </section>
-
-  <section class="section" id="proof" aria-labelledby="proof-h">
+<main id="main">
+  <section class="hero" id="hero" aria-labelledby="hero-h">
     <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 stack-5">
-          <h2 id="proof-h">Selected work</h2>
-          <p class="t-lead">Production systems I have improved across Matrix Education and open-source repositories.</p>
-          <p>Three-layer caching serves 14 production websites, while BullMQ queues and Playwright pools enforce explicit limits.</p>
-          <a class="link" href="#pipeline">See pipeline</a>
-          <ul class="proof-projects" aria-label="Selected projects">
-            <li><a href="#systems"><span class="proof-projects__name">Matrix caching</span><span class="proof-projects__result">0.3s TTFB · 14 sites</span></a></li>
-            <li><a href="#api-everything"><span class="proof-projects__name">Api-everything</span><span class="proof-projects__result">244 live endpoints</span></a></li>
-            <li><a href="#pipeline"><span class="proof-projects__name">Judicial Delay</span><span class="proof-projects__result">Batch scoring pipeline</span></a></li>
-          </ul>
-          <div class="ui ui-panel proof-bars" role="img" aria-label="Before and after latency reductions: Matrix TTFB 4.0s to 0.3s, Matrix Load 45s to 5.6s, Api-everything warm 6.7-14.8s to 2.3-4.6s">
-            <div class="proof-bar">
-              <div class="proof-bar__top"><span class="proof-bar__label">Matrix TTFB (14 sites)</span><span class="proof-bar__vals">4.0s &rarr; <b>0.3s</b></span></div>
-              <div class="proof-bar__track"><span class="proof-bar__fill" style="width:8%"></span></div>
-            </div>
-            <div class="proof-bar">
-              <div class="proof-bar__top"><span class="proof-bar__label">Matrix full page load</span><span class="proof-bar__vals">45s &rarr; <b>5.6s</b></span></div>
-              <div class="proof-bar__track"><span class="proof-bar__fill" style="width:12%"></span></div>
-            </div>
-            <div class="proof-bar">
-              <div class="proof-bar__top"><span class="proof-bar__label">Api-everything warm pool</span><span class="proof-bar__vals">6.7–14.8s &rarr; <b>2.3–4.6s</b></span></div>
-              <div class="proof-bar__track"><span class="proof-bar__fill" style="width:31%"></span></div>
-            </div>
+      <div class="hero__head">
+        <h1 class="rise" id="hero-h">Backend engineer for fast, reliable APIs</h1>
+        <div class="hero__side rise rise--2">
+          <p class="lead">I'm Abhinay Kalkhanday. I built <span class="nowrap">Api-everything</span>, which serves a website's own JSON as a REST API, and cut first response on 14 live sites from 4.0s to 0.3s.</p>
+          <div class="actions">
+            <a class="btn btn--main" href="Abhinay_Kalkhanday_Resume.pdf">Open résumé</a>
+            <a class="btn btn--quiet" href="https://github.com/Abhinay-kal/Api-everything" target="_blank" rel="noopener noreferrer">View Api-everything on GitHub</a>
           </div>
         </div>
-        <ul class="span-6 start-7 stats" data-moment="counter-rolls">
-          <li class="stat">
-            <p class="t-stat">0.3s</p>
-            <p class="t-small">Time to first byte across 14 Matrix sites after three-layer caching, down from 4.0s.</p>
-          </li>
-          <li class="stat">
-            <p class="t-stat">5.6s</p>
-            <p class="t-small">Full page load across 14 Matrix sites, down from 45s alongside a 1 req/s leak fix.</p>
-          </li>
-          <li class="stat">
-            <p class="t-stat">244</p>
-            <p class="t-small">Verified real-site REST endpoints across 248 recipes, over HTTP and MCP.</p>
-          </li>
-          <li class="stat">
-            <p class="t-stat">514</p>
-            <p class="t-small">Live news feeds and 70 portals ingested with BullMQ on Redis and NLP dedup.</p>
-          </li>
+      </div>
+      <!-- Markup generated from assets/api/recorded-responses.json -->
+      <div class="console rise--3">
+        <div class="console__side">
+          <div class="tabs" role="tablist" aria-label="Recorded API requests">
+            <button class="tab" type="button" role="tab" id="tab-0" aria-controls="pane-0" aria-selected="true">hackernews.search <span>Hacker News stories</span></button>
+            <button class="tab" type="button" role="tab" id="tab-1" aria-controls="pane-1" aria-selected="false" tabindex="-1">github.explore <span>Top GitHub repositories</span></button>
+            <button class="tab" type="button" role="tab" id="tab-2" aria-controls="pane-2" aria-selected="false" tabindex="-1">wikipedia.summary <span>Wikipedia summary</span></button>
+          </div>
+          <p class="console__note">Real responses, recorded 25 December 2026 and shortened.</p>
+        </div>
+        <div class="panes">
+          <div class="pane is-on" role="tabpanel" id="pane-0" aria-labelledby="tab-0" tabindex="0">
+            <div class="pane__bar"><code class="pane__req">GET /v1/run/hackernews.search?q=playwright</code><span class="pane__status"><span class="ok">200 OK</span> in 1,391 ms</span></div>
+            <pre class="json"><code><span class="ln" style="--d:0">{</span><span class="ln" style="--d:1"><i>"data":</i> {</span><span class="ln" style="--d:2"><i>"hits":</i> [</span><span class="ln" style="--d:3">{</span><span class="ln" style="--d:4"><i>"title":</i> "Tracking supermarket prices with Playwright",</span><span class="ln" style="--d:4"><i>"url":</i> "https://www.sakisv.net/2024/08/tracking-supermarket-prices-playwright/",</span><span class="ln" style="--d:4"><i>"points":</i> 467,</span><span class="ln" style="--d:4"><i>"num_comments":</i> 210</span><span class="ln" style="--d:3">}<span class="wide">,</span></span><span class="ln wide" style="--d:3">{</span><span class="ln wide" style="--d:4"><i>"title":</i> "Web automation: Don't use Selenium, use Playwright",</span><span class="ln wide" style="--d:4"><i>"url":</i> "https://new.pythonforengineers.com/blog/web-automation-dont-use-selenium-use-playwright/",</span><span class="ln wide" style="--d:4"><i>"points":</i> 408,</span><span class="ln wide" style="--d:4"><i>"num_comments":</i> 171</span><span class="ln wide" style="--d:3">}</span><span class="ln" style="--d:2">]</span><span class="ln" style="--d:1">}</span><span class="ln" style="--d:0">}</span></code></pre>
+          </div>
+          <div class="pane" role="tabpanel" id="pane-1" aria-labelledby="tab-1" tabindex="0">
+            <div class="pane__bar"><code class="pane__req">GET /v1/run/github.explore?topic=fastapi</code><span class="pane__status"><span class="ok">200 OK</span> in 1,056 ms</span></div>
+            <pre class="json"><code><span class="ln" style="--d:0">{</span><span class="ln" style="--d:1"><i>"data":</i> {</span><span class="ln" style="--d:2"><i>"items":</i> [</span><span class="ln" style="--d:3">{</span><span class="ln" style="--d:4"><i>"full_name":</i> "fastapi/fastapi",</span><span class="ln" style="--d:4"><i>"description":</i> "FastAPI framework, high performance, easy to learn, fast to code, ready for production",</span><span class="ln" style="--d:4"><i>"stargazers_count":</i> 105607,</span><span class="ln" style="--d:4"><i>"language":</i> "Python"</span><span class="ln" style="--d:3">}<span class="wide">,</span></span><span class="ln wide" style="--d:3">{</span><span class="ln wide" style="--d:4"><i>"full_name":</i> "headroomlabs-ai/headroom",</span><span class="ln wide" style="--d:4"><i>"description":</i> "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.",</span><span class="ln wide" style="--d:4"><i>"stargazers_count":</i> 82547,</span><span class="ln wide" style="--d:4"><i>"language":</i> "Python"</span><span class="ln wide" style="--d:3">}</span><span class="ln" style="--d:2">]</span><span class="ln" style="--d:1">}</span><span class="ln" style="--d:0">}</span></code></pre>
+          </div>
+          <div class="pane" role="tabpanel" id="pane-2" aria-labelledby="tab-2" tabindex="0">
+            <div class="pane__bar"><code class="pane__req">GET /v1/run/wikipedia.summary?title=PostgreSQL</code><span class="pane__status"><span class="ok">200 OK</span> in 370 ms</span></div>
+            <pre class="json"><code><span class="ln" style="--d:0">{</span><span class="ln" style="--d:1"><i>"data":</i> {</span><span class="ln" style="--d:2"><i>"title":</i> "PostgreSQL",</span><span class="ln" style="--d:2"><i>"description":</i> "Free and open-source object relational database management system",</span><span class="ln" style="--d:2"><i>"lang":</i> "en",</span><span class="ln" style="--d:2"><i>"revision":</i> "1392236419",</span><span class="ln" style="--d:2"><i>"timestamp":</i> "2026-12-18T14:23:59Z"</span><span class="ln" style="--d:1">}</span><span class="ln" style="--d:0">}</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="api-everything" aria-labelledby="api-h">
+    <div class="wrap">
+      <div class="split">
+        <div class="stack">
+          <h2 id="api-h">Api-everything serves websites as APIs</h2>
+          <p class="lead">A short YAML recipe tells a real Chrome browser which page to open and which JSON response to capture. You call it over HTTP, or an AI agent calls it over MCP.</p>
+          <p>242 recipes for real sites, each added after five live checks in a row passed.</p>
+          <div class="links">
+            <a class="link" href="https://pypi.org/project/api-everything/" target="_blank" rel="noopener noreferrer">Get it on PyPI</a>
+            <a class="link" href="https://github.com/Abhinay-kal/Api-everything/blob/main/bench/README.md" target="_blank" rel="noopener noreferrer">See the benchmark notes</a>
+            <a class="link" href="https://registry.modelcontextprotocol.io/?q=io.github.Abhinay-kal%2Fapi-everything" target="_blank" rel="noopener noreferrer">Find it in the MCP Registry</a>
+          </div>
+        </div>
+        <div class="crowd">
+          <div class="stack-s">
+            <h3>Turns extra callers away cleanly</h3>
+            <p class="muted">With 100 callers at once, every request got either its data or HTTP 429, the "try again later" reply. Nothing hung. The test ran against a local mock site.</p>
+          </div>
+          <div class="crowd__grid" aria-hidden="true"><i class="run"></i><i class="run"></i><i class="run"></i><i class="run"></i><i class="run"></i><i class="run"></i><i class="run"></i><i class="run"></i><i class="run"></i><i class="run"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i class="wait"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <ul class="key">
+            <li><i class="run" aria-hidden="true"></i>10 run at once</li>
+            <li><i class="wait" aria-hidden="true"></i>20 wait in a queue</li>
+            <li><i aria-hidden="true"></i>The rest get HTTP 429</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pair">
+        <div>
+          <h3>Paces calls to each site</h3>
+          <p class="muted">A rate limiter spaces out requests per domain, so one busy caller cannot flood a site.</p>
+        </div>
+        <div>
+          <h3>Keeps every run separate</h3>
+          <p class="muted">Each call gets a fresh browser context by default, so one caller's cookies stay out of the next call.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="matrix" aria-labelledby="matrix-h">
+    <span class="anchor" id="proof"></span><span class="anchor" id="systems"></span>
+    <div class="wrap">
+      <div class="matrix__head">
+        <h2 id="matrix-h">Matrix sites respond in 0.3 seconds</h2>
+        <p class="lead"><a href="https://matrixedu.in" target="_blank" rel="nofollow noopener noreferrer">Matrix Education</a> runs 14 production websites. I added caching at three layers and fixed a polling leak that sent a request every second. Full page load fell from 45 seconds to under 6.</p>
+      </div>
+      <div class="race">
+        <div class="race__row">
+          <p class="race__label"><span class="race__num">4.0s</span> <span>first response before</span></p>
+          <div class="race__bar" aria-hidden="true"></div>
+        </div>
+        <div class="race__row race__row--after">
+          <p class="race__label"><span class="race__num">0.3s</span> <span>first response after</span></p>
+          <div class="race__bar" aria-hidden="true"></div>
+        </div>
+      </div>
+      <ul class="layers" aria-label="The three cache layers">
+        <li>Browser <span>on the visitor's device</span></li>
+        <li>Cloudflare edge <span>between visitor and server</span></li>
+        <li>Origin <span>on the server itself</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band" id="judicial-delay" aria-labelledby="court-h">
+    <span class="anchor" id="pipeline"></span>
+    <div class="wrap split">
+      <div class="stack">
+        <h2 id="court-h">Court delay data, from scraper to score</h2>
+        <p class="lead">The Judicial Delay platform collects Indian court records, checks them and estimates how long cases take. Nine Docker services run it, with six Celery queues that separate scraping, parsing and analysis.</p>
+        <ul class="queues" aria-label="The six Celery queues">
+          <li>high_priority</li><li>ingestion</li><li>parsing</li><li>analytics</li><li>bulk_ingestion</li><li>notifications</li>
         </ul>
+        <div class="links"><a class="link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform" target="_blank" rel="noopener noreferrer">View the court project</a></div>
+      </div>
+      <div class="stack">
+        <div class="stack-s">
+          <h3>The batch endpoint bug</h3>
+          <p class="muted">Debug code made the batch endpoint return a plain dict, which skipped the typed response. I removed it and returned the response object again.</p>
+        </div>
+        <div class="diff">
+          <p class="diff__file">deliberate_delay.py</p>
+          <pre tabindex="0" role="region" aria-label="Code change: six debug lines removed, one line added"><code><span>          analysis_timestamp=datetime.utcnow(),</span><span>      )</span><span> </span><span class="del">-     # Debug: return raw dict to bypass Pydantic</span><span class="del">-     import logging</span><span class="del">-     logger = logging.getLogger(__name__)</span><span class="del">-     logger.info(f"Batch summary_stats before response: {summary_stats}")</span><span class="del">-     </span><span class="del">-     return result.model_dump()</span><span class="add">+     return result</span></code></pre>
+        </div>
+        <div class="links"><a class="link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform/commit/e3ca6788" target="_blank" rel="noopener noreferrer">See the fix on GitHub</a></div>
       </div>
     </div>
   </section>
 
-  <section class="section bg-halo" id="systems" aria-labelledby="systems-h">
+  <section class="section" id="experience" aria-labelledby="exp-h">
     <div class="wrap">
-      <div class="section-head--split">
-        <div>
-          <h2 id="systems-h">Scale, caching, and worker recovery</h2>
-          <p>Edge invalidation boundaries and lease-based SQLite recovery for production workloads.</p>
-        </div>
-        <a class="link" href="https://github.com/Abhinay-kal?tab=repositories" target="_blank" rel="noopener">All repositories</a>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open span-6">
-          <h3><a class="card-link" href="https://matrixedu.in" target="_blank" rel="nofollow noopener noreferrer">Matrix 3-layer caching across 14 sites &#8599;</a></h3>
-          <p>Uncached origin queries and a 1 req/s leak drove 4.0s TTFB; origin, Cloudflare, and browser invalidation boundaries cut it to 0.3s without stale reads.</p>
-          <div class="panel">
-            <div class="wf-trace" data-wf-trace aria-label="Matrix TTFB request waterfall comparison">
-              <div class="wf-trace__head">
-                <span class="wf-trace__title">Request waterfall · 4.0s scale</span>
-                <div class="wf-tabs" role="tablist" aria-label="Matrix caching state">
-                  <button class="wf-tab" type="button" role="tab" aria-selected="false" aria-controls="wf-before" data-wf-tab="before">Before 4.0s</button>
-                  <button class="wf-tab" type="button" role="tab" aria-selected="true" aria-controls="wf-after" data-wf-tab="after">After 0.3s</button>
-                </div>
-              </div>
-              <ul class="wf-rows" id="wf-before" role="tabpanel" hidden>
-                <li class="wf-row"><span class="wf-row__label">DNS + TLS</span><span class="wf-row__track"><span class="wf-row__bar" style="--x:0%;--w:2%"></span></span><span class="wf-row__val">80 ms</span></li>
-                <li class="wf-row"><span class="wf-row__label">Cloudflare MISS</span><span class="wf-row__track"><span class="wf-row__bar wf-row__bar--warn" style="--x:2%;--w:1.5%"></span></span><span class="wf-row__val">40 ms</span></li>
-                <li class="wf-row"><span class="wf-row__label">Origin PHP + DB</span><span class="wf-row__track"><span class="wf-row__bar wf-row__bar--slow" style="--x:3.5%;--w:85%"></span></span><span class="wf-row__val wf-row__val--slow">3,420 ms</span></li>
-                <li class="wf-row"><span class="wf-row__label">Leak / RPC wait</span><span class="wf-row__track"><span class="wf-row__bar wf-row__bar--warn" style="--x:88.5%;--w:11.5%"></span></span><span class="wf-row__val">460 ms</span></li>
-              </ul>
-              <ul class="wf-rows" id="wf-after" role="tabpanel">
-                <li class="wf-row"><span class="wf-row__label">DNS + TLS</span><span class="wf-row__track"><span class="wf-row__bar" style="--x:0%;--w:2%"></span></span><span class="wf-row__val">80 ms</span></li>
-                <li class="wf-row"><span class="wf-row__label">Cloudflare HIT</span><span class="wf-row__track"><span class="wf-row__bar wf-row__bar--hit" style="--x:2%;--w:5.5%"></span></span><span class="wf-row__val wf-row__val--hit">220 ms</span></li>
-                <li class="wf-row"><span class="wf-row__label">Origin DB</span><span class="wf-row__track"><span class="wf-row__bar" style="--x:0%;--w:0%"></span></span><span class="wf-row__val">bypassed</span></li>
-                <li class="wf-row"><span class="wf-row__label">Leak / RPC</span><span class="wf-row__track"><span class="wf-row__bar" style="--x:0%;--w:0%"></span></span><span class="wf-row__val">fixed</span></li>
-              </ul>
-              <div class="wf-trace__foot">
-                <span data-wf-summary>TTFB: 300 ms · edge served</span>
-                <span class="wf-badge" data-wf-badge>-92.5% TTFB</span>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article class="card card--row card--open span-6">
-          <h3><a class="card-link" href="#proof">Content Ops backend queue with backoff retries &#8593;</a></h3>
-          <p>SQLite FSM leases expire and re-queue crashed Playwright workers without operating a separate Redis or RabbitMQ cluster.</p>
-          <div class="panel">
-            <div class="stage">
-              <div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:36px;--ay-sm:20px">
-                <div class="ui ui-notify" data-ui="notify">
-                  <ul class="ui-notify__list" data-notify-list>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">SQLite FSM recovered<time>retry 2</time></span><span class="ui-note__body">Re-leased Playwright worker</span></span></li>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">FastAPI check passed<time>REST v2</time></span><span class="ui-note__body">0 LLM tokens · draft stored</span></span></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section bg-band" id="api-everything" aria-labelledby="api-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 stack-4">
-          <h2 id="api-h">Api-everything wraps 244 live endpoints</h2>
-          <p class="t-lead">Async FastAPI and Playwright browser pools serve 244 verified REST endpoints across 248 recipes.</p>
-          <p>HTTP and stdio MCP callers share per-domain GCRA rate limits (smooth burst pacing without fixed-window boundary spikes), timeout budgets, Bearer auth, and DNS-rebinding SSRF guards.</p>
-          <ul class="rows rows--spec">
-            <li><span class="rows__name">Warm vs. contending</span><span class="rows__value">2.3–4.6s vs. 6.7–14.8s</span></li>
-            <li><span class="rows__name">Overload shedding</span><span class="rows__value">100 callers, HTTP 429</span></li>
-            <li><span class="rows__name">Interfaces</span><span class="rows__value">REST API + stdio MCP</span></li>
-          </ul>
-          <div class="exp-links">
-            <a class="link" href="https://github.com/Abhinay-kal/Api-everything" target="_blank" rel="noopener">See Api-everything</a>
-            <a class="link" href="https://github.com/Abhinay-kal/Api-everything#latency--benchmarks" target="_blank" rel="noopener">Read benchmarks</a>
-            <a class="link" href="https://pypi.org/project/api-everything/" target="_blank" rel="noopener">PyPI (v0.8.0)</a>
-            <a class="link" href="https://registry.modelcontextprotocol.io/?q=io.github.Abhinay-kal%2Fapi-everything" target="_blank" rel="noopener">MCP Registry</a>
-          </div>
-        </div>
-        <div class="frame frame--split span-6 start-7">
-          <img class="frame__img" src="assets/api-everything-playground-760.webp" srcset="assets/api-everything-playground-480.webp 480w, assets/api-everything-playground-760.webp 760w, assets/api-everything-playground.webp 1600w" sizes="(max-width: 639px) 342px, 626px" width="1600" height="1000" loading="lazy" decoding="async" alt="Api-everything playground listing 248 YAML recipes beside an HTTP 200 JSON response from hackernews.search" data-source="client" data-subject="Api-everything playground interface">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="pipeline" aria-labelledby="pipeline-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 stack-5">
-          <div class="section-head">
-            <h2 id="pipeline-h">Judicial Delay pipeline and batch fix</h2>
-            <p>Select a stage to inspect parser guards, provenance, survival scoring, and the Pydantic bug fix.</p>
-          </div>
-          <div class="tabs" role="tablist" aria-label="Judicial Delay pipeline stages">
-            <button id="pipeline-tab-collect" class="tab" type="button" role="tab" aria-selected="true" aria-controls="tab-1">Collect</button>
-            <button id="pipeline-tab-validate" class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-2">Validate</button>
-            <button id="pipeline-tab-score" class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-3">Score</button>
-            <button id="pipeline-tab-fix" class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-4">Fix bug</button>
-          </div>
-          <div class="stack-4" role="tabpanel" id="tab-1" aria-labelledby="pipeline-tab-collect">
-            <p>Scrapers pull court histories, hearings, and PDF orders from eCourts and NJDG via BeautifulSoup and PyMuPDF. Saved fixtures fail early when portal layouts drift.</p>
-            <div class="exp-links">
-              <a class="link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform" target="_blank" rel="noopener">See Judicial Delay</a>
-              <a class="link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform#system-architecture--insights-generated-via-graphify" target="_blank" rel="noopener">Architecture</a>
-            </div>
-          </div>
-          <div class="stack-4" role="tabpanel" id="tab-2" aria-labelledby="pipeline-tab-validate" hidden>
-            <p>Pydantic schemas and pg_trgm indexes write SQLAlchemy 2 and PostgreSQL 16 rows with field-level provenance, quarantining malformed records into audit logs.</p>
-            <a class="link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform" target="_blank" rel="noopener">See Judicial Delay</a>
-          </div>
-          <div class="stack-4" role="tabpanel" id="tab-3" aria-labelledby="pipeline-tab-score" hidden>
-            <p>Six Celery queues isolate scikit-learn Kaplan-Meier models and multi-phase delay checks before single-case and 1,000-case batch APIs feed Next.js 15 and Grafana.</p>
-            <div class="exp-links">
-              <a class="link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform" target="_blank" rel="noopener">See Judicial Delay</a>
-              <a class="link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform#api-endpoints" target="_blank" rel="noopener">API endpoints</a>
-            </div>
-          </div>
-          <div class="stack-4" role="tabpanel" id="tab-4" aria-labelledby="pipeline-tab-fix" hidden>
-            <p>Returning a plain dict skipped FastAPI validation and yielded 200 OK with empty rows. Returning BatchScoreResponse plus mixed-batch tests fixed it.</p>
-            <a class="link" href="https://github.com/Abhinay-kal/Judicial-Transparency-Delay-Analytics-Platform" target="_blank" rel="noopener">See Judicial Delay</a>
-          </div>
-        </div>
-
-        <div class="frame frame--split frame--lit span-6 start-7" role="group" aria-label="Judicial Delay pipeline stages: parser fixtures, Pydantic ingestion guards, scoring pipeline, and FastAPI batch bug fix">
-          <div class="stage stage--fade-br" id="scr-1">
-            <div class="at-rise fit" style="--fit-max:480px;--ax:max(24px, 50% - 240px);--ay:44px;--ay-sm:24px">
-              <div class="ui ui-panel ui-term" data-ui="terminal-run">
-                <div class="ui-term__head">
-                  <span class="ui-term__title">judiciary/scrapers</span>
-                  <span class="ui-meta">pytest</span>
-                </div>
-                <div class="ui-term__screen" data-term-screen>
-                  <div class="ui-term__track" data-term-track>
-                    <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/judiciary</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>pytest -q</span></div>
-                    <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>4 of 4 fixtures</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">ecourts.py</span><span class="ui-term__n">BS4</span><span class="ui-term__t">passed</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">njdg.py</span><span class="ui-term__n">HTML</span><span class="ui-term__t">passed</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">orders_pdf.py</span><span class="ui-term__n">PyMuPDF</span><span class="ui-term__t">passed</span></div>
-                    <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Fixtures verified</b></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="stage stage--fade-b" id="scr-2" hidden>
-            <div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:44px;--ay-sm:24px">
-              <div class="ui ui-panel ui-toggles" data-ui="toggles">
-                <div class="ui-head">
-                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
-                  <div class="ui-title">Ingestion guards</div>
-                  <span class="ui-spacer"></span>
-                  <div class="ui-meta" data-tg-count>4 of 4 on</div>
-                </div>
-                <ul class="ui-toggles__list">
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Field provenance</span><span class="ui-tg__sub">Source URL and confidence</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Field provenance"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Pydantic schemas</span><span class="ui-tg__sub">Quarantine invalid rows</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Pydantic schemas"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">PostgreSQL pg_trgm</span><span class="ui-tg__sub">Fuzzy case lookup</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="PostgreSQL pg_trgm"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Isolated Celery</span><span class="ui-tg__sub">Separate broker + cache</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Isolated Celery"><i></i></button></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="stage stage--fade-br" id="scr-3" hidden>
-            <div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:44px;--ay-sm:24px">
-              <div class="ui ui-panel ui-pipe" data-ui="pipeline-board">
-                <div class="ui-pipe__head">
-                  <svg class="ui-icon ui-pipe__branch" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="3.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><circle cx="11.5" cy="5" r="1.5"/><path d="M4.5 5v6M11.5 6.5c0 2.6-2.2 3.6-5.6 4.6"/></svg>
-                  <span class="ui-pipe__repo">judiciary/ml</span><i class="ui-pipe__slash">/</i><code class="ui-pipe__ref">6-queue</code>
-                  <span class="ui-spacer"></span>
-                  <span class="ui-chip ui-chip--ink ui-chip--live ui-pipe__chip" data-pipe-chip data-done="Scored">Running</span>
-                </div>
-                <ol class="ui-pipe__steps">
-                  <li class="ui-pipe__step is-done" data-step="kaplan"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="si:scikitlearn" src="assets/icons/scikitlearn.svg" width="16" height="16" loading="lazy" decoding="async" alt=""></span><span class="ui-pipe__nm">Survival</span></span><code class="ui-pipe__cmd">1,000 cases</code><span class="ui-pipe__time" data-time>Done</span><span class="ui-pipe__bar"><i></i></span></li>
-                  <li class="ui-pipe__step is-done" data-step="phase"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="si:celery" src="assets/icons/celery.svg" width="16" height="16" loading="lazy" decoding="async" alt=""></span><span class="ui-pipe__nm">Delay</span></span><code class="ui-pipe__cmd">multi-phase</code><span class="ui-pipe__time" data-time>Done</span><span class="ui-pipe__bar"><i></i></span></li>
-                  <li class="ui-pipe__step is-run" data-step="safety" style="--k:0.65"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="fastapi" src="assets/icons/fastapi.svg" width="16" height="16" loading="lazy" decoding="async" alt=""></span><span class="ui-pipe__nm">Safety</span></span><code class="ui-pipe__cmd">moderation</code><span class="ui-pipe__time" data-time="Ready">Active</span><span class="ui-pipe__bar"><i></i></span></li>
-                  <li class="ui-pipe__step" data-step="serve"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img data-icon="nextjs" src="assets/icons/nextjs.svg" width="16" height="16" loading="lazy" decoding="async" alt=""></span><span class="ui-pipe__nm">Next.js</span></span><code class="ui-pipe__cmd">3-tier</code><span class="ui-pipe__time" data-time="Live">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
-                </ol>
-              </div>
-            </div>
-          </div>
-
-          <div class="stage stage--fade-b" id="scr-4" hidden>
-            <div class="at-rise fit" style="--fit-max:520px;--ax:max(24px, 50% - 260px);--ay:36px;--ay-sm:24px">
-              <div class="ui ui-panel ui-diff" data-ui="diff-review">
-                <div class="ui-diff__head">
-                  <svg class="ui-icon ui-diff__fold" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg>
-                  <span class="ui-diff__tool" aria-hidden="true"><img data-icon="python" src="assets/icons/python.svg" width="16" height="16" loading="lazy" decoding="async" alt=""></span>
-                  <span class="ui-diff__repo">judiciary/api</span><i class="ui-diff__slash" aria-hidden="true">/</i>
-                  <span class="ui-diff__path"><span class="ui-diff__dir">app/routes/</span><b>batch.py</b></span>
-                  <span class="ui-spacer"></span>
-                  <span class="ui-diff__stat"><b class="is-add"><span class="ui-diff__was">+1</span><span class="ui-diff__now">+2</span></b><b class="is-del"><span class="ui-diff__was">&minus;1</span><span class="ui-diff__now">&minus;2</span></b><span class="ui-diff__bar" aria-hidden="true"><i class="is-add"></i><i class="is-add"></i><i class="is-del"></i><i class="is-del"></i></span></span>
-                </div>
-                <div class="ui-diff__hunk"><span>@@ -42,7 +42,7 @@</span> <em class="ui-diff__sig">async def score_batch(payload):</em></div>
-                <div class="ui-diff__lines">
-                  <div class="ui-diff__ln"><i>42</i><i>42</i><span class="ui-diff__code" data-i="0"><span class="ui-diff__ind"></span><span class="k">@router.post</span>(<span class="s">"/batch"</span>, response_model=BatchScoreResponse)</span></div>
-                  <div class="ui-diff__ln"><i>43</i><i>43</i><span class="ui-diff__code" data-i="0"><span class="ui-diff__ind"></span><span class="k">async def</span> <span class="f">score_batch</span>(payload: BatchRequest):</span></div>
-                  <div class="ui-diff__ln is-del"><i>44</i><i></i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>rows = [score_case(c) <span class="k">for</span> c <span class="k">in</span> payload.cases]</span></div>
-                  <div class="ui-diff__ln is-add"><i></i><i>44</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>rows = <span class="k">await</span> <span class="f">run_batch_scoring</span>(payload.cases)</span></div>
-                  <div class="ui-diff__ln is-target" data-diff-target><i>45</i><i>45</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">return</span> <mark class="ui-diff__w">{<span class="s">"results"</span>: rows}</mark></span></div>
-                  <div class="ui-diff__sug" data-diff-sug><div class="ui-diff__ln is-add"><i></i><i>45</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">return</span> <mark class="ui-diff__w"><span class="f">BatchScoreResponse</span>(results=rows)</mark></span></div></div>
-                  <div class="ui-diff__thread">
-                    <div class="ui-diff__by">
-                      <span class="ui-avatar" data-tone="4">AK</span>
-                      <span class="ui-diff__name">Abhinay Kalkhanday</span>
-                      <span class="ui-diff__time">Fix</span>
-                      <span class="ui-spacer"></span>
-                      <span class="ui-diff__act" data-diff-act>
-                        <button class="ui-btn ui-btn--sm ui-diff__apply" type="button" tabindex="-1" data-diff-apply><span class="ui-diff__lbl">Apply fix</span><i class="ui-diff__spin" aria-hidden="true"></i></button>
-                        <span class="ui-chip ui-diff__done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Applied</span>
-                      </span>
-                    </div>
-                    <div class="ui-diff__msg">Return <code>BatchScoreResponse</code> so FastAPI keeps the payload.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section ground-surface" id="experience" aria-labelledby="exp-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 stack-4">
-          <div class="section-head">
-            <h2 id="exp-h">Experience &amp; open source</h2>
-            <p>Production ownership at Matrix Education, systems work at Jaipur Metro Rail, and public backend tools.</p>
-          </div>
-          <ul class="rows experience-timeline">
-            <li>
-              <span class="rows__name">Matrix Education · Backend Intern</span>
-              <span class="rows__value">Jan – Jun 2026</span>
-              <p>Owned caching and queue systems across 14 sites; cut TTFB from 4.0s to 0.3s.</p>
-            </li>
-            <li>
-              <span class="rows__name">Jaipur Metro Rail · Systems Intern</span>
-              <span class="rows__value">May – Jun 2024</span>
-              <p>Documented ATS and SCADA systems and turned complex control diagrams into onboarding material.</p>
-            </li>
-            <li>
-              <span class="rows__name">Manipal University Jaipur · B.Tech CSE</span>
-              <span class="rows__value">Class of 2026</span>
-              <p>Computer Science with IoT &amp; Intelligent Systems; systems design, DBMS, OS, networks, and OOP.</p>
-            </li>
-          </ul>
-          <div class="exp-links">
-            <a class="link" href="https://matrixedu.in" target="_blank" rel="nofollow noopener noreferrer">Matrix Education</a>
-            <a class="link" href="https://github.com/Abhinay-kal" target="_blank" rel="noopener">Browse GitHub</a>
-            <a class="link" href="https://github.com/Abhinay-kal/Electra-Core-Intelligent-Voter-Roll-Extraction-Platform" target="_blank" rel="noopener">Electra-Core</a>
-            <a class="link" href="https://github.com/Abhinay-kal/ai-context-engine" target="_blank" rel="noopener">WP AI Context</a>
-          </div>
-        </div>
-        <div class="experience-side span-6 start-7">
-          <div class="frame frame--split frame--lit" role="group" aria-label="Open-source projects: Electra-Core, WP AI Context, and Wayback Archiver">
-            <div class="stage">
-              <div class="at-rise fit" style="--fit-max:460px;--ax:max(24px, 50% - 230px);--ay:14px;--ay-sm:14px">
-                <div class="ui ui-panel ui-toggles" data-ui="toggles">
-                  <div class="ui-head">
-                    <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
-                    <div class="ui-title">Open-source projects</div>
-                    <span class="ui-spacer"></span>
-                    <div class="ui-meta" data-tg-count>3 public projects</div>
-                  </div>
-                  <ul class="ui-toggles__list">
-                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Electra-Core</span><span class="ui-tg__sub">3 CV OCR passes + review queue</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Electra-Core"><i></i></button></li>
-                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">WP AI Context</span><span class="ui-tg__sub">Collectors + key redaction</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="WP AI Context"><i></i></button></li>
-                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Wayback Archiver</span><span class="ui-tg__sub">SPN2 crawler · dry-run default</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Wayback Archiver"><i></i></button></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="experience-strengths" aria-label="Engineering strengths">
-            <div class="experience-strengths__head">
-              <span class="t-label">How I contribute</span>
-              <span class="experience-strengths__meta">Backend focus</span>
-            </div>
-            <ul>
-              <li><strong>Performance</strong><span>Cache boundaries, latency budgets, and measured wins</span></li>
-              <li><strong>Reliability</strong><span>Queues, retries, validation, and safe recovery paths</span></li>
-              <li><strong>Automation</strong><span>Browser pools, data pipelines, and repeatable checks</span></li>
-            </ul>
-          </div>
-          <div class="stack-ribbon" id="stack" aria-label="Stack and tooling">
-            <span class="stack-ribbon__label">Stack &amp; Tooling</span>
-            <ul class="stack-ribbon__list">
-              <li><img src="assets/icons/python.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">Python · FastAPI</li>
-              <li><img src="assets/icons/typescript.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">TypeScript · Express 5</li>
-              <li><img src="assets/icons/postgres.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">PostgreSQL · SQLite</li>
-              <li><img src="assets/icons/redis.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">Redis · Celery · BullMQ</li>
-              <li><img src="assets/icons/cloudflare-workers.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">Cloudflare · Docker</li>
-              <li><img src="assets/icons/playwright.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true">Playwright · Pytest · Prometheus</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="faq" aria-labelledby="faq-h">
-    <div class="wrap">
-      <div class="section-head--split">
-        <div>
-          <h2 id="faq-h">Hiring quick answers</h2>
-          <p>Backend role availability, relocation, core stack, and code links.</p>
-        </div>
-        <div class="faq-links">
-          <a class="link ide-link" href="ide.html">Open IDE view</a>
-        </div>
-      </div>
-      <div class="faq faq--2col">
-        <div class="faq__item">
-          <span class="faq__k">Availability</span>
-          <h3>Available for backend roles</h3>
-          <p>B.Tech CSE at Manipal University Jaipur; currently building production systems at Matrix Education.</p>
-        </div>
-        <div class="faq__item">
-          <span class="faq__k">Relocation</span>
-          <h3>Jaipur · India or remote</h3>
-          <p>Based in Jaipur; open to relocating across India, hybrid engineering teams, or remote backend roles.</p>
-        </div>
-        <div class="faq__item">
-          <span class="faq__k">Stack</span>
-          <h3>Python, TypeScript, queues</h3>
-          <p>FastAPI, Express 5, PostgreSQL, Redis, Celery, BullMQ, Docker, Cloudflare Workers, and GitHub Actions CI.</p>
-        </div>
-        <div class="faq__item">
-          <span class="faq__k">Code</span>
-          <h3>Public repos &amp; PyPI</h3>
-          <p>All open-source code lives on GitHub under Abhinay-kal, alongside PyPI packages, the IDE view, and PDF résumé.</p>
-        </div>
+      <h2 id="exp-h">Experience and skills</h2>
+      <ol class="jobs">
+        <li><p class="muted">January 2026 to present, intern until June</p><h3>Backend Developer, Matrix Education, Jaipur</h3><p>Caching across 14 sites, a SQLite job queue that recovers after crashes, and a pipeline reading 514 news feeds.</p></li>
+        <li><p class="muted">May to June 2024</p><h3>Intern, Jaipur Metro Rail Corporation</h3><p>Studied train supervision and SCADA control systems and wrote the onboarding guide for new interns.</p></li>
+        <li><p class="muted">2026</p><h3>B.Tech in Computer Science, Manipal University Jaipur</h3><p>IoT and Intelligent Systems.</p></li>
+      </ol>
+      <span class="anchor" id="stack"></span>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL</dd></div>
+        <div><dt>Backend</dt><dd>FastAPI, Express, Celery, BullMQ</dd></div>
+        <div><dt>Data</dt><dd>PostgreSQL, Redis, SQLite, MongoDB</dd></div>
+        <div><dt>Running it</dt><dd>Docker, Cloudflare Workers, GitHub Actions, Prometheus, Playwright</dd></div>
+      </dl>
+      <div class="more">
+        <h3>More code</h3>
+        <a class="link" href="https://github.com/Abhinay-kal/Electra-Core-Intelligent-Voter-Roll-Extraction-Platform" target="_blank" rel="noopener noreferrer">Electra-Core</a>
+        <a class="link" href="https://github.com/Abhinay-kal/ai-context-engine" target="_blank" rel="noopener noreferrer">WP AI Context</a>
+        <a class="link" href="https://github.com/Abhinay-kal/weekly-wayback-archiver" target="_blank" rel="noopener noreferrer">Wayback Archiver</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer class="section band foot-pad" id="contact" aria-labelledby="contact-h">
+  <span class="anchor" id="faq"></span>
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Hire a backend developer for production systems</h2>
-        <p>Based in Jaipur, open to backend roles. I reply within a day, or <a class="link" href="mailto:abhinay2003kalkhanday@gmail.com">email directly</a>.</p>
+    <div class="contact">
+      <h2 id="contact-h">Contact me about backend roles</h2>
+      <p class="lead">I live in Jaipur and can relocate anywhere in India. Remote roles and hybrid roles abroad work too.</p>
+      <div class="actions">
+        <a class="btn btn--main" href="Abhinay_Kalkhanday_Resume.pdf">Open résumé</a>
+        <a class="btn btn--quiet" href="mailto:abhinay2003kalkhanday@gmail.com">Email me</a>
       </div>
-      <div class="closing__actions">
-        <button class="btn btn--primary btn--lg copy-email" type="button" data-email="abhinay2003kalkhanday@gmail.com" data-copied="Copied abhinay2003kalkhanday@gmail.com">Copy email</button>
-        <a class="btn btn--secondary btn--lg" href="Abhinay_Kalkhanday_Resume.pdf" target="_blank" rel="noopener">Open résumé &#8599;</a>
-        <a class="btn btn--secondary btn--lg" href="https://github.com/Abhinay-kal" target="_blank" rel="noopener">GitHub &#8599;</a>
-        <a class="btn btn--secondary btn--lg" href="https://www.linkedin.com/in/abhinay-kalkhanday" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+      <div class="links">
+        <button class="link" type="button" data-chat>Ask the AI about my work</button>
+        <a class="link" href="https://github.com/Abhinay-kal" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="link" href="https://www.linkedin.com/in/abhinay-kalkhanday" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Abhinay Kalkhanday</a>
-          <p class="footer__lede">Backend systems, caching, and data pipelines.</p>
-        </div>
-        <div class="span-2 footer__col">
-          <h3>Systems</h3>
-          <ul>
-            <li><a href="#proof">Production scale</a></li>
-            <li><a href="#systems">Caching &amp; queues</a></li>
-            <li><a href="#api-everything">Api-everything</a></li>
-          </ul>
-        </div>
-        <div class="span-2 footer__col">
-          <h3>Architecture</h3>
-          <ul>
-            <li><a href="#proof">Deployments</a></li>
-            <li><a href="#pipeline">Pipeline</a></li>
-            <li><a href="#stack">Stack</a></li>
-          </ul>
-        </div>
-        <div class="span-2 footer__col">
-          <h3>Background</h3>
-          <ul>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#faq">Questions</a></li>
-            <li class="ide-link"><a href="ide.html">IDE view</a></li>
-          </ul>
-        </div>
-        <div class="span-2 footer__col">
-          <h3>Links</h3>
-          <ul>
-            <li><a href="https://github.com/Abhinay-kal" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/abhinay-kalkhanday" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="Abhinay_Kalkhanday_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Abhinay Kalkhanday</span>
-        <div class="socials"></div>
-        <span class="credits">Product names and logos are trademarks of their owners</span>
-      </div>
+    <div class="foot">
+      <p>© 2026 Abhinay Kalkhanday</p>
+      <a class="link" href="ide.html">Open the VS Code version</a>
     </div>
   </div>
 </footer>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/diagrams/mount.js"></script>
-<script>
-(() => {
-  const nav = document.querySelector('header.nav');
-  const heroEl = document.getElementById('hero');
-  const navLinks = [...document.querySelectorAll('.nav__links .nav__link[href^="#"]')];
-  const sections = navLinks.map((a) => ({ a, el: document.querySelector(a.getAttribute('href')) })).filter((x) => x.el);
-  let raf = 0;
-  const sync = () => {
-    raf = 0;
-    if (nav && heroEl) {
-      const showNav = scrollY > Math.max(240, heroEl.offsetHeight * 0.55);
-      nav.classList.toggle('nav--visible', showNav);
-    }
-    if (!sections.length) return;
-    const markY = scrollY + innerHeight * 0.32;
-    let cur = sections[0];
-    for (const item of sections) {
-      const top = item.el.getBoundingClientRect().top + scrollY;
-      if (top <= markY) cur = item;
-    }
-    for (const { a } of sections) {
-      if (a === cur.a) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
-    }
-  };
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(sync); }, { passive: true });
-  sync();
-  document.querySelectorAll('.copy-email').forEach((cp) => {
-    const label = cp.textContent;
-    cp.addEventListener('click', async () => {
-      const email = cp.dataset.email || '';
-      try { await navigator.clipboard.writeText(email); cp.textContent = cp.dataset.copied || ('Copied ' + email); }
-      catch { cp.textContent = email; }
-      setTimeout(() => { cp.textContent = label; }, 2400);
-    });
-  });
-})();
-</script>
-<script type="module">
-import * as THREE from 'three';
-
-const COLS = 264;
-const ROWS = 250;
-const TOTAL_DOTS = COLS * ROWS; // 66,000
-
-const hero = document.getElementById('hero');
-const stageEl = hero.querySelector('.stage');
-const reduceMotionMq = matchMedia('(prefers-reduced-motion: reduce)');
-let reduceMotion = reduceMotionMq.matches;
-reduceMotionMq.addEventListener('change', (e) => { reduceMotion = e.matches; });
-
-const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
-const dpr = Math.min(window.devicePixelRatio || 1, 2);
-renderer.setPixelRatio(dpr);
-renderer.setClearColor(0xf6f8fa, 1);
-stageEl.appendChild(renderer.domElement);
-
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-const target = new THREE.Vector3(0, 0.15, 0);
-
-const positions = new Float32Array(TOTAL_DOTS * 3);
-const seeds = new Float32Array(TOTAL_DOTS);
-const spanX = 11.2;
-const spanZ = 9.0;
-
-let k = 0;
-for (let r = 0; r < ROWS; r++) {
-  const rz = r / (ROWS - 1) - 0.5;
-  const z = rz * spanZ;
-  for (let c = 0; c < COLS; c++) {
-    const rx = c / (COLS - 1) - 0.5;
-    const x = rx * spanX;
-    positions[k * 3] = x;
-    positions[k * 3 + 1] = 0;
-    positions[k * 3 + 2] = z;
-    seeds[k] = (c * 0.037 + r * 0.053) % 1;
-    k++;
-  }
-}
-
-const geo = new THREE.BufferGeometry();
-geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-geo.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 1));
-
-const uniforms = {
-  uTime: { value: 0 },
-  uSize: { value: 18.0 * dpr },
-  uCursor: { value: new THREE.Vector3(0, 0, 0) },
-  uCursorOn: { value: 0 },
-  uInk: { value: new THREE.Color('#0F172A') },
-  uMuted: { value: new THREE.Color('#64748B') },
-  uAccent: { value: new THREE.Color('#0284C7') }
-};
-
-const mat = new THREE.ShaderMaterial({
-  uniforms,
-  transparent: true,
-  depthWrite: false,
-  blending: THREE.NormalBlending,
-  vertexShader: `
-    attribute float aSeed;
-    uniform float uTime;
-    uniform float uSize;
-    uniform vec3 uCursor;
-    uniform float uCursorOn;
-    varying float vHeight;
-    varying float vPulse;
-    varying float vEdge;
-
-    void main() {
-      vec3 p = position;
-
-      // Multi-ridge latency terrain topography
-      float d1 = length(p.xz - vec2(-1.6, -0.4));
-      float d2 = length(p.xz - vec2(1.9, 0.7));
-      float d3 = length(p.xz - vec2(0.1, -1.8));
-      float ridgeA = exp(-d1 * d1 * 0.24) * 1.15;
-      float ridgeB = exp(-d2 * d2 * 0.28) * 0.92;
-      float ridgeC = exp(-d3 * d3 * 0.35) * 0.65;
-      float wave = sin(p.x * 0.85 + uTime * 0.55) * cos(p.z * 0.92 - uTime * 0.38) * 0.22;
-      float micro = sin(p.x * 2.1 - p.z * 1.7 + uTime * 0.9) * 0.055;
-
-      // Interactive cursor elevation
-      float cd = length(p.xz - uCursor.xz);
-      float cursorLift = exp(-cd * cd * 0.42) * 0.68 * uCursorOn;
-
-      p.y = ridgeA + ridgeB + ridgeC + wave + micro + cursorLift - 0.32;
-
-      // Traveling packet-sweep pulse across X axis
-      float sweepPos = mod(uTime * 2.2, 16.0) - 8.0;
-      float sweep = exp(-pow(p.x - sweepPos, 2.0) * 0.65);
-      float cursorGlow = exp(-cd * cd * 0.55) * uCursorOn;
-
-      vHeight = clamp((p.y + 0.4) / 1.8, 0.0, 1.0);
-      vPulse = max(sweep * 0.85, cursorGlow);
-
-      // Soft vignette falloff at terrain perimeter
-      float ex = smoothstep(5.6, 3.3, abs(p.x));
-      float ez = smoothstep(4.5, 2.5, abs(p.z));
-      vEdge = ex * ez;
-
-      vec4 mvPos = modelViewMatrix * vec4(p, 1.0);
-      float depth = max(0.8, -mvPos.z);
-      gl_PointSize = uSize * (0.65 + vHeight * 0.65 + vPulse * 0.45) / depth;
-      gl_Position = projectionMatrix * mvPos;
-    }
-  `,
-  fragmentShader: `
-    uniform vec3 uInk;
-    uniform vec3 uMuted;
-    uniform vec3 uAccent;
-    varying float vHeight;
-    varying float vPulse;
-    varying float vEdge;
-
-    void main() {
-      vec2 c = gl_PointCoord - 0.5;
-      float r = length(c);
-      if (r > 0.5) discard;
-      float dotAlpha = exp(-14.0 * r * r);
-      vec3 baseCol = mix(uMuted, uInk, smoothstep(0.18, 0.82, vHeight));
-      vec3 col = mix(baseCol, uAccent, clamp(vPulse * 0.92, 0.0, 1.0));
-      float alpha = dotAlpha * vEdge * (0.16 + vHeight * 0.48 + vPulse * 0.38);
-      gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.92));
-    }
-  `
-});
-
-const points = new THREE.Points(geo, mat);
-points.frustumCulled = false;
-scene.add(points);
-
-function resize() {
-  const w = hero.clientWidth || window.innerWidth;
-  const h = hero.clientHeight || window.innerHeight;
-  camera.aspect = w / Math.max(1, h);
-  const narrow = w < 700;
-  camera.position.set(0, narrow ? 4.4 : 3.55, narrow ? 8.6 : 7.1);
-  camera.lookAt(target);
-  camera.updateProjectionMatrix();
-  renderer.setSize(w, h, false);
-}
-resize();
-window.addEventListener('resize', resize);
-
-const pointerNdc = new THREE.Vector2(0, 0);
-const raycaster = new THREE.Raycaster();
-const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.1);
-const hitPoint = new THREE.Vector3();
-const cursorTarget = new THREE.Vector3(0, 0, 0);
-let pointerActive = false;
-
-const updatePointer = (e) => {
-  const rect = hero.getBoundingClientRect();
-  pointerNdc.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
-  pointerNdc.y = -((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 + 1;
-  pointerActive = true;
-};
-hero.addEventListener('pointermove', updatePointer, { passive: true });
-hero.addEventListener('pointerdown', updatePointer, { passive: true });
-hero.addEventListener('pointerleave', () => { pointerActive = false; }, { passive: true });
-
-window.__HERO_DOTS = { count: TOTAL_DOTS, getPhase: () => hero.dataset.phase };
-
-let startTime = performance.now();
-let lastTime = startTime;
-let heroVisible = true;
-if ('IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; }, { threshold: 0.02 }).observe(hero);
-}
-
-function renderOnce(t, dt) {
-  uniforms.uTime.value = t;
-  const targetOn = pointerActive ? 1.0 : 0.0;
-  uniforms.uCursorOn.value += (targetOn - uniforms.uCursorOn.value) * (1 - Math.exp(-dt * 4));
-  if (pointerActive) {
-    raycaster.setFromCamera(pointerNdc, camera);
-    if (raycaster.ray.intersectPlane(groundPlane, hitPoint)) {
-      cursorTarget.copy(hitPoint);
-    }
-    uniforms.uCursor.value.lerp(cursorTarget, 1 - Math.exp(-dt * 6));
-  }
-  renderer.render(scene, camera);
-}
-
-if (reduceMotion) {
-  renderOnce(1.2, 1.0);
-} else {
-  function frame(now) {
-    requestAnimationFrame(frame);
-    if (!heroVisible) return;
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-    lastTime = now;
-    const t = (now - startTime) / 1000;
-    renderOnce(t, dt);
-  }
-  requestAnimationFrame(frame);
-}
-</script>
-
-<button class="ai-fab" type="button" data-ai-open aria-haspopup="dialog" aria-controls="ai-drawer" aria-expanded="false">
-  <span class="ai-fab__dot" aria-hidden="true"></span>
-  <span>Ask about a project</span>
-</button>
-<div class="ai-backdrop" data-ai-close hidden></div>
-<aside class="ai-drawer" id="ai-drawer" role="dialog" aria-modal="true" aria-labelledby="ai-drawer-title" hidden>
-  <div class="ai-drawer__head">
+<dialog class="chat" id="chat" aria-labelledby="chat-h">
+  <div class="chat__head">
     <div>
-      <h2 class="ai-drawer__title" id="ai-drawer-title">Ask about Abhinay’s systems</h2>
-      <p class="ai-drawer__sub">Cloudflare Worker · Groq Llama 3.3 fallback</p>
+      <h2 id="chat-h">Ask the AI about my work</h2>
+      <p>Answers can be wrong. Email me about anything important.</p>
     </div>
-    <button class="ai-close" type="button" data-ai-close aria-label="Close AI assistant">&times;</button>
+    <form method="dialog"><button class="btn btn--quiet">Close</button></form>
   </div>
-  <div class="ai-chips" aria-label="Suggested questions">
-    <button class="ai-chip" type="button" data-ai-prompt="How did you cut TTFB from 4.0s to 0.3s on Matrix?">TTFB 4.0s → 0.3s?</button>
-    <button class="ai-chip" type="button" data-ai-prompt="Why did you choose GCRA rate limiting over a fixed window in Api-everything?">GCRA vs fixed window</button>
-    <button class="ai-chip" type="button" data-ai-prompt="What was the BatchScoreResponse silent bug in Judicial Delay?">Judicial Delay bug fix</button>
-  </div>
-  <div class="ai-log" id="ai-log" aria-live="polite">
-    <div class="ai-msg ai-msg--bot">Ask me anything about Abhinay’s caching architecture, Api-everything, Judicial Delay, or role availability.</div>
-  </div>
-  <form class="ai-form" id="ai-form">
-    <div class="ai-form__row">
-      <label class="sr-only" for="ai-input">Ask about a project</label>
-      <input class="ai-input" id="ai-input" type="text" maxlength="500" placeholder="Ask about a project…" autocomplete="off" required>
-      <button class="ai-send" id="ai-send" type="submit">Send</button>
+  <div class="chat__log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation">
+    <div class="chat__ideas">
+      <button class="btn btn--quiet" type="button">What did Abhinay build at Matrix?</button>
+      <button class="btn btn--quiet" type="button">What is Api-everything?</button>
+      <button class="btn btn--quiet" type="button">Which databases has Abhinay used?</button>
     </div>
-    <div class="ai-meta">
-      <span id="ai-status">Ready · 20 msgs/day limit</span>
-      <span>max 500 chars</span>
-    </div>
+  </div>
+  <form class="chat__form" id="chat-form">
+    <label for="question">Your question</label>
+    <input id="question" name="question" maxlength="500" autocomplete="off" required>
+    <button class="btn btn--main">Send</button>
   </form>
-</aside>
-
-<script>
-(() => {
-  // Matrix Before/After waterfall toggle
-  const wf = document.querySelector('[data-wf-trace]');
-  if (wf) {
-    const tabs = [...wf.querySelectorAll('[data-wf-tab]')];
-    const beforeEl = document.getElementById('wf-before');
-    const afterEl = document.getElementById('wf-after');
-    const summaryEl = wf.querySelector('[data-wf-summary]');
-    const badgeEl = wf.querySelector('[data-wf-badge]');
-    const setMode = (mode) => {
-      const isBefore = mode === 'before';
-      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.wfTab === mode)));
-      beforeEl.hidden = !isBefore;
-      afterEl.hidden = isBefore;
-      summaryEl.textContent = isBefore ? 'TTFB: 4,000 ms · origin bound' : 'TTFB: 300 ms · edge served';
-      badgeEl.textContent = isBefore ? 'Uncached baseline' : '-92.5% TTFB';
-      badgeEl.classList.toggle('wf-badge--slow', isBefore);
-    };
-    tabs.forEach((t) => t.addEventListener('click', () => setMode(t.dataset.wfTab)));
-  }
-
-  // Live Recruiter AI Q&A drawer wired to existing Cloudflare Worker
-  const COPILOT_API = 'https://abhinay-copilot.abhinay-kal.workers.dev';
-  const drawer = document.getElementById('ai-drawer');
-  const backdrop = document.querySelector('.ai-backdrop');
-  const openers = [...document.querySelectorAll('[data-ai-open]')];
-  const closers = [...document.querySelectorAll('[data-ai-close]')];
-  const log = document.getElementById('ai-log');
-  const form = document.getElementById('ai-form');
-  const input = document.getElementById('ai-input');
-  const sendBtn = document.getElementById('ai-send');
-  const statusEl = document.getElementById('ai-status');
-  const history = [];
-  let busy = false;
-  let returnFocus = null;
-  let inertNodes = [];
-
-  const focusableInDrawer = () => [...drawer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')]
-    .filter((el) => !el.hidden && el.getClientRects().length);
-
-  const setOpen = (open, opener = document.activeElement) => {
-    if (open) {
-      returnFocus = opener instanceof HTMLElement ? opener : openers[0];
-      inertNodes = [...document.body.children].filter((el) => el !== drawer && el !== backdrop);
-      inertNodes.forEach((el) => { el.setAttribute('inert', ''); });
-    }
-    drawer.hidden = !open;
-    backdrop.hidden = !open;
-    requestAnimationFrame(() => {
-      drawer.classList.toggle('is-open', open);
-      backdrop.classList.toggle('is-open', open);
-    });
-    openers.forEach((el) => el.setAttribute('aria-expanded', String(open)));
-    if (open) {
-      setTimeout(() => input.focus(), 120);
-    } else {
-      inertNodes.forEach((el) => { el.removeAttribute('inert'); });
-      inertNodes = [];
-      const target = returnFocus;
-      returnFocus = null;
-      if (target && document.contains(target)) setTimeout(() => target.focus(), 0);
-    }
-  };
-  openers.forEach((el) => el.addEventListener('click', () => setOpen(true, el)));
-  closers.forEach((el) => el.addEventListener('click', () => setOpen(false)));
-  addEventListener('keydown', (e) => {
-    if (drawer.hidden) return;
-    if (e.key === 'Escape') { e.preventDefault(); setOpen(false); return; }
-    if (e.key !== 'Tab') return;
-    const focusable = focusableInDrawer();
-    if (!focusable.length) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  });
-
-  const appendMsg = (text, kind) => {
-    const el = document.createElement('div');
-    el.className = 'ai-msg ' + kind;
-    el.textContent = text;
-    log.appendChild(el);
-    log.scrollTop = log.scrollHeight;
-    return el;
-  };
-
-  const ask = async (text) => {
-    const q = (text || '').trim().slice(0, 500);
-    if (!q || busy) return;
-    busy = true;
-    sendBtn.disabled = true;
-    input.value = '';
-    statusEl.textContent = 'Querying Worker…';
-    appendMsg(q, 'ai-msg--user');
-    history.push({ role: 'user', content: q });
-    const pending = appendMsg('Thinking…', 'ai-msg--bot');
-    try {
-      const res = await fetch(COPILOT_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history.slice(-6) })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.reply) {
-        pending.textContent = data.reply;
-        history.push({ role: 'assistant', content: data.reply });
-        statusEl.textContent = typeof data.remaining === 'number'
-          ? data.remaining + ' left today'
-          : 'Live · Cloudflare Worker';
-      } else if (res.status === 429 && data.reply) {
-        pending.textContent = data.reply;
-        statusEl.textContent = 'Daily limit reached';
-      } else {
-        throw new Error(data.error || ('HTTP ' + res.status));
-      }
-    } catch {
-      pending.classList.add('ai-msg--err');
-      pending.textContent = 'Assistant is unavailable from this origin right now. On https://abhinay-kal.github.io it runs live, or email abhinay2003kalkhanday@gmail.com.';
-      statusEl.textContent = 'Unavailable here';
-    } finally {
-      busy = false;
-      sendBtn.disabled = false;
-    }
-  };
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    ask(input.value);
-  });
-  document.querySelectorAll('[data-ai-prompt]').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      if (drawer.hidden) setOpen(true, chip);
-      ask(chip.dataset.aiPrompt);
-    });
-  });
-})();
-</script>
+</dialog>
 </body>
 </html>
