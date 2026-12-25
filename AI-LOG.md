@@ -1,3 +1,11 @@
+## 2026-12-25 12:38 | Claude Code | Redesign the home page around a real API request
+- Changed: index.html, assets/home.css, assets/home.js, assets/api/recorded-responses.json, social-card.html/.png, share.jpg, DESIGN.md
+- Why: Lead with Api-everything, cut repeated numbers and weak claims, make the page light and easy to read
+- Verify: Chrome at 7 widths (320 to 1440), tabs, arrow keys, phone menu, live chat, links, page weight 136 KB; all run
+- Undo: git revert the redesign commits on this branch (main is untouched)
+- Risks/unknown: Not tested in Safari, Firefox or on a real phone; resume PDF and chat facts still say 244 APIs
+- Git: branch feature/api-first-redesign, local only
+
 ## 2026-12-20 11:49 | Antigravity | Refresh social-card.html, social-card.png, and share.jpg for Telemetry Monograph
 - Changed: social-card.html, social-card.png, share.jpg
 - Why: Align LinkedIn/X Open Graph preview image (1200x630) with light #F6F8FA + #0284C7 + #0B111A Telemetry Monograph design
