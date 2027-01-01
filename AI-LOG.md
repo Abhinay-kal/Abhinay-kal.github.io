@@ -1,3 +1,11 @@
+## 2027-01-01 22:28 | Claude Code | Update the employer name on the public resume
+- Changed: Abhinay_Kalkhanday_Resume.pdf
+- Why: Name the employer as InMatrix Digital (Matrix Education), matching the current resume
+- Verify: Text compared with the live PDF, only the employer line differs; still 1 page; run
+- Undo: git revert this commit
+- Risks/unknown: Site text still says Matrix Education; this log may conflict with feature/api-first-redesign (keep both entries)
+- Git: branch bugfix/resume-employer-name, pull request open
+
 ## 2026-12-20 11:49 | Antigravity | Refresh social-card.html, social-card.png, and share.jpg for Telemetry Monograph
 - Changed: social-card.html, social-card.png, share.jpg
 - Why: Align LinkedIn/X Open Graph preview image (1200x630) with light #F6F8FA + #0284C7 + #0B111A Telemetry Monograph design
