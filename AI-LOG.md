@@ -6,6 +6,14 @@
 - Risks/unknown: 242 vs 244 Api-everything count left unchanged across index.html / worker/src/prompt.js / resume PDF
 - Git: branch feature/api-first-redesign (push with --allow-public after user approval)
 
+## 2027-01-01 22:28 | Claude Code | Update the employer name on the public resume
+- Changed: Abhinay_Kalkhanday_Resume.pdf
+- Why: Name the employer as InMatrix Digital (Matrix Education), matching the current resume
+- Verify: Text compared with the live PDF, only the employer line differs; still 1 page; run
+- Undo: git revert this commit
+- Risks/unknown: Site text still says Matrix Education; this log may conflict with feature/api-first-redesign (keep both entries)
+- Git: branch bugfix/resume-employer-name, pull request open
+
 ## 2026-12-25 12:38 | Claude Code | Redesign the home page around a real API request
 - Changed: index.html, assets/home.css, assets/home.js, assets/api/recorded-responses.json, social-card.html/.png, share.jpg, DESIGN.md
 - Why: Lead with Api-everything, cut repeated numbers and weak claims, make the page light and easy to read
