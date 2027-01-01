@@ -1,5 +1,5 @@
 ## 2027-01-01 23:06 | Claude Code | Remove links to repos that are now private
-- Changed: index.html ("More code" links), worker/src/prompt.js (list of other repos)
+- Changed: index.html ("More code" links, shorter contact section), worker/src/prompt.js (facts list)
 - Why: Electra-Core and the archiver are private, so their links returned 404
 - Verify: every GitHub link on the page returns 200; page checked in a browser; prompt.js loads in Node
 - Undo: revert the pull request
