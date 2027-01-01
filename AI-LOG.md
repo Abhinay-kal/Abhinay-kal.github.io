@@ -1,3 +1,11 @@
+## 2027-01-01 23:17 | Claude Code | Correct the assistant's job and degree facts
+- Changed: worker/src/prompt.js
+- Why: the live assistant called him an intern and guessed at things not in its facts
+- Verify: prompt loads in Node and the worker packages in a dry run; live answers to be checked after deploy
+- Undo: revert the pull request and deploy the worker again
+- Risks/unknown: model answers can still vary
+- Git: branch bugfix/assistant-facts, pull request to main
+
 ## 2027-01-01 23:06 | Claude Code | Remove links to repos that are now private
 - Changed: index.html ("More code" links, shorter contact section), worker/src/prompt.js (facts list)
 - Why: Electra-Core and the archiver are private, so their links returned 404
