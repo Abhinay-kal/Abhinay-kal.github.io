@@ -1,3 +1,11 @@
+## 2027-01-01 23:06 | Claude Code | Remove links to repos that are now private
+- Changed: index.html ("More code" links), worker/src/prompt.js (list of other repos)
+- Why: Electra-Core and the archiver are private, so their links returned 404
+- Verify: every GitHub link on the page returns 200; page checked in a browser; prompt.js loads in Node
+- Undo: revert the pull request
+- Risks/unknown: the chat worker needs its own deploy before the prompt change is live
+- Git: branch bugfix/remove-private-repo-links, pull request to main
+
 ## 2027-01-01 22:32 | Antigravity | Audit live site and add missing SEO tags on feature/api-first-redesign
 - Changed: index.html, ide.html, AI-LOG.md
 - Why: Live site had P0/P1 bugs already fixed locally; added canonical URL to ide.html and Twitter tags to index.html
