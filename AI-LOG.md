@@ -1,3 +1,11 @@
+## 2027-01-01 22:32 | Antigravity | Audit live site and add missing SEO tags on feature/api-first-redesign
+- Changed: index.html, ide.html, AI-LOG.md
+- Why: Live site had P0/P1 bugs already fixed locally; added canonical URL to ide.html and Twitter tags to index.html
+- Verify: Live browser audit of abhinay-kal.github.io (0 console errors, 0 failed reqs); diff checked on index.html and ide.html
+- Undo: git revert HEAD~1..HEAD (on feature/api-first-redesign)
+- Risks/unknown: 242 vs 244 Api-everything count left unchanged across index.html / worker/src/prompt.js / resume PDF
+- Git: branch feature/api-first-redesign (push with --allow-public after user approval)
+
 ## 2026-12-25 12:38 | Claude Code | Redesign the home page around a real API request
 - Changed: index.html, assets/home.css, assets/home.js, assets/api/recorded-responses.json, social-card.html/.png, share.jpg, DESIGN.md
 - Why: Lead with Api-everything, cut repeated numbers and weak claims, make the page light and easy to read
